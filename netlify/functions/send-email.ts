@@ -41,7 +41,7 @@ export const handler = async (event: any) => {
       };
     }
 
-    const smtpHost = process.env.SMTP_HOST || "server54.areait.lv";
+    const smtpHost = process.env.SMTP_HOST || "server64.areait.lv";
     const smtpPort = parseInt(process.env.SMTP_PORT || "465", 10);
     const smtpUser = process.env.SMTP_USER || "info@justiopro.lv";
     const smtpPass = process.env.SMTP_PASS;
