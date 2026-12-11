@@ -283,11 +283,12 @@ export const en: TranslationSchema = {
     },
     {
       id: 'nekustamais-ipasums-buvnieciba',
-      title: 'Real Estate & Construction',
+      title: 'Real Estate Transactions & Management',
       shortDesc: 'Legally secure real estate transactions, construction contract drafting, and property title resolutions.',
       fullDesc: [
         'For many individuals, residential property is their life’s largest financial asset. Similarly, commercial real estate is often a company’s most valuable holding. Proper legal management is essential at every stage of ownership.',
         'Thorough legal due diligence, compliant drafting, and transaction supervision ensure secure and seamless real estate closings.',
+        'In property management and tenancy matters, we evaluate the actions and overall situation of building managers, assess tenant and lessee contractual obligations, prepare debt calculations and formal notices, and, where necessary, provide court representation for debt recovery and eviction from premises.',
       ],
       iconName: 'Home',
       tag: 'Property',

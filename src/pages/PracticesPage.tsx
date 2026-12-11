@@ -169,7 +169,7 @@ export default function PracticesPage({ onOpenLightbox }: PracticesPageProps) {
                 className="flex items-center gap-2 rounded-xl border border-black/70 bg-white p-3 text-xs font-semibold text-[#0B1F33] shadow-md transition-all hover:bg-[#C9A45C] hover:text-[#0B1F33] hover:border-black group cursor-pointer"
               >
                 <span className="h-2 w-2 rounded-full bg-[#C9A45C] group-hover:bg-[#0B1F33] shrink-0 transition-colors" />
-                <span className="truncate">
+                <span className="leading-tight">
                   {area.summaryTitle || area.title}
                 </span>
               </a>

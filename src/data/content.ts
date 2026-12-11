@@ -73,11 +73,12 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'nekustamais-ipasums-buvnieciba',
-    title: 'Nekustamais īpašums',
+    title: 'Nekustamo īpašumu darījumi un apsaimniekošana',
     shortDesc: 'Juridiski korekta darījumu sagatavošana, būvniecības līgumprojektu izstrāde un īpašuma tiesību jautājumu risināšana.',
     fullDesc: [
       'Daudziem cilvēkiem mājoklis ir lielākais finanšu aktīvs, kurā veikti ieguldījumi visas dzīves laikā. Līdzīgi ir arī ar uzņēmumiem – komerciālais īpašums nereti ir uzņēmuma vērtīgākais aktīvs. Līdz ar to, neatkarīgi no tā, vai nekustamais īpašums kalpo Jūsu personiskajām vajadzībām vai biznesam, tam vienmēr ir svarīga loma katra cilvēka dzīvē.',
       'Juridiski korekta darījumu sagatavošana un to izpildes uzraudzība ir veiksmīga darījuma realizācijas pamatā.',
+      'Īpašuma pārvaldīšanas un līgumsaistību izpildes gaitā veicam namu apsaimniekotāja darbību un izveidojušās situācijas izvērtēšanu, kā arī izvērtējam nomnieku un īrnieku līgumsaistības, sagatavojam parāda aprēķinus un brīdinājumus, un vajadzības gadījumā nodrošinām pārstāvību tiesā par parādu piedziņu un izlikšanu no telpām.',
     ],
     iconName: 'Home',
     tag: 'Īpašums',
