@@ -14,6 +14,15 @@ import FaqPage from './pages/FaqPage';
 import ContactPage from './pages/ContactPage';
 import { LanguageProvider } from './context/LanguageContext';
 import { LightboxImageState, PolicyModalType } from './types';
+import DebtRecoveryLandingPage from './landing/pages/DebtRecoveryLandingPage';
+import UsCompanyLandingPage from './landing/pages/UsCompanyLandingPage';
+import BusinessServicesLandingPage from './landing/pages/BusinessServicesLandingPage';
+
+const LANDING_ROUTES = new Set([
+  '/paradu-piedzina',
+  '/uznemumu-dibinasana-asv',
+  '/juridiskie-pakalpojumi-uznemumiem',
+]);
 
 function AnimatedRoutes({
   onOpenLightbox,
@@ -45,12 +54,69 @@ function AnimatedRoutes({
           {/* Graceful Redirects for consolidated pages */}
           <Route path="/par-mums" element={<Navigate to="/" replace />} />
           <Route path="/pakalpojumi" element={<Navigate to="/darbibas-jomas" replace />} />
+          <Route path="/uznemuma-atversana-asv" element={<Navigate to="/uznemumu-dibinasana-asv" replace />} />
 
           {/* Fallback to Home */}
           <Route path="*" element={<HomePage onOpenLightbox={onOpenLightbox} onOpenPolicy={onOpenPolicy} />} />
         </Routes>
       </motion.main>
     </AnimatePresence>
+  );
+}
+
+function AppShell({
+  lightboxState,
+  onOpenLightbox,
+  onCloseLightbox,
+  activePolicyModal,
+  onOpenPolicy,
+  onClosePolicy,
+}: {
+  lightboxState: LightboxImageState;
+  onOpenLightbox: (src: string, alt: string, caption?: string) => void;
+  onCloseLightbox: () => void;
+  activePolicyModal: PolicyModalType;
+  onOpenPolicy: (type: PolicyModalType) => void;
+  onClosePolicy: () => void;
+}) {
+  const location = useLocation();
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  const isLandingRoute = LANDING_ROUTES.has(normalizedPath);
+
+  return (
+    <>
+      <ScrollToTop />
+      {isLandingRoute ? (
+        <Routes location={location}>
+          <Route
+            path="/paradu-piedzina"
+            element={<DebtRecoveryLandingPage onOpenPolicy={onOpenPolicy} />}
+          />
+          <Route
+            path="/uznemumu-dibinasana-asv"
+            element={<UsCompanyLandingPage onOpenPolicy={onOpenPolicy} />}
+          />
+          <Route
+            path="/juridiskie-pakalpojumi-uznemumiem"
+            element={<BusinessServicesLandingPage onOpenPolicy={onOpenPolicy} />}
+          />
+        </Routes>
+      ) : (
+        <div id="app-container" className="flex min-h-screen flex-col bg-[#F4F5F7] text-slate-900">
+          <Header />
+          <AnimatedRoutes onOpenLightbox={onOpenLightbox} onOpenPolicy={onOpenPolicy} />
+          <Footer onOpenPolicy={onOpenPolicy} />
+          {/* Global Lightbox Component */}
+          <LightboxModal state={lightboxState} onClose={onCloseLightbox} />
+        </div>
+      )}
+
+      {/* Policy Modals */}
+      <PolicyModal type={activePolicyModal} onClose={onClosePolicy} />
+
+      {/* Cookie Consent Banner */}
+      <CookieBanner onOpenPolicy={onOpenPolicy} />
+    </>
   );
 }
 
@@ -80,24 +146,14 @@ export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
-        <div id="app-container" className="flex min-h-screen flex-col bg-[#F4F5F7] text-slate-900">
-          <ScrollToTop />
-          <Header />
-          <AnimatedRoutes
-            onOpenLightbox={handleOpenLightbox}
-            onOpenPolicy={(type) => setActivePolicyModal(type)}
-          />
-          <Footer onOpenPolicy={(type) => setActivePolicyModal(type)} />
-
-          {/* Global Lightbox Component */}
-          <LightboxModal state={lightboxState} onClose={handleCloseLightbox} />
-
-          {/* Policy Modals */}
-          <PolicyModal type={activePolicyModal} onClose={() => setActivePolicyModal(null)} />
-
-          {/* Cookie Consent Banner */}
-          <CookieBanner onOpenPolicy={(type) => setActivePolicyModal(type)} />
-        </div>
+        <AppShell
+          lightboxState={lightboxState}
+          onOpenLightbox={handleOpenLightbox}
+          onCloseLightbox={handleCloseLightbox}
+          activePolicyModal={activePolicyModal}
+          onOpenPolicy={(type) => setActivePolicyModal(type)}
+          onClosePolicy={() => setActivePolicyModal(null)}
+        />
       </BrowserRouter>
     </LanguageProvider>
   );

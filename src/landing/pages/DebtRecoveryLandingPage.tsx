@@ -1,0 +1,950 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Scale,
+  ShieldCheck,
+  Building2,
+  UserCheck,
+  Check,
+  ArrowDown,
+  FileWarning,
+  Handshake,
+  FileCheck2,
+  Gavel,
+  Coins,
+  Globe2,
+  Award,
+  Clock,
+  AlertCircle,
+  ClipboardCheck,
+  FileSearch,
+  Send,
+  Briefcase,
+  ArrowUpRight,
+  HelpCircle,
+} from 'lucide-react';
+import { PolicyModalType } from '../../types';
+import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
+import LandingLayout, { LandingNavAnchor } from '../components/LandingLayout';
+import LandingSEOHead, { SEOFaqItem, SEOServiceOffer } from '../components/LandingSEOHead';
+import WhatsAppButton from '../components/WhatsAppButton';
+import legalMonochromeBackdrop from '../../assets/images/legal_monochrome_scene_clear_1797679569358.jpg';
+
+interface DebtRecoveryLandingPageProps {
+  onOpenPolicy: (type: PolicyModalType) => void;
+}
+
+const NAV_ANCHORS: LandingNavAnchor[] = [
+  { id: 'apraksts', label: 'Pakalpojums' },
+  { id: 'fikseta-maksa', label: 'Fiksēta maksa' },
+  { id: 'cenas', label: 'Cenas' },
+  { id: 'process', label: 'Process' },
+];
+
+const FIXED_FEE_INCLUDED = [
+  'Iesniegto dokumentu un prasījuma sākotnējā juridiskā izvērtēšana.',
+  'Parāda summas un prasījuma pamatojuma pārbaude.',
+  'Juridiski pamatotas pretenzijas vai maksājuma pieprasījuma sagatavošana.',
+  'Viena oficiāla paziņojuma nosūtīšana parādniekam.',
+  'Viena turpmākās komunikācijas kārta ar parādnieku.',
+  'Vienošanās par parāda atmaksas grafiku sagatavošana, ja parādnieks piekrīt vienoties un šāds darbs ietilpst saskaņotajā pakalpojuma apjomā.',
+];
+
+const CORE_CAPABILITIES = [
+  {
+    num: '01',
+    icon: FileWarning,
+    title: '01 — Pirmstiesas parādu piedziņa un maksājuma pieprasījumi',
+    desc: 'Sagatavojam juridiski pamatotas pretenzijas, brīdinājumus un maksājuma pieprasījumus, kā arī parāda aprēķinus, norādot prasījuma pamatojumu, apmēru un saistību izpildes termiņu.',
+  },
+  {
+    num: '02',
+    icon: FileCheck2,
+    title: '02 — Saistību piespiedu izpilde brīdinājuma kārtībā',
+    desc: 'Izvērtējam šīs procedūras piemērošanas iespējas un sagatavojam nepieciešamos pieteikumus tiesai dokumentāri pamatotu un likumā noteiktajiem kritērijiem atbilstošu naudas prasījumu piedziņai. Procedūru var piemērot prasījumiem, kuru parāda summa nepārsniedz 15 000 EUR, ja izpildīti arī pārējie Civilprocesa likuma nosacījumi.',
+  },
+  {
+    num: '03',
+    icon: ClipboardCheck,
+    title: '03 — Prasības pieteikumi vienkāršotajā procedūrā',
+    desc: 'Sagatavojam prasības pieteikumus naudas piedziņai vienkāršotajā procedūrā, ja galvenā parāda summa prasības iesniegšanas dienā nepārsniedz 3 000 EUR un ir izpildīti likumā noteiktie priekšnoteikumi.',
+  },
+  {
+    num: '04',
+    icon: Gavel,
+    title: '04 — Prasības pieteikumi vispārējā tiesvedības kārtībā',
+    desc: 'Sagatavojam prasības pieteikumus, paskaidrojumus, apelācijas un kasācijas sūdzības, kā arī pārstāvam klienta intereses tiesās un šķīrējtiesās parādu un zaudējumu piedziņas lietās.',
+  },
+  {
+    num: '05',
+    icon: Handshake,
+    title: '05 — Vienošanās par parāda atmaksu un izlīgumi',
+    desc: 'Sniedzam juridisko palīdzību pārrunās ar parādnieku, sagatavojam vienošanās par parāda atmaksas grafiku un izlīgumus pirmstiesas un tiesvedības stadijā.',
+  },
+  {
+    num: '06',
+    icon: Globe2,
+    title: '06 — Spriedumu izpilde un sadarbība ar zvērinātiem tiesu izpildītājiem',
+    desc: 'Sniedzam juridisko palīdzību izpildu dokumentu sagatavošanā un piedziņas procesa organizēšanā sadarbībā ar zvērinātiem tiesu izpildītājiem. Pārrobežu prasījumos izvērtējam Eiropas maksājuma rīkojuma un Eiropas kontu apķīlāšanas rīkojuma piemērošanas iespējas.',
+  },
+];
+
+const PRICING_TIERS = [
+  {
+    tier: 'Vienkāršs prasījums līdz 500 EUR',
+    price: '79 EUR.',
+    extra: '',
+  },
+  {
+    tier: 'Prasījums no 501 līdz 1 500 EUR',
+    price: '79 EUR + 10%',
+    extra: 'no summas, kas pārsniedz 500 EUR.',
+  },
+  {
+    tier: 'Prasījums no 1 501 līdz 5 000 EUR',
+    price: '179 EUR + 10%',
+    extra: 'no summas, kas pārsniedz 1 500 EUR.',
+  },
+  {
+    tier: 'Prasījums no 5 001 līdz 15 000 EUR',
+    price: '529 EUR + 10%',
+    extra: 'no summas, kas pārsniedz 5 000 EUR.',
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    step: '1.',
+    icon: FileSearch,
+    title: '1. Parāda un dokumentu izvērtēšana',
+    desc: 'Iepazīstamies ar Jūsu situāciju un izvērtējam līgumus, rēķinus, pavadzīmes, parādzīmes un savstarpējo saraksti. Nosakām prasījuma tiesisko pamatojumu un iespējamos parāda atgūšanas risinājumus.',
+  },
+  {
+    step: '2.',
+    icon: Send,
+    title: '2. Pirmstiesas brīdinājums un pārrunas',
+    desc: 'Sagatavojam juridiski korektu brīdinājumu vai maksājuma pieprasījumu un, ja nepieciešams, sniedzam juridisko palīdzību pārrunās ar parādnieku, lai panāktu parāda atmaksu vai vienošanos par maksājumu grafiku.',
+  },
+  {
+    step: '3.',
+    icon: Scale,
+    title: '3. Tiesvedība vai cita tiesiskā piedziņas procedūra',
+    desc: 'Ja parādnieks labprātīgi neizpilda saistības, izvērtējam piemērotāko tiesisko procedūru un sagatavojam nepieciešamos dokumentus – pieteikumu saistību piespiedu izpildei brīdinājuma kārtībā, prasības pieteikumu vienkāršotajā procedūrā vai prasības pieteikumu vispārējā tiesvedības kārtībā.',
+  },
+  {
+    step: '4.',
+    icon: Briefcase,
+    title: '4. Sprieduma izpilde un sadarbība ar tiesu izpildītāju',
+    desc: 'Ja par labu kreditoram tiek pieņemts izpildei nododams nolēmums, palīdzam sagatavot un iesniegt izpildu dokumentus zvērinātam tiesu izpildītājam un sniedzam juridisko palīdzību turpmākajā izpildes procesā.',
+  },
+];
+
+const WHY_JUSTIOPRO_DEBT = [
+  {
+    num: '1.',
+    title: '1. Individuāls situācijas un risku izvērtējums',
+    desc: 'Katru prasījumu izvērtējam atsevišķi – analizējam dokumentus, pierādījumus, parāda apmēru un parādnieka situāciju, lai noteiktu piemērotāko piedziņas risinājumu.',
+  },
+  {
+    num: '2.',
+    title: '2. 20 gadu praktiskā pieredze',
+    desc: 'Mūsu praktiskā pieredze ļauj orientēties dažādos parādu piedziņas jautājumos – no pirmstiesas pārrunām un vienošanos sagatavošanas līdz tiesvedībai un nolēmumu izpildes procesam.',
+  },
+  {
+    num: '3.',
+    title: '3. Skaidras un paredzamas izmaksas',
+    desc: 'Pirms sadarbības uzsākšanas pārrunājam pakalpojuma apjomu un izmaksas. Neapstrīdētiem naudas prasījumiem piedāvājam arī fiksētas maksas pirmstiesas piedziņas modeli.',
+  },
+  {
+    num: '4.',
+    title: '4. Juridiskā palīdzība visā piedziņas procesā',
+    desc: 'Palīdzam sagatavot nepieciešamos dokumentus, izvēlēties piemērotāko tiesisko procedūru, pārstāvam klienta intereses tiesvedībā un sadarbojamies ar zvērinātiem tiesu izpildītājiem.',
+  },
+];
+
+const SEO_OFFERS: SEOServiceOffer[] = [
+  {
+    name: 'Vienkāršs prasījums līdz 500 EUR',
+    description: 'Pakalpojuma maksa: 79 EUR.',
+    price: '79',
+    priceCurrency: 'EUR',
+  },
+  {
+    name: 'Prasījums no 501 līdz 1 500 EUR',
+    description: 'Pakalpojuma maksa: 79 EUR + 10% no summas, kas pārsniedz 500 EUR.',
+    price: '79',
+    priceCurrency: 'EUR',
+  },
+  {
+    name: 'Prasījums no 1 501 līdz 5 000 EUR',
+    description: 'Pakalpojuma maksa: 179 EUR + 10% no summas, kas pārsniedz 1 500 EUR.',
+    price: '179',
+    priceCurrency: 'EUR',
+  },
+  {
+    name: 'Prasījums no 5 001 līdz 15 000 EUR',
+    description: 'Pakalpojuma maksa: 529 EUR + 10% no summas, kas pārsniedz 5 000 EUR.',
+    price: '529',
+    priceCurrency: 'EUR',
+  },
+];
+
+const DEBT_BUJ_ITEMS: SEOFaqItem[] = [
+  {
+    question: '1. Kādi dokumenti nepieciešami, lai uzsāktu parāda piedziņu?',
+    answer:
+      'Parasti nepieciešams līgums vai cita vienošanās, rēķini, pavadzīmes, maksājumu apliecinoši dokumenti un savstarpējā sarakste ar parādnieku. Nepieciešamo dokumentu apjoms ir atkarīgs no konkrētās situācijas. Ja neesat pārliecināts, kādi dokumenti Jums ir nepieciešami, palīdzēsim to noskaidrot.',
+  },
+  {
+    question: '2. Cik ilgā laikā iespējams atgūt parādu?',
+    answer:
+      'Parāda atgūšanas termiņš ir atkarīgs no parādnieka rīcības, prasījuma sarežģītības un izvēlētās piedziņas procedūras. Ja parādnieks sadarbojas un piekrīt samaksāt, jautājumu var atrisināt salīdzinoši ātri. Tiesvedības un sprieduma izpildes process var prasīt ilgāku laiku.',
+  },
+  {
+    question: '3. Ko darīt, ja parādnieks nepiekrīt parāda summai vai atsakās atzīt parādu?',
+    answer:
+      'Šādā gadījumā vispirms izvērtējam parādnieka iebildumus, prasījuma pamatojumu un pieejamos pierādījumus. Atkarībā no situācijas nosakām piemērotāko turpmākās rīcības veidu, tostarp iespēju vērsties tiesā.',
+  },
+  {
+    question: '4. Vai iespējams piedzīt parādu, ja parādnieks atrodas ārvalstīs?',
+    answer:
+      'Jā, noteiktos gadījumos parāda piedziņu iespējams organizēt arī pārrobežu kārtībā. Eiropas Savienības ietvaros var būt piemērojamas tādas procedūras kā Eiropas maksājuma rīkojums. Izvērtējam konkrētās situācijas apstākļus un piemērotākos tiesiskos risinājumus.',
+  },
+  {
+    question: '5. Vai parādu iespējams piedzīt, ja nav noslēgts rakstisks līgums?',
+    answer:
+      'Jā, atsevišķos gadījumos parādu iespējams atgūt arī tad, ja starp pusēm nav noslēgts rakstisks līgums. Saistību esamību un tās saturu var palīdzēt pierādīt arī rēķini, bankas maksājumi, e-pasta sarakste, īsziņas, preču vai pakalpojumu nodošanas dokumenti un citi pierādījumi. Katrs gadījums ir individuāli izvērtējams, ņemot vērā saistību rašanās apstākļus un pieejamos pierādījumus. JustioPro palīdzēs izvērtēt situāciju un noteikt piemērotāko parāda atgūšanas risinājumu.',
+  },
+];
+
+const SEO_FAQ_ITEMS: SEOFaqItem[] = [
+  ...DEBT_BUJ_ITEMS,
+  {
+    question: 'Ko šajā gadījumā saprotam ar neapstrīdētu prasījumu?',
+    answer:
+      'Tas ir naudas prasījums, kuram ir dokumentāri pierādāms tiesiskais pamats un kura izpildes termiņš ir iestājies, bet parādnieks nav izteicis konkrētus iebildumus pret parāda esamību, pamatojumu vai apmēru. Piemēram, neapmaksāts rēķins par piegādātām precēm vai sniegtajiem pakalpojumiem, neatmaksāts aizdevums vai kavēta īres maksa, ja attiecīgās saistības ir pienācīgi dokumentētas.',
+  },
+  {
+    question: 'Kad fiksētās maksas pakalpojums nav piemērojams?',
+    answer:
+      'Šis piedāvājums nav paredzēts gadījumiem, kuros nepieciešama padziļināta strīda izskatīšana vai individuāla tiesvedības stratēģija. Piemēram, ja parādnieks apstrīd saistību esamību vai rēķina summu, norāda uz preču vai pakalpojumu trūkumiem, apgalvo, ka saistības nav izpildītas, vai pastāv pretprasījumi un savstarpēji ieskaita prasījumi.',
+  },
+  {
+    question: 'Cik maksā parādu piedziņas pakalpojumi?',
+    answer:
+      'Neapstrīdētiem naudas prasījumiem piedāvājam skaidru pirmstiesas piedziņas izcenojumu: līdz 500 EUR – 79 EUR; no 501 līdz 1 500 EUR – 79 EUR + 10% no summas, kas pārsniedz 500 EUR; no 1 501 līdz 5 000 EUR – 179 EUR + 10% no summas, kas pārsniedz 1 500 EUR; no 5 001 līdz 15 000 EUR – 529 EUR + 10% no summas, kas pārsniedz 5 000 EUR. Ja prasījums ir apstrīdēts vai nepieciešama tiesvedība, izmaksas nosakām individuāli.',
+  },
+  {
+    question: 'Kā notiek bezmaksas sākotnējā konsultācija?',
+    answer:
+      'Bezmaksas konsultācija ilgst līdz 15 minūtēm un ir paredzēta sākotnējai situācijas noskaidrošanai, iespējamo parāda atgūšanas risinājumu pārrunāšanai un informēšanai par turpmākajiem soļiem un pakalpojuma izmaksām. Tā neietver dokumentu detalizētu juridisko analīzi, juridiskā atzinuma sagatavošanu vai individuālas piedziņas stratēģijas izstrādi.',
+  },
+];
+
+export default function DebtRecoveryLandingPage({
+  onOpenPolicy,
+}: DebtRecoveryLandingPageProps) {
+  return (
+    <LandingLayout
+      navAnchors={NAV_ANCHORS}
+      whatsappMessage={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+      serviceName="Parādu piedziņa"
+      onOpenPolicy={onOpenPolicy}
+    >
+      <LandingSEOHead
+        title="Parādu piedziņa un atgūšana Latvijā | JustioPro"
+        description="Profesionāla pirmstiesas parādu piedziņa no 79 EUR un parāda piedziņa tiesas ceļā. Bezmaksas sākotnējā konsultācija līdz 15 min. Rīga un visa Latvija."
+        keywords="parādu piedziņa, parādu atgūšana, pirmstiesas parādu piedziņa, parāda piedziņa tiesas ceļā, juridiskā palīdzība parādu piedziņā, fiksētas maksas parādu piedziņa, JustioPro"
+        canonicalPath="/paradu-piedzina"
+        serviceName="Parādu piedziņa un zaudējumu atgūšana"
+        serviceDescription="JustioPro juridiskā palīdzība parādu piedziņā un parādu atgūšanā uzņēmumiem un privātpersonām: pirmstiesas parādu piedziņa par skaidru maksu no 79 EUR, saistību piespiedu izpilde brīdinājuma kārtībā, vienkāršotā procedūra, tiesvedība un spriedumu izpilde."
+        ogImage="/Bezmaksas%20konsult%C4%81cija.webp"
+        serviceTypes={[
+          'Parādu piedziņa',
+          'Parādu atgūšana',
+          'Pirmstiesas parādu piedziņa',
+          'Parāda piedziņa tiesas ceļā',
+          'Juridiskā palīdzība parādu piedziņā',
+        ]}
+        offers={SEO_OFFERS}
+        faqItems={SEO_FAQ_ITEMS}
+      />
+
+      {/* 1. HERO SECTION (Charcoal-Gunmetal Anchor + Clean 3:2 Visual + Action Plan Card) */}
+      <section className="jp-landing-hero-glow border-b border-[#C9A45C]/30 py-10 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-12 lg:items-start">
+            {/* Left Proposition */}
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
+                <span>Parādu piedziņa</span>
+                <span aria-hidden="true">·</span>
+                <span>Pirmstiesas un tiesas process</span>
+                <span aria-hidden="true">·</span>
+                <span>Rīga un visa Latvija</span>
+              </div>
+
+              <h1 className="jp-landing-display text-3xl sm:text-5xl lg:text-[50px] font-semibold tracking-tight text-white leading-[1.12] max-w-2xl">
+                Parādu piedziņa – palīdzēsim atgūt to, kas Jums pienākas
+              </h1>
+
+              <div className="space-y-3.5 text-base sm:text-lg font-light leading-relaxed text-slate-200 max-w-2xl">
+                <p>
+                  Neapmaksāti rēķini, neatdoti aizdevumi un citas neizpildītas naudas saistības var radīt būtiskus finansiālus zaudējumus. JustioPro sniedz juridiskos pakalpojumus parādu un zaudējumu piedziņā no uzņēmumiem un privātpersonām – no pirmstiesas maksājuma pieprasījumiem un vienošanās sagatavošanas līdz pārstāvībai tiesā un spriedumu izpildes procesa organizēšanai.
+                </p>
+                <p className="text-sm sm:text-base text-slate-300">
+                  Izvērtējam katru situāciju individuāli un palīdzam izvēlēties juridiski pamatotāko un ekonomiski lietderīgāko parāda atgūšanas risinājumu.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
+                <WhatsAppButton
+                  message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+                  serviceName="Parādu piedziņa"
+                  placement="hero_primary"
+                  label="Saņemt bezmaksas konsultāciju WhatsApp"
+                />
+                <a
+                  href="#process"
+                  className="jp-landing-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold sm:whitespace-nowrap shrink-0"
+                >
+                  <span>Kā notiek parāda piedziņa?</span>
+                  <ArrowDown className="h-4 w-4 text-[#DFBE78]" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: Clean Unobstructed 3:2 Image + Action Plan Card Below Image */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="relative overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#151922] aspect-[3/2] shadow-xl">
+                <img
+                  src="/Bezmaksas%20konsult%C4%81cija.webp"
+                  alt="Parādu piedziņa un bezmaksas sākotnējā konsultācija Latvijā — JustioPro juridiskie pakalpojumi"
+                  referrerPolicy="no-referrer"
+                  width={1536}
+                  height={1024}
+                  decoding="async"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+
+              <div className="jp-landing-card-graphite rounded-2xl p-5 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                  <Scale className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Individuāla stratēģija</span>
+                </div>
+                <h3 className="text-sm sm:text-base font-semibold text-white">
+                  Rīcības plāns, kas balstīts uz Jūsu situāciju
+                </h3>
+                <p className="text-xs sm:text-sm font-light text-slate-200 leading-relaxed">
+                  Pirms piedziņas procesa uzsākšanas izvērtējam prasījuma tiesisko pamatojumu, pieejamos pierādījumus un parāda atgūšanas iespējas. Tas ļauj noteikt piemērotāko turpmākās rīcības ceļu un izvairīties no nevajadzīgām izmaksām.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 3-Column Hero Pillar Strip */}
+          <div className="pt-6 border-t border-white/15 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-xl border border-[#C9A45C]/25 bg-[#151922]/85 p-4 space-y-1">
+              <h3 className="text-sm font-semibold text-[#DFBE78]">Pirmstiesas parādu piedziņa</h3>
+              <p className="text-xs sm:text-sm font-light text-slate-300 leading-relaxed">
+                Juridiski pamatoti maksājuma pieprasījumi, brīdinājumi un vienošanās par parāda atmaksu.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#C9A45C]/25 bg-[#151922]/85 p-4 space-y-1">
+              <h3 className="text-sm font-semibold text-[#DFBE78]">Skaidras un paredzamas izmaksas</h3>
+              <p className="text-xs sm:text-sm font-light text-slate-300 leading-relaxed">
+                Neapstrīdētiem naudas prasījumiem piedāvājam fiksētas maksas pirmstiesas piedziņas pakalpojumu.
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#C9A45C]/25 bg-[#151922]/85 p-4 space-y-1">
+              <h3 className="text-sm font-semibold text-[#DFBE78]">Tiesvedība un spriedumu izpilde</h3>
+              <p className="text-xs sm:text-sm font-light text-slate-300 leading-relaxed">
+                Pieteikumi tiesai, juridiskā pārstāvība un sadarbība ar zvērinātiem tiesu izpildītājiem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. SERVICE DESCRIPTION (Charcoal Canvas) */}
+      <section id="apraksts" className="jp-landing-canvas-obsidian scroll-mt-20 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                Pakalpojuma apraksts
+              </div>
+              <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+                No pirmā maksājuma pieprasījuma līdz parāda piedziņai tiesas ceļā
+              </h2>
+              <div className="jp-landing-card-graphite rounded-2xl p-5 space-y-3 mt-4">
+                <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                  <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Bezmaksas sākotnējā konsultācija</span>
+                </div>
+                <p className="text-xs sm:text-sm font-light text-slate-200 leading-relaxed">
+                  Līdz 15 minūtēm situācijas noskaidrošanai, risinājumu pārrunāšanai un izmaksu orientiera saņemšanai.
+                </p>
+                <a
+                  href="#bezmaksas-konsultacija"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFBE78] hover:underline"
+                >
+                  <span>Uzzināt konsultācijas nosacījumus</span>
+                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4 text-sm sm:text-base font-light leading-relaxed text-slate-300">
+              <p>
+                Neapmaksāts rēķins vai neatdots aizdevums ne vienmēr nozīmē, ka uzreiz jāvēršas tiesā. Daudzos gadījumos parāda atgūšanu iespējams uzsākt ar juridiski korektu pirmstiesas komunikāciju, oficiālu maksājuma pieprasījumu un pārrunām ar parādnieku.
+              </p>
+              <p>
+                JustioPro palīdz izvērtēt prasījuma tiesisko pamatojumu, sagatavot nepieciešamos dokumentus un organizēt turpmāko piedziņas procesu. Ja pirmstiesas risinājums nav iespējams vai nedod rezultātu, izvērtējam tiesiskās iespējas parāda atgūšanai tiesas ceļā.
+              </p>
+              <p>
+                Mūsu pieeja ir praktiska – katrā situācijā meklējam risinājumu, kas atbilst klienta interesēm, prasījuma apmēram un faktiskajām parāda atgūšanas iespējām.
+              </p>
+              <p>
+                Nepieciešamības gadījumā sniedzam juridisko palīdzību arī nolēmumu izpildes procesā, sadarbojoties ar zvērinātiem tiesu izpildītājiem. Pārrobežu prasījumos izvērtējam Eiropas Savienības tiesisko instrumentu un ārvalstu juridisko partneru iesaistes iespējas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="jp-landing-divider mx-auto max-w-6xl" />
+
+      {/* 3. FIXED-FEE DEBT RECOVERY SPOTLIGHT (Gunmetal Grey Canvas + Brushed Gold Highlights) */}
+      <section id="fikseta-maksa" className="jp-landing-canvas-graphite scroll-mt-20 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+              <Coins className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Parādu piedziņa par fiksētu maksu</span>
+            </div>
+            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+              Atgūstiet neapmaksātos rēķinus ar iepriekš zināmām izmaksām
+            </h2>
+            <p className="text-sm sm:text-base font-light leading-relaxed text-slate-200">
+              Ja Jums ir neapmaksāts rēķins vai cits dokumentāri pamatots naudas prasījums, kura esamību, pamatojumu un apmēru parādnieks nav apstrīdējis, piedāvājam pirmstiesas parādu piedziņas pakalpojumu par fiksētu maksu.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Block 1: Undisputed Claim Definition */}
+            <div className="jp-landing-card-obsidian rounded-2xl p-6 space-y-3.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
+                <FileCheck2 className="h-4.5 w-4.5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
+                Ko šajā gadījumā saprotam ar neapstrīdētu prasījumu?
+              </h3>
+              <p className="text-sm font-light leading-relaxed text-slate-300">
+                Tas ir naudas prasījums, kuram ir dokumentāri pierādāms tiesiskais pamats un kura izpildes termiņš ir iestājies, bet parādnieks nav izteicis konkrētus iebildumus pret parāda esamību, pamatojumu vai apmēru.
+              </p>
+              <p className="text-sm font-light leading-relaxed text-slate-300">
+                Piemēram, neapmaksāts rēķins par piegādātām precēm vai sniegtajiem pakalpojumiem, neatmaksāts aizdevums vai kavēta īres maksa, ja attiecīgās saistības ir pienācīgi dokumentētas.
+              </p>
+            </div>
+
+            {/* Block 2: Included Scope */}
+            <div className="jp-landing-card-obsidian rounded-2xl border-[#C9A45C]/40 p-6 space-y-3.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
+                <Check className="h-4.5 w-4.5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
+                Fiksētās maksas pirmstiesas pakalpojumā var ietilpt:
+              </h3>
+              <ul className="space-y-2.5 text-sm font-light text-slate-300">
+                {FIXED_FEE_INCLUDED.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Block 3: Exceptions */}
+            <div className="jp-landing-card-obsidian rounded-2xl p-6 space-y-3.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
+                <AlertCircle className="h-4.5 w-4.5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
+                Kad fiksētās maksas pakalpojums nav piemērojams?
+              </h3>
+              <p className="text-sm font-light leading-relaxed text-slate-300">
+                Šis piedāvājums nav paredzēts gadījumiem, kuros nepieciešama padziļināta strīda izskatīšana vai individuāla tiesvedības stratēģija. Piemēram, ja parādnieks apstrīd saistību esamību vai rēķina summu, norāda uz preču vai pakalpojumu trūkumiem, apgalvo, ka saistības nav izpildītas, vai pastāv pretprasījumi un savstarpēji ieskaita prasījumi.
+              </p>
+              <p className="text-sm font-light leading-relaxed text-slate-300">
+                Parādnieka klusēšana pati par sevi nenozīmē, ka viņš ir atzinis parādu vai piekritis tā pamatotībai. Tāpēc katru prasījumu pirms sadarbības uzsākšanas izvērtējam individuāli.
+              </p>
+            </div>
+          </div>
+
+          {/* Scope Boundary Notice + CTA */}
+          <div className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2.5 max-w-3xl text-xs sm:text-sm font-light leading-relaxed text-slate-200">
+              <p>
+                <strong className="font-semibold text-white">
+                  Fiksētā maksa attiecas tikai uz iepriekš saskaņoto pirmstiesas piedziņas pakalpojuma apjomu.
+                </strong>{' '}
+                Tiesvedība, tiesas valsts nodevas, zvērināta tiesu izpildītāja izdevumi, notāru pakalpojumi un citas trešo personu izmaksas tiek aprēķinātas atsevišķi.
+              </p>
+              <p className="text-slate-300">
+                Fiksētās maksas apmēru nosakām atbilstoši parāda summai, dokumentu skaitam un lietas apstākļiem. Izmaksas ir zināmas pirms pakalpojuma uzsākšanas.
+              </p>
+            </div>
+            <div className="w-full lg:w-auto shrink-0">
+              <WhatsAppButton
+                message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+                serviceName="Parādu piedziņa par fiksētu maksu"
+                placement="fixed_fee_spotlight"
+                label="Noskaidrot fiksētās maksas piedāvājumu WhatsApp"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. MŪSU PIEDĀVĀTIE PAKALPOJUMI (Charcoal Canvas) */}
+      <section id="pakalpojumi" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl space-y-2">
+            <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+              Mūsu piedāvātie pakalpojumi
+            </div>
+            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+              Juridiskie risinājumi visos būtiskākajos parādu piedziņas posmos
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {CORE_CAPABILITIES.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <div
+                  key={item.num}
+                  className="jp-landing-card-graphite rounded-2xl p-6 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="jp-landing-numerals text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                      {item.num}
+                    </span>
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
+                      <IconComponent className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm font-light leading-relaxed text-slate-300">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <div className="jp-landing-divider mx-auto max-w-6xl" />
+
+      {/* 5. PRICING SECTION (Gunmetal Grey Canvas + Clear Tabular Gold Numerals) */}
+      <section id="cenas" className="jp-landing-canvas-graphite scroll-mt-20 py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+              Cik maksā parādu piedziņas pakalpojumi?
+            </div>
+            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+              Skaidras izmaksas pirms sadarbības uzsākšanas
+            </h2>
+            <p className="text-sm sm:text-base font-light leading-relaxed text-slate-200">
+              Pakalpojuma izmaksas ir atkarīgas no parāda apmēra, dokumentu skaita, prasījuma sarežģītības un nepieciešamā juridiskā darba apjoma.
+            </p>
+            <p className="text-sm sm:text-base font-medium text-[#DFBE78]">
+              Neapstrīdētiem naudas prasījumiem piedāvājam fiksētas maksas pirmstiesas piedziņas pakalpojumu:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 items-stretch">
+            {PRICING_TIERS.map((tier) => (
+              <div
+                key={tier.tier}
+                className="jp-landing-card-obsidian rounded-2xl border-t-2 border-t-[#C9A45C] p-5 xl:p-6 flex flex-col"
+              >
+                <h3 className="text-base font-semibold text-white leading-snug lg:min-h-[3rem] mb-4">
+                  {tier.tier}
+                </h3>
+                <div className="pt-3.5 border-t border-white/10 space-y-1.5 flex-1">
+                  <div className="text-xs font-medium text-slate-300">
+                    Pakalpojuma maksa:
+                  </div>
+                  <div className="jp-landing-display jp-landing-numerals text-lg sm:text-[19px] font-semibold text-[#DFBE78] leading-snug">
+                    {tier.price}
+                  </div>
+                  {tier.extra && (
+                    <p className="text-[11px] lg:text-[10.5px] xl:text-xs font-normal text-slate-200 leading-relaxed tracking-[-0.01em] whitespace-nowrap">
+                      {tier.extra}
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="jp-landing-card-obsidian rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2.5 max-w-3xl text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+              <p>
+                Norādītās cenas ir sākotnējs piedāvājums vienkāršiem pirmstiesas piedziņas gadījumiem. Galīgā maksa tiek saskaņota pirms darba uzsākšanas, ņemot vērā prasījuma apstākļus, dokumentu skaitu un pakalpojuma apjomu.
+              </p>
+              <p>
+                Ja prasījums ir apstrīdēts, nepieciešama tiesvedība vai cita sarežģītāka juridiskā procedūra, pakalpojuma izmaksas nosakām individuāli.
+              </p>
+              <p>
+                Tiesas valsts nodevas, tiesu izpildītāja izdevumi, notāru un citu trešo personu pakalpojumi nav iekļauti fiksētajā maksā un tiek aprēķināti atsevišķi.
+              </p>
+            </div>
+            <div className="w-full lg:w-auto shrink-0">
+              <WhatsAppButton
+                message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+                serviceName="Parādu piedziņa — izmaksu aprēķins"
+                placement="pricing_cta"
+                label="Noskaidrot sava parāda piedziņas izmaksas"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SADARBĪBAS PROCESS (Charcoal Canvas + Clear Monochrome Legal Scene Backdrop) */}
+      <section
+        id="process"
+        className="relative overflow-hidden jp-landing-canvas-obsidian scroll-mt-20 border-y border-white/10 py-14 sm:py-20"
+      >
+        <img
+          src={legalMonochromeBackdrop}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center grayscale contrast-110 opacity-[0.38]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#101319]/75 via-[#101319]/55 to-[#101319]/80"
+        />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                Sadarbības process
+              </div>
+              <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight drop-shadow-sm">
+                Kā notiek parāda piedziņa – četri skaidri soļi
+              </h2>
+            </div>
+            <WhatsAppButton
+              message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+              serviceName="Parādu piedziņa"
+              placement="process_header"
+              label="Uzsākt situācijas izvērtēšanu"
+              variant="secondary"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {PROCESS_STEPS.map((item) => {
+              const StepIcon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="jp-landing-card-graphite rounded-2xl bg-[#212734]/90 backdrop-blur-xs p-6 flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="jp-landing-display jp-landing-numerals text-2xl font-semibold text-[#DFBE78]">
+                        {item.step}
+                      </span>
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
+                        <StepIcon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                    </div>
+                    <h3 className="text-base font-semibold text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. TARGET AUDIENCE (Gunmetal Grey Canvas) */}
+      <section id="kam-paredzets" className="jp-landing-canvas-graphite scroll-mt-20 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl space-y-2">
+            <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+              Kam pakalpojums ir paredzēts?
+            </div>
+            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+              Palīdzam uzņēmumiem un privātpersonām atgūt neatmaksātos parādus
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="jp-landing-card-obsidian rounded-2xl p-6 sm:p-7 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
+                  <Building2 className="h-4.5 w-4.5" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Uzņēmumiem un komersantiem</h3>
+              </div>
+              <ul className="space-y-2.5 text-sm font-light text-slate-300">
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Neapmaksāti rēķini par piegādātām precēm vai sniegtajiem pakalpojumiem.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Kavēti maksājumi saskaņā ar komerclīgumiem un sadarbības vienošanos.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Nomas maksas parādi, līgumsodi un zaudējumu atlīdzināšanas prasījumi.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Parādi no ārvalstu biznesa partneriem un pārrobežu komercdarījumiem.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Debitoru prasījumu izvērtēšana un pirmstiesas piedziņas organizēšana.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="jp-landing-card-obsidian rounded-2xl p-6 sm:p-7 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
+                  <UserCheck className="h-4.5 w-4.5" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Privātpersonām</h3>
+              </div>
+              <ul className="space-y-2.5 text-sm font-light text-slate-300">
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Neatdoti aizdevumi un parādsaistības, kas izriet no parādzīmēm vai citām vienošanām.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Neapmaksāta īres maksa un komunālie maksājumi.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Zaudējumu atlīdzināšanas prasījumi līgumsaistību pārkāpuma gadījumā.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                  <span>Parādu piedziņa vienkāršotās procedūras un brīdinājuma kārtības ietvaros.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. KĀPĒC IZVĒLĒTIES JUSTIOPRO? (Charcoal Canvas) */}
+      <section id="kapec-justiopro" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span>Kāpēc izvēlēties JustioPro?</span>
+            </div>
+            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+              Juridiskā kompetence, pārdomāta stratēģija un skaidra sadarbība
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {WHY_JUSTIOPRO_DEBT.map((item) => (
+              <div
+                key={item.num}
+                className="jp-landing-card-graphite rounded-2xl p-6 space-y-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="jp-landing-display jp-landing-numerals text-xl font-semibold text-[#DFBE78]">
+                    {item.num}
+                  </span>
+                  <Check className="h-4 w-4 text-[#DFBE78]" aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-semibold text-white leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="jp-landing-divider mx-auto max-w-6xl" />
+
+      {/* 9. BUJ — BIEŽĀK UZDOTIE JAUTĀJUMI PAR PARĀDU PIEDZIŅU (Gunmetal Grey Canvas + Right Sticky Anchor) */}
+      <section id="buj" className="jp-landing-canvas-graphite scroll-mt-20 py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Right Sticky Header + Quick Action Panel */}
+            <div className="lg:col-span-4 lg:order-2 space-y-4 lg:sticky lg:top-24">
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                  <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Biežāk uzdotie jautājumi</span>
+                </div>
+                <h2 className="jp-landing-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+                  FAQ – Biežāk uzdotie jautājumi par parādu piedziņu
+                </h2>
+              </div>
+
+              <div className="jp-landing-card-obsidian rounded-2xl p-5 space-y-3.5">
+                <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+                  Ja Jūsu jautājums nav iekļauts biežāk uzdoto jautājumu sarakstā, atsūtiet īsu situācijas aprakstu WhatsApp – izvērtēsim dokumentus un ieteiksim piemērotāko rīcību.
+                </p>
+                <WhatsAppButton
+                  message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+                  serviceName="Parādu piedziņa — BUJ konsultācija"
+                  placement="faq_sticky_panel"
+                  label="Uzdot jautājumu WhatsApp"
+                  variant="secondary"
+                  className="w-full justify-center"
+                />
+              </div>
+            </div>
+
+            {/* Left Scrolling FAQ Cards */}
+            <div className="lg:col-span-8 lg:order-1 space-y-4">
+              {DEBT_BUJ_ITEMS.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="jp-landing-card-obsidian rounded-2xl p-6 space-y-2.5"
+                >
+                  <h3 className="text-base sm:text-lg font-semibold text-[#DFBE78] leading-snug">
+                    {faq.question}
+                  </h3>
+                  <p className="text-sm font-light leading-relaxed text-slate-300">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. FREE INITIAL CONSULTATION SPOTLIGHT (Charcoal Canvas + Gold Bordered Card) */}
+      <section id="bezmaksas-konsultacija" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="jp-landing-card-graphite rounded-2xl border-[#C9A45C]/45 p-6 sm:p-10 space-y-6">
+            <div className="space-y-2.5 max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Nezināt, ar ko sākt parāda piedziņu?</span>
+              </div>
+              <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+                Saņemiet bezmaksas sākotnējo konsultāciju līdz 15 minūtēm!
+              </h2>
+            </div>
+
+            <div className="space-y-3.5 text-sm sm:text-base font-light leading-relaxed text-slate-200 max-w-3xl">
+              <p>
+                Ne vienmēr ir skaidrs, kā rīkoties, ja klients nav samaksājis rēķinu, sadarbības partneris kavē maksājumu vai aizdevums nav atmaksāts.
+              </p>
+              <p>
+                Sazinieties ar JustioPro un īsi pastāstiet par savu situāciju. Sākotnējās konsultācijas laikā noskaidrosim būtiskākos apstākļus, pārrunāsim iespējamos parāda atgūšanas risinājumus un informēsim par turpmākajiem soļiem un pakalpojuma izmaksām.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#C9A45C]/35 bg-[#151A24] p-4 sm:p-5">
+              <p className="text-xs sm:text-sm font-medium leading-relaxed text-slate-100">
+                Bezmaksas konsultācija ilgst līdz 15 minūtēm un ir paredzēta sākotnējai situācijas noskaidrošanai. Tā neietver dokumentu detalizētu juridisko analīzi, juridiskā atzinuma sagatavošanu vai individuālas piedziņas stratēģijas izstrādi.
+              </p>
+            </div>
+
+            <div className="pt-1">
+              <WhatsAppButton
+                message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+                serviceName="Bezmaksas sākotnējā konsultācija parādu piedziņā"
+                placement="free_consultation_spotlight"
+                label="Pieteikt bezmaksas konsultāciju WhatsApp"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. CLOSING CTA SECTION + RELEVANT INTERNAL LINKS */}
+      <section className="jp-landing-closing-obsidian border-t border-[#C9A45C]/30 py-14 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            <span>Atgūstiet kontroli pār saviem finanšu prasījumiem</span>
+          </div>
+          <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+            Neatlieciet parāda piedziņu – mēs izvērtēsim Jūsu iespējas rīkoties jau šodien
+          </h2>
+          <div className="space-y-3 text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            <p>
+              Jo savlaicīgāk tiek izvērtēts parāda pamatojums un uzsākta atbilstoša rīcība, jo vairāk iespēju var būt parāda atgūšanai.
+            </p>
+            <p>
+              Sazinieties ar JustioPro, lai pārrunātu savu situāciju un noskaidrotu piemērotāko pirmstiesas vai tiesas piedziņas risinājumu.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <WhatsAppButton
+              message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+              serviceName="Parādu piedziņa"
+              placement="closing_cta"
+              label="Sazināties ar JustioPro WhatsApp"
+            />
+          </div>
+          <p className="text-xs sm:text-sm font-medium text-[#DFBE78] pt-1">
+            JustioPro – juridiskie pakalpojumi parādu un zaudējumu piedziņā.
+          </p>
+
+          {/* Subtle Internal Navigation Links to Existing JustioPro Website Sections (BUJ link removed per request) */}
+          <nav
+            aria-label="Saistītās JustioPro mājaslapas sadaļas"
+            className="pt-6 mt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300"
+          >
+            <Link
+              to="/darbibas-jomas"
+              className="inline-flex items-center gap-1 hover:text-[#DFBE78] transition-colors"
+            >
+              <span>Visas darbības jomas</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/kontakti"
+              className="inline-flex items-center gap-1 hover:text-[#DFBE78] transition-colors"
+            >
+              <span>Kontaktinformācija un pieteikuma forma</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
+            </Link>
+          </nav>
+        </div>
+      </section>
+    </LandingLayout>
+  );
+}
