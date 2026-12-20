@@ -54,37 +54,43 @@ const CORE_CAPABILITIES = [
   {
     num: '01',
     icon: FileWarning,
-    title: '01 — Pirmstiesas parādu piedziņa un maksājuma pieprasījumi',
+    stackOffset: 'top-[76px]',
+    title: 'Pirmstiesas parādu piedziņa un maksājuma pieprasījumi',
     desc: 'Sagatavojam juridiski pamatotas pretenzijas, brīdinājumus un maksājuma pieprasījumus, kā arī parāda aprēķinus, norādot prasījuma pamatojumu, apmēru un saistību izpildes termiņu.',
   },
   {
     num: '02',
     icon: FileCheck2,
-    title: '02 — Saistību piespiedu izpilde brīdinājuma kārtībā',
+    stackOffset: 'top-[86px]',
+    title: 'Saistību piespiedu izpilde brīdinājuma kārtībā',
     desc: 'Izvērtējam šīs procedūras piemērošanas iespējas un sagatavojam nepieciešamos pieteikumus tiesai dokumentāri pamatotu un likumā noteiktajiem kritērijiem atbilstošu naudas prasījumu piedziņai. Procedūru var piemērot prasījumiem, kuru parāda summa nepārsniedz 15 000 EUR, ja izpildīti arī pārējie Civilprocesa likuma nosacījumi.',
   },
   {
     num: '03',
     icon: ClipboardCheck,
-    title: '03 — Prasības pieteikumi vienkāršotajā procedūrā',
+    stackOffset: 'top-[96px]',
+    title: 'Prasības pieteikumi vienkāršotajā procedūrā',
     desc: 'Sagatavojam prasības pieteikumus naudas piedziņai vienkāršotajā procedūrā, ja galvenā parāda summa prasības iesniegšanas dienā nepārsniedz 3 000 EUR un ir izpildīti likumā noteiktie priekšnoteikumi.',
   },
   {
     num: '04',
     icon: Gavel,
-    title: '04 — Prasības pieteikumi vispārējā tiesvedības kārtībā',
+    stackOffset: 'top-[106px]',
+    title: 'Prasības pieteikumi vispārējā tiesvedības kārtībā',
     desc: 'Sagatavojam prasības pieteikumus, paskaidrojumus, apelācijas un kasācijas sūdzības, kā arī pārstāvam klienta intereses tiesās un šķīrējtiesās parādu un zaudējumu piedziņas lietās.',
   },
   {
     num: '05',
     icon: Handshake,
-    title: '05 — Vienošanās par parāda atmaksu un izlīgumi',
+    stackOffset: 'top-[116px]',
+    title: 'Vienošanās par parāda atmaksu un izlīgumi',
     desc: 'Sniedzam juridisko palīdzību pārrunās ar parādnieku, sagatavojam vienošanās par parāda atmaksas grafiku un izlīgumus pirmstiesas un tiesvedības stadijā.',
   },
   {
     num: '06',
     icon: Globe2,
-    title: '06 — Spriedumu izpilde un sadarbība ar zvērinātiem tiesu izpildītājiem',
+    stackOffset: 'top-[126px]',
+    title: 'Spriedumu izpilde un sadarbība ar zvērinātiem tiesu izpildītājiem',
     desc: 'Sniedzam juridisko palīdzību izpildu dokumentu sagatavošanā un piedziņas procesa organizēšanā sadarbībā ar zvērinātiem tiesu izpildītājiem. Pārrobežu prasījumos izvērtējam Eiropas maksājuma rīkojuma un Eiropas kontu apķīlāšanas rīkojuma piemērošanas iespējas.',
   },
 ];
@@ -92,7 +98,7 @@ const CORE_CAPABILITIES = [
 const PRICING_TIERS = [
   {
     tier: 'Vienkāršs prasījums līdz 500 EUR',
-    price: '79 EUR.',
+    price: '79 EUR',
     extra: '',
   },
   {
@@ -116,25 +122,25 @@ const PROCESS_STEPS = [
   {
     step: '1.',
     icon: FileSearch,
-    title: '1. Parāda un dokumentu izvērtēšana',
+    title: 'Parāda un dokumentu izvērtēšana',
     desc: 'Iepazīstamies ar Jūsu situāciju un izvērtējam līgumus, rēķinus, pavadzīmes, parādzīmes un savstarpējo saraksti. Nosakām prasījuma tiesisko pamatojumu un iespējamos parāda atgūšanas risinājumus.',
   },
   {
     step: '2.',
     icon: Send,
-    title: '2. Pirmstiesas brīdinājums un pārrunas',
+    title: 'Pirmstiesas brīdinājums un pārrunas',
     desc: 'Sagatavojam juridiski korektu brīdinājumu vai maksājuma pieprasījumu un, ja nepieciešams, sniedzam juridisko palīdzību pārrunās ar parādnieku, lai panāktu parāda atmaksu vai vienošanos par maksājumu grafiku.',
   },
   {
     step: '3.',
     icon: Scale,
-    title: '3. Tiesvedība vai cita tiesiskā piedziņas procedūra',
+    title: 'Tiesvedība vai cita tiesiskā piedziņas procedūra',
     desc: 'Ja parādnieks labprātīgi neizpilda saistības, izvērtējam piemērotāko tiesisko procedūru un sagatavojam nepieciešamos dokumentus – pieteikumu saistību piespiedu izpildei brīdinājuma kārtībā, prasības pieteikumu vienkāršotajā procedūrā vai prasības pieteikumu vispārējā tiesvedības kārtībā.',
   },
   {
     step: '4.',
     icon: Briefcase,
-    title: '4. Sprieduma izpilde un sadarbība ar tiesu izpildītāju',
+    title: 'Sprieduma izpilde un sadarbība ar tiesu izpildītāju',
     desc: 'Ja par labu kreditoram tiek pieņemts izpildei nododams nolēmums, palīdzam sagatavot un iesniegt izpildu dokumentus zvērinātam tiesu izpildītājam un sniedzam juridisko palīdzību turpmākajā izpildes procesā.',
   },
 ];
@@ -142,22 +148,22 @@ const PROCESS_STEPS = [
 const WHY_JUSTIOPRO_DEBT = [
   {
     num: '1.',
-    title: '1. Individuāls situācijas un risku izvērtējums',
+    title: 'Individuāls situācijas un risku izvērtējums',
     desc: 'Katru prasījumu izvērtējam atsevišķi – analizējam dokumentus, pierādījumus, parāda apmēru un parādnieka situāciju, lai noteiktu piemērotāko piedziņas risinājumu.',
   },
   {
     num: '2.',
-    title: '2. 20 gadu praktiskā pieredze',
+    title: '20 gadu praktiskā pieredze',
     desc: 'Mūsu praktiskā pieredze ļauj orientēties dažādos parādu piedziņas jautājumos – no pirmstiesas pārrunām un vienošanos sagatavošanas līdz tiesvedībai un nolēmumu izpildes procesam.',
   },
   {
     num: '3.',
-    title: '3. Skaidras un paredzamas izmaksas',
+    title: 'Skaidras un paredzamas izmaksas',
     desc: 'Pirms sadarbības uzsākšanas pārrunājam pakalpojuma apjomu un izmaksas. Neapstrīdētiem naudas prasījumiem piedāvājam arī fiksētas maksas pirmstiesas piedziņas modeli.',
   },
   {
     num: '4.',
-    title: '4. Juridiskā palīdzība visā piedziņas procesā',
+    title: 'Juridiskā palīdzība visā piedziņas procesā',
     desc: 'Palīdzam sagatavot nepieciešamos dokumentus, izvēlēties piemērotāko tiesisko procedūru, pārstāvam klienta intereses tiesvedībā un sadarbojamies ar zvērinātiem tiesu izpildītājiem.',
   },
 ];
@@ -509,43 +515,66 @@ export default function DebtRecoveryLandingPage({
         </div>
       </section>
 
-      {/* 4. MŪSU PIEDĀVĀTIE PAKALPOJUMI (Charcoal Canvas) */}
+      {/* 4. MŪSU PIEDĀVĀTIE PAKALPOJUMI (Sticky Stacking Dossier Deck — Desktop & Mobile) */}
       <section id="pakalpojumi" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="max-w-3xl space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
-              Mūsu piedāvātie pakalpojumi
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                Mūsu piedāvātie pakalpojumi
+              </div>
+              <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+                Juridiskie risinājumi visos būtiskākajos parādu piedziņas posmos
+              </h2>
+              <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+                Ritiniet uz leju, lai secīgi apskatītu visus sešus piedziņas virzienus — no pirmstiesas pieprasījumiem līdz sprieduma izpildei.
+              </p>
+              <div className="hidden lg:flex flex-wrap gap-2 pt-2">
+                {CORE_CAPABILITIES.map((item) => (
+                  <a
+                    key={item.num}
+                    href={`#debt-cap-${item.num}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document
+                        .getElementById(`debt-cap-${item.num}`)
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }}
+                    className="jp-landing-numerals rounded-lg border border-[#C9A45C]/35 bg-[#1D222D] px-2.5 py-1 text-xs font-semibold text-[#DFBE78] hover:border-[#DFBE78] transition-colors"
+                  >
+                    {item.num}
+                  </a>
+                ))}
+              </div>
             </div>
-            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-              Juridiskie risinājumi visos būtiskākajos parādu piedziņas posmos
-            </h2>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CORE_CAPABILITIES.map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <div
-                  key={item.num}
-                  className="jp-landing-card-graphite rounded-2xl p-6 space-y-3"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="jp-landing-numerals text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
-                      {item.num}
-                    </span>
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
-                      <IconComponent className="h-4 w-4" aria-hidden="true" />
+            <div className="lg:col-span-7 space-y-5 pb-4">
+              {CORE_CAPABILITIES.map((item) => {
+                const IconComponent = item.icon;
+                return (
+                  <article
+                    id={`debt-cap-${item.num}`}
+                    key={item.num}
+                    className={`sticky ${item.stackOffset} jp-landing-card-graphite rounded-2xl border-t-2 border-t-[#C9A45C]/80 p-5 sm:p-7 space-y-3 shadow-2xl scroll-mt-24`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="jp-landing-display jp-landing-numerals text-lg sm:text-xl font-semibold tracking-wider text-[#DFBE78]">
+                        {item.num}
+                      </span>
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
+                        <IconComponent className="h-4.5 w-4.5" aria-hidden="true" />
+                      </div>
                     </div>
-                  </div>
-                  <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm font-light leading-relaxed text-slate-300">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
+                    <h3 className="text-base sm:text-xl font-semibold text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-200">
+                      {item.desc}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -587,7 +616,7 @@ export default function DebtRecoveryLandingPage({
                     {tier.price}
                   </div>
                   {tier.extra && (
-                    <p className="text-[11px] lg:text-[10.5px] xl:text-xs font-normal text-slate-200 leading-relaxed tracking-[-0.01em] whitespace-nowrap">
+                    <p className="text-[11px] lg:text-[10.5px] xl:text-xs font-normal text-slate-200 leading-relaxed tracking-[-0.01em] whitespace-normal min-[360px]:whitespace-nowrap">
                       {tier.extra}
                     </p>
                   )}
@@ -919,9 +948,6 @@ export default function DebtRecoveryLandingPage({
               label="Sazināties ar JustioPro WhatsApp"
             />
           </div>
-          <p className="text-xs sm:text-sm font-medium text-[#DFBE78] pt-1">
-            JustioPro – juridiskie pakalpojumi parādu un zaudējumu piedziņā.
-          </p>
 
           {/* Subtle Internal Navigation Links to Existing JustioPro Website Sections (BUJ link removed per request) */}
           <nav

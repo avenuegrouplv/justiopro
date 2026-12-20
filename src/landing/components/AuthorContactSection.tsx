@@ -6,7 +6,7 @@ import WhatsAppButton from './WhatsAppButton';
  * Vienota "Par mums" / juristu profilu un kontaktinformācijas sadaļa mērķlapu noslēgumā.
  * Kad būs pieejams portreta foto, norādiet faila ceļu `AUTHOR_PHOTO_URL` (piem., '/kaspars-linters.webp').
  */
-export const AUTHOR_PHOTO_URL = '';
+export const AUTHOR_PHOTO_URL = '/portfolio.webp';
 export const SECOND_LAWYER_PHOTO_URL = '';
 
 interface AuthorContactSectionProps {
@@ -35,26 +35,26 @@ export default function AuthorContactSection({
 
         {/* Divas vienāda izmēra profila kartītes horizontāli blakus */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          {/* 1. Kartiņa: Mag. iur. Kaspars Linters */}
-          <article className="h-full flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1D222D] p-5 sm:p-6 shadow-lg space-y-5">
-            <div className="space-y-5 flex-1 flex flex-col">
-              {/* Foto rāmītis (+8% lielāks: 104px / 121px) un vārds zem foto */}
-              <div className="flex flex-col items-center text-center gap-3.5 pb-4 border-b border-white/10">
+          {/* 1. Kartiņa: Kaspars Linters */}
+          <article className="h-full flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1D222D] p-4 sm:p-5 shadow-lg space-y-4">
+            <div className="space-y-3.5 flex-1 flex flex-col">
+              {/* Foto rāmītis (+8% lielāks: 123px / 144px) un vārds zem foto */}
+              <div className="flex flex-col items-center text-center gap-3 pb-3 border-b border-white/10">
                 {AUTHOR_PHOTO_URL ? (
-                  <div className="h-[104px] w-[104px] sm:h-[121px] sm:w-[121px] overflow-hidden rounded-full border-2 border-[#C9A45C]/60 bg-[#161A22] shadow-md shrink-0">
+                  <div className="h-[123px] w-[123px] sm:h-[144px] sm:w-[144px] overflow-hidden rounded-full border-2 border-[#C9A45C]/65 bg-[#161A22] shadow-md shrink-0">
                     <img
                       src={AUTHOR_PHOTO_URL}
-                      alt="Mag. iur. Kaspars Linters — JustioPro jurists"
+                      alt="Kaspars Linters — JustioPro jurists"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-[50%_38%]"
                       loading="lazy"
                       decoding="async"
                     />
                   </div>
                 ) : (
                   <div
-                    aria-label="Apaļš portreta foto vietturis — Mag. iur. Kaspars Linters"
-                    className="flex h-[104px] w-[104px] sm:h-[121px] sm:w-[121px] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-2 border-[#C9A45C]/45 bg-gradient-to-b from-[#2A3140] to-[#171B24] p-2 text-center shadow-md shrink-0"
+                    aria-label="Apaļš portreta foto vietturis — Kaspars Linters"
+                    className="flex h-[123px] w-[123px] sm:h-[144px] sm:w-[144px] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-2 border-[#C9A45C]/45 bg-gradient-to-b from-[#2A3140] to-[#171B24] p-2 text-center shadow-md shrink-0"
                   >
                     <Scale className="h-5 w-5 text-[#DFBE78]" aria-hidden="true" />
                     <div className="jp-landing-display text-sm font-semibold tracking-wider text-white leading-none">
@@ -66,22 +66,23 @@ export default function AuthorContactSection({
                   </div>
                 )}
 
-                <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                  Mag. iur. Kaspars Linters
+                <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold tracking-normal px-1 text-[#FFFFFF]">
+                  Kaspars Linters
                 </h3>
               </div>
 
-              {/* Specializācija un pieredzes apraksts */}
-              <div className="space-y-2.5 text-xs sm:text-sm font-light leading-relaxed text-slate-300 flex-1">
+              {/* Specializācija, izglītība un pieredzes apraksts */}
+              <div className="space-y-2 text-xs sm:text-sm font-light leading-relaxed text-slate-300">
                 <p className="text-slate-200">
                   <span className="font-semibold text-[#DFBE78]">Specializācija:</span>{' '}
                   civiltiesības, līgumtiesības, komerctiesības un korporatīvās tiesības, e-komercijas uzņēmumu juridiskā apkalpošana, parādu piedziņa, nekustamo īpašumu darījumi un normatīvās atbilstības (Compliance) jautājumi.
                 </p>
-                <p>
-                  Vairāk nekā 20 gadu pieredze juridiskajā darbā, konsultējot uzņēmumus un privātpersonas civiltiesību, līgumtiesību un komerctiesību jautājumos, tostarp nodrošinot juridisko apkalpošanu e-komercijas uzņēmumiem.
+                <p className="text-slate-200">
+                  <span className="font-semibold text-[#DFBE78]">Izglītība:</span>{' '}
+                  Mag.iur. BA &quot;Turība&quot;, Brussels School of Competition
                 </p>
                 <p>
-                  Profesionālā specializācija ietver līgumu sagatavošanu, izvērtēšanu un saskaņošanu, uzņēmumu korporatīvo jautājumu risināšanu, juridisko izpēti (<em>Due Diligence</em>), uzņēmumu ikdienas juridisko jautājumu risināšanu, izsniegto kredītu apkalpošanas jautājumus, kā arī strīdu risināšanu ārpustiesas un tiesas ceļā.
+                  Vairāk nekā 20 gadu pieredze juridiskajā darbā, sniedzot juridisko palīdzību uzņēmumiem un privātpersonām dažādos tiesību jautājumos.
                 </p>
               </div>
 
@@ -166,17 +167,17 @@ export default function AuthorContactSection({
           </article>
 
           {/* 2. Kartiņa: Otrā profila sagatave identiskā formā */}
-          <article className="h-full flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1D222D] p-5 sm:p-6 shadow-lg space-y-5">
-            <div className="space-y-5 flex-1 flex flex-col">
-              {/* Foto rāmītis (+8% lielāks: 104px / 121px) un vārds zem foto */}
-              <div className="flex flex-col items-center text-center gap-3.5 pb-4 border-b border-white/10">
+          <article className="h-full flex flex-col justify-between rounded-2xl border border-white/12 bg-[#1D222D] p-4 sm:p-5 shadow-lg space-y-4">
+            <div className="space-y-3.5 flex-1 flex flex-col">
+              {/* Foto rāmītis (+8% lielāks: 123px / 144px) un vārds zem foto */}
+              <div className="flex flex-col items-center text-center gap-3 pb-3 border-b border-white/10">
                 {SECOND_LAWYER_PHOTO_URL ? (
-                  <div className="h-[104px] w-[104px] sm:h-[121px] sm:w-[121px] overflow-hidden rounded-full border-2 border-[#C9A45C]/60 bg-[#161A22] shadow-md shrink-0">
+                  <div className="h-[123px] w-[123px] sm:h-[144px] sm:w-[144px] overflow-hidden rounded-full border-2 border-[#C9A45C]/65 bg-[#161A22] shadow-md shrink-0">
                     <img
                       src={SECOND_LAWYER_PHOTO_URL}
                       alt="Vārds, uzvārds — JustioPro jurists"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-[50%_38%]"
                       loading="lazy"
                       decoding="async"
                     />
@@ -184,7 +185,7 @@ export default function AuthorContactSection({
                 ) : (
                   <div
                     aria-label="Apaļš portreta foto vietturis — Vārds, uzvārds"
-                    className="flex h-[104px] w-[104px] sm:h-[121px] sm:w-[121px] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-2 border-[#C9A45C]/45 bg-gradient-to-b from-[#2A3140] to-[#171B24] p-2 text-center shadow-md shrink-0"
+                    className="flex h-[123px] w-[123px] sm:h-[144px] sm:w-[144px] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-2 border-[#C9A45C]/45 bg-gradient-to-b from-[#2A3140] to-[#171B24] p-2 text-center shadow-md shrink-0"
                   >
                     <UserRound className="h-5 w-5 text-[#DFBE78]" aria-hidden="true" />
                     <div className="text-[9px] uppercase tracking-wider text-slate-400 leading-none">
@@ -193,15 +194,18 @@ export default function AuthorContactSection({
                   </div>
                 )}
 
-                <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold text-white tracking-tight">
+                <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold tracking-normal px-1 text-[#FFFFFF]">
                   Vārds, uzvārds
                 </h3>
               </div>
 
-              {/* Specializācija (tukša vieta sagatavei) */}
-              <div className="space-y-2.5 text-xs sm:text-sm font-light leading-relaxed text-slate-300 flex-1">
-                <p className="text-slate-200 min-h-[4.5rem]">
+              {/* Specializācija un izglītība (tukša vieta sagatavei) */}
+              <div className="space-y-2 text-xs sm:text-sm font-light leading-relaxed text-slate-300 flex-1">
+                <p className="text-slate-200 min-h-[3.5rem]">
                   <span className="font-semibold text-[#DFBE78]">Specializācija:</span>{' '}
+                </p>
+                <p className="text-slate-200">
+                  <span className="font-semibold text-[#DFBE78]">Izglītība:</span>{' '}
                 </p>
               </div>
 

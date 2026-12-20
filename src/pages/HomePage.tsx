@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import ContactFormSection from '../components/ContactFormSection';
+import GoogleReviewsSection from '../components/GoogleReviewsSection';
 import { PolicyModalType } from '../types';
 import { COMPANY_INFO } from '../data/content';
 import { useTranslation } from '../translations';
@@ -590,7 +591,10 @@ export default function HomePage({ onOpenLightbox, onOpenPolicy }: HomePageProps
         </div>
       </section>
 
-      {/* 5. CONTACT FORM & INFO SECTION (With prominent image on homepage) */}
+      {/* 5. SYNCED GOOGLE REVIEWS (read-only, no stars, no submission form) */}
+      <GoogleReviewsSection theme="light" />
+
+      {/* 6. CONTACT FORM & INFO SECTION (With prominent image on homepage) */}
       <ContactFormSection id="home-contact-section" showBottomImage={true} />
     </div>
   );

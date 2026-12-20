@@ -34,7 +34,7 @@ export default function Footer({ onOpenPolicy }: FooterProps) {
               className="inline-flex items-center gap-3 focus:outline-hidden"
             >
               <img
-                src="/Justiopro-logo.webp"
+                src="/logo-share/Logo_new_landing.png"
                 alt="JustioPro Logo"
                 width={220}
                 height={46}

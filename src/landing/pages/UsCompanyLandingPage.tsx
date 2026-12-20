@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Landmark,
@@ -20,6 +20,8 @@ import {
   HelpCircle,
   Check,
   Info,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { PolicyModalType } from '../../types';
 import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
@@ -58,7 +60,7 @@ const HERO_DELIVERABLE_SUMMARY = [
   {
     icon: Landmark,
     label: 'Biznesa bankas konts',
-    note: 'Atbalsts dokumentiem un pieteikumam',
+    note: 'Nepieciešamo pieteikumu un dokumentu iesniegšana',
   },
   {
     icon: CreditCard,
@@ -67,8 +69,8 @@ const HERO_DELIVERABLE_SUMMARY = [
   },
   {
     icon: MessageSquare,
-    label: 'Konsultācijas pēc reģistrācijas',
-    note: 'Dokumentācija un administratīvie jautājumi',
+    label: 'Atbalsts pēc reģistrācijas',
+    note: 'Juridiskie un administratīvie jautājumi',
   },
 ];
 
@@ -105,42 +107,42 @@ const US_SERVICES_BENTO = [
     num: '01',
     spanClass: 'lg:col-span-7',
     icon: Building2,
-    title: '1. Uzņēmuma reģistrācija ASV (Delavērā)',
-    desc: 'Sagatavojam LLC dibināšanai nepieciešamos dokumentus un organizējam uzņēmuma reģistrāciju Delavēras štatā. Pakalpojums paredzēts gan individuāliem dibinātājiem, gan uzņēmumiem ar vairākiem dalībniekiem.',
+    title: 'Uzņēmuma reģistrācija ASV (Delavērā)',
+    desc: 'Sagatavojam uzņēmuma (LLC) dibināšanai nepieciešamos pieteikumus un dokumentus. Pakalpojums paredzēts gan individuāliem dibinātājiem, gan uzņēmumiem ar vairākiem dalībniekiem.',
   },
   {
     num: '02',
     spanClass: 'lg:col-span-5',
     icon: FileCheck,
-    title: '2. EIN nodokļu identifikācijas numura iegūšana',
-    desc: 'Palīdzam sagatavot un iesniegt nepieciešamo dokumentāciju ASV federālā darba devēja identifikācijas numura (EIN) saņemšanai. Šis numurs tiek piešķirts atsevišķā procedūrā pēc uzņēmuma reģistrācijas un uzņēmumam parasti ir nepieciešams nodokļu administrēšanas un dažādu finanšu pakalpojumu izmantošanas vajadzībām.',
+    title: 'EIN nodokļu identifikācijas numura iegūšana',
+    desc: 'Sagatavojam nepieciešamos pieteikumus un dokumentus ASV federālā darba devēja identifikācijas numura (EIN) saņemšanai. Šis numurs tiek piešķirts atsevišķā procedūrā pēc uzņēmuma reģistrācijas.',
   },
   {
     num: '03',
     spanClass: 'lg:col-span-5',
     icon: MapPin,
-    title: '3. Reģistrētā aģenta un adreses pakalpojums',
-    desc: 'Organizējam Delavēras štatā reģistrēta aģenta pakalpojumu un uzņēmuma reģistrētās adreses nodrošināšanu atbilstoši attiecīgā štata prasībām.',
+    title: 'Juridiskās adreses noformēšana',
+    desc: 'Organizējam Delavēras štatā uzņēmuma juridiskās adreses nodrošināšanu atbilstoši attiecīgā štata prasībām.',
   },
   {
     num: '04',
     spanClass: 'lg:col-span-7',
     icon: Landmark,
-    title: '4. Biznesa bankas konta atvēršana',
-    desc: 'Palīdzam sagatavot bankas konta atvēršanai nepieciešamos dokumentus un organizēt pieteikšanās procesu izvēlētajā finanšu iestādē. Konsultējam par pamatprasībām un informāciju, ko banka var pieprasīt no uzņēmuma un tā īpašniekiem; konta atvēršanas lēmumu pieņem attiecīgā finanšu iestāde pēc individuāla izvērtējuma.',
+    title: 'Biznesa bankas konta atvēršana',
+    desc: 'Sagatavojam biznesa bankas konta atvēršanai nepieciešamos pieteikumus un dokumentus, vajadzības gadījumā vedam pārrunas ar konkrētā maksājumu pakalpojuma sniedzējiem.',
   },
   {
     num: '05',
     spanClass: 'lg:col-span-7',
     icon: CreditCard,
-    title: '5. Stripe biznesa konta izveide un pieslēgšana',
-    desc: 'Palīdzam sagatavot uzņēmuma un tā darbības informāciju, kas nepieciešama Stripe maksājumu konta pieteikšanai un pieslēgšanai. Sniedzam praktisku atbalstu, lai uzņēmums varētu uzsākt tiešsaistes maksājumu pieņemšanas procesa organizēšanu, ņemot vērā pakalpojuma sniedzēja prasības un pārbaudes kārtību.',
+    title: 'Stripe biznesa konta izveide un pieslēgšana',
+    desc: 'Palīdzam atvērt Stripe maksājumu kontu un pieslēgšanu. Sniedzam atbalstu, lai uzņēmums varētu uzsākt tiešsaistes maksājumu pieņemšanu.',
   },
   {
     num: '06',
     spanClass: 'lg:col-span-5',
     icon: MessageSquare,
-    title: '6. Konsultācijas par uzņēmuma darbību pēc reģistrācijas',
+    title: 'Atbalsts uzņēmuma darbībai pēc reģistrācijas',
     desc: 'Sniedzam konsultācijas par turpmākajiem soļiem pēc uzņēmuma dibināšanas, tostarp par uzņēmuma dokumentāciju, administratīvajām prasībām un juridiskajiem jautājumiem, kas saistīti ar uzņēmuma darbību ASV.',
   },
 ];
@@ -149,32 +151,32 @@ const US_PROCESS_STEPS = [
   {
     step: '01',
     icon: ClipboardList,
-    title: '1. Sākotnējā konsultācija un biznesa ieceres izvērtēšana',
+    title: 'Sākotnējā konsultācija un biznesa ieceres izvērtēšana',
     desc: 'Noskaidrojam Jūsu biznesa modeli, plānoto darbības jomu, dibinātāju skaitu un citus būtiskus apstākļus. Pārrunājam uzņēmuma dibināšanas procesu, nepieciešamo informāciju un turpmākos soļus.',
   },
   {
     step: '02',
     icon: Building2,
-    title: '2. Dokumentu sagatavošana un LLC reģistrācija',
-    desc: 'Sagatavojam uzņēmuma dibināšanai nepieciešamos dokumentus un organizējam LLC reģistrāciju Delavēras štatā. Vienlaikus tiek organizēts reģistrētā aģenta un reģistrētās adreses pakalpojums.',
+    title: 'Dokumentu sagatavošana un LLC reģistrācija',
+    desc: 'Sagatavojam uzņēmuma dibināšanai nepieciešamos dokumentus un organizējam LLC reģistrāciju Delavēras štatā.',
   },
   {
     step: '03',
     icon: FileCheck,
-    title: '3. EIN numura iegūšana',
-    desc: 'Pēc uzņēmuma reģistrācijas sagatavojam nepieciešamo pieteikumu un organizējam EIN numura saņemšanas procesu ASV nodokļu administrācijā (IRS).',
+    title: 'EIN numura iegūšana',
+    desc: 'Pēc uzņēmuma reģistrācijas sagatavojam nepieciešamo pieteikumu un organizējam EIN numura saņemšanu ASV nodokļu administrācijā (IRS).',
   },
   {
     step: '04',
     icon: CreditCard,
-    title: '4. Bankas konta un Stripe pieslēgšanas process',
-    desc: 'Palīdzam sagatavot nepieciešamo dokumentāciju un organizēt pieteikšanos biznesa bankas kontam un Stripe maksājumu pakalpojumam, ņemot vērā attiecīgo pakalpojumu sniedzēju prasības.',
+    title: 'Bankas konta un Stripe pieslēgšanas process',
+    desc: 'Sagatavojam nepieciešamos pieteikumus un dokumentāciju biznesa bankas konta atvēršanai un Stripe maksājumu pakalpojumu pieslēgšanai.',
   },
   {
     step: '05',
     icon: MessageSquare,
-    title: '5. Konsultācijas par turpmāko uzņēmuma darbību',
-    desc: 'Pēc reģistrācijas sniedzam nepieciešamos skaidrojumus par uzņēmuma turpmāko darbību un ar to saistītajiem juridiskajiem un administratīvajiem jautājumiem.',
+    title: 'Atbalsts uzņēmuma darbībai pēc reģistrācijas',
+    desc: 'Kad uzņēmums reģistrēts un maksājumu infrastruktūra sagatavota, palīdzam ar praktiskiem skaidrojumiem par uzņēmuma ikdienas pārvaldību, pārskatu kārtību un līgumu sagatavošanu.',
   },
 ];
 
@@ -232,6 +234,50 @@ const US_FAQ_ITEMS: SEOFaqItem[] = [
 export default function UsCompanyLandingPage({
   onOpenPolicy,
 }: UsCompanyLandingPageProps) {
+  const servicesTrackRef = useRef<HTMLDivElement | null>(null);
+  const [activeServiceIdx, setActiveServiceIdx] = useState<number>(0);
+
+  useEffect(() => {
+    const track = servicesTrackRef.current;
+    if (!track) return;
+
+    const handleScroll = () => {
+      const children = Array.from(track.children) as HTMLElement[];
+      if (!children.length) return;
+      const trackLeft = track.scrollLeft;
+      let closestIdx = 0;
+      let minDist = Number.POSITIVE_INFINITY;
+      children.forEach((child, idx) => {
+        const dist = Math.abs(child.offsetLeft - track.offsetLeft - trackLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      setActiveServiceIdx(closestIdx);
+    };
+
+    handleScroll();
+    track.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      track.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const scrollToServiceSlide = (index: number) => {
+    const track = servicesTrackRef.current;
+    if (!track) return;
+    const clamped = Math.max(0, Math.min(US_SERVICES_BENTO.length - 1, index));
+    const target = track.children[clamped] as HTMLElement | undefined;
+    if (target) {
+      track.scrollTo({
+        left: target.offsetLeft - track.offsetLeft,
+        behavior: 'smooth',
+      });
+      setActiveServiceIdx(clamped);
+    }
+  };
+
   return (
     <LandingLayout
       navAnchors={NAV_ANCHORS}
@@ -268,8 +314,6 @@ export default function UsCompanyLandingPage({
               <span aria-hidden="true">·</span>
               <span>Delavēras LLC</span>
               <span aria-hidden="true">·</span>
-              <span>EIN numurs</span>
-              <span aria-hidden="true">·</span>
               <span>Bankas konts</span>
               <span aria-hidden="true">·</span>
               <span>Stripe</span>
@@ -302,9 +346,9 @@ export default function UsCompanyLandingPage({
 
           {/* Side-by-Side Stage Visible in First Viewport: Compact 16:9 Image + Scope & Deliverables */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-center">
-            {/* Left Image Container (Slightly smaller compact 16:9 showcase above the fold) */}
+            {/* Left Image Container (+10% wider compact 16:9 showcase above the fold) */}
             <div className="lg:col-span-6 flex flex-col items-center space-y-3">
-              <div className="w-full max-w-[540px] overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#121620] shadow-2xl">
+              <div className="w-full max-w-[594px] overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#121620] shadow-2xl">
                 <div className="relative aspect-video w-full overflow-hidden bg-[#0E121A]">
                   <img
                     src="/Uznemejdarbiba%20ASV.webp"
@@ -318,18 +362,18 @@ export default function UsCompanyLandingPage({
                 </div>
               </div>
 
-              {/* Direct Contact Quick Strip under Image */}
-              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-xs sm:text-sm text-slate-300">
+              {/* Direct Contact Quick Strip Centered under Image */}
+              <div className="w-full flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-center text-xs sm:text-sm text-slate-300">
                 <a
                   href="tel:+37126841758"
-                  className="inline-flex items-center gap-2 hover:text-[#DFBE78] transition-colors jp-landing-numerals"
+                  className="inline-flex items-center justify-center gap-2 hover:text-[#DFBE78] transition-colors jp-landing-numerals"
                 >
                   <Phone className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <span>+371 26 841 758</span>
                 </a>
                 <a
                   href="mailto:info@justiopro.lv"
-                  className="inline-flex items-center gap-2 hover:text-[#DFBE78] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 hover:text-[#DFBE78] transition-colors"
                 >
                   <Mail className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <span>info@justiopro.lv</span>
@@ -344,10 +388,10 @@ export default function UsCompanyLandingPage({
                   Palīdzam uzsākt uzņēmējdarbību ASV, nodrošinot Delavēras LLC dibināšanai un sākotnējai darbības uzsākšanai nepieciešamo dokumentu sagatavošanu un reģistrācijas procesu organizēšanu.
                 </p>
                 <p>
-                  Piedāvājam kompleksu pakalpojumu, kas ietver uzņēmuma reģistrāciju Delavēras štatā, EIN (Employer Identification Number) numura iegūšanas procesa organizēšanu, reģistrētā aģenta un adreses pakalpojumu, kā arī praktisku palīdzību biznesa bankas konta atvēršanas un Stripe maksājumu sistēmas pieslēgšanas procesā.
+                  Piedāvājam kompleksu pakalpojumu, kas ietver uzņēmuma reģistrāciju Delavēras štatā, EIN numura iegūšanu, juridiskās adreses pakalpojumu, kā arī biznesa bankas konta atvēršanu un Stripe maksājumu sistēmas pieslēgšanu.
                 </p>
                 <p className="text-slate-300">
-                  Neatkarīgi no tā, vai plānojat darboties individuāli vai kopā ar biznesa partneriem, palīdzēsim sagatavot nepieciešamo dokumentāciju un sakārtot galvenos sākotnējos jautājumus uzņēmējdarbības uzsākšanai ASV.
+                  Neatkarīgi no tā, vai plānojat darboties individuāli vai kopā ar biznesa partneriem, palīdzēsim sagatavot nepieciešamo dokumentāciju un pieteikumus uzņēmējdarbības uzsākšanai ASV.
                 </p>
               </div>
 
@@ -399,9 +443,6 @@ export default function UsCompanyLandingPage({
               <p>
                 JustioPro piedāvā uzņēmumu dibināšanas pakalpojumus ASV Delavēras štatā, organizējot galvenos ar LLC reģistrāciju un sākotnējo darbības uzsākšanu saistītos procesus.
               </p>
-              <p>
-                Pakalpojums ietver ne tikai uzņēmuma reģistrāciju, bet arī EIN numura iegūšanas procesa organizēšanu, reģistrētā aģenta pakalpojuma nodrošināšanu, kā arī palīdzību biznesa bankas konta atvēršanā un Stripe maksājumu sistēmas pieslēgšanā.
-              </p>
             </div>
 
             <div className="lg:col-span-6 space-y-4 text-sm sm:text-base font-light leading-relaxed text-slate-300 flex flex-col justify-between">
@@ -417,10 +458,10 @@ export default function UsCompanyLandingPage({
               <div className="pt-5 border-t border-white/10">
                 <Link
                   to="/juridiskie-pakalpojumi-uznemumiem"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#DFBE78] hover:underline"
+                  className="jp-landing-secondary-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs sm:text-sm font-semibold text-[#DFBE78]"
                 >
-                  <span>Skatīt arī juridiskos pakalpojumus uzņēmumiem un Compliance atbalstu</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Skatīt arī juridiskos pakalpojumus uzņēmumiem</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#DFBE78]" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -460,11 +501,11 @@ export default function UsCompanyLandingPage({
                 </h2>
               </div>
 
-              <div className="jp-landing-card-graphite rounded-2xl bg-[#212734]/92 backdrop-blur-xs p-5 sm:p-6 space-y-4">
+              <div className="jp-landing-card-graphite rounded-2xl bg-[#212734]/92 backdrop-blur-xs p-5 sm:p-6 space-y-4 text-center">
                 <p className="text-xs sm:text-sm font-light text-slate-200 leading-relaxed">
                   Attālināts juridiskais un procesuālais atbalsts ASV Delavēras uzņēmuma reģistrācijai latviešu, krievu vai angļu valodā.
                 </p>
-                <div className="space-y-3">
+                <div className="flex flex-col items-center space-y-3.5">
                   <WhatsAppButton
                     message={LANDING_WHATSAPP_MESSAGES.usCompany}
                     serviceName="Uzņēmumu dibināšana ASV"
@@ -472,19 +513,19 @@ export default function UsCompanyLandingPage({
                     label="Uzzināt par uzņēmuma dibināšanu ASV"
                     className="w-full justify-center"
                   />
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300 pt-1">
+                  <div className="w-full flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-xs text-slate-300 pt-1">
                     <a
                       href="tel:+37126841758"
-                      className="inline-flex items-center gap-1.5 hover:text-[#DFBE78] transition-colors jp-landing-numerals"
+                      className="inline-flex items-center justify-center gap-1.5 hover:text-[#DFBE78] transition-colors jp-landing-numerals"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
+                      <Phone className="h-3.5 w-3.5 text-[#DFBE78] shrink-0" aria-hidden="true" />
                       <span>+371 26 841 758</span>
                     </a>
                     <a
                       href="mailto:info@justiopro.lv"
-                      className="inline-flex items-center gap-1.5 hover:text-[#DFBE78] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 hover:text-[#DFBE78] transition-colors"
                     >
-                      <Mail className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
+                      <Mail className="h-3.5 w-3.5 text-[#DFBE78] shrink-0" aria-hidden="true" />
                       <span>info@justiopro.lv</span>
                     </a>
                   </div>
@@ -511,16 +552,16 @@ export default function UsCompanyLandingPage({
         </div>
       </section>
 
-      {/* 4. PIEDĀVĀTIE PAKALPOJUMI — Staggered 7/5 Asymmetric Bento Architecture (Gunmetal Grey Canvas) */}
+      {/* 4. PIEDĀVĀTIE PAKALPOJUMI — Interactive Horizontal Snap-Scroll Track (Desktop & Mobile) */}
       <section id="pakalpojumi" className="jp-landing-canvas-graphite scroll-mt-20 py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-3xl">
               <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
                 Piedāvātie pakalpojumi
               </div>
               <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-                Uzņēmuma dibināšana un sākotnējās darbības uzsākšana ASV
+                Uzņēmuma dibināšana un atbalsts biznesa uzsākšanai ASV
               </h2>
             </div>
             <WhatsAppButton
@@ -532,13 +573,68 @@ export default function UsCompanyLandingPage({
             />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {US_SERVICES_BENTO.map((service) => {
+          {/* Horizontal Controls Bar */}
+          <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex items-center gap-3">
+              <span className="jp-landing-display jp-landing-numerals text-sm font-semibold text-[#DFBE78]">
+                {String(activeServiceIdx + 1).padStart(2, '0')} / {String(US_SERVICES_BENTO.length).padStart(2, '0')}
+              </span>
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Izvēlēties pakalpojuma posmu">
+                {US_SERVICES_BENTO.map((service, idx) => (
+                  <button
+                    key={service.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeServiceIdx === idx}
+                    aria-label={`Posms ${service.num}`}
+                    onClick={() => scrollToServiceSlide(idx)}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      activeServiceIdx === idx
+                        ? 'w-7 bg-[#DFBE78]'
+                        : 'w-2 bg-white/25 hover:bg-white/45'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                aria-label="Iepriekšējais posms"
+                disabled={activeServiceIdx === 0}
+                onClick={() => scrollToServiceSlide(activeServiceIdx - 1)}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A45C]/45 bg-[#151A24] text-[#DFBE78] transition-colors hover:border-[#DFBE78] hover:bg-[#C9A45C]/15 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Nākamais posms"
+                disabled={activeServiceIdx === US_SERVICES_BENTO.length - 1}
+                onClick={() => scrollToServiceSlide(activeServiceIdx + 1)}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A45C]/45 bg-[#151A24] text-[#DFBE78] transition-colors hover:border-[#DFBE78] hover:bg-[#C9A45C]/15 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Swipeable Horizontal Snap-Scroll Rail */}
+          <div
+            ref={servicesTrackRef}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-3 jp-landing-no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 scroll-px-4 sm:scroll-px-0"
+          >
+            {US_SERVICES_BENTO.map((service, idx) => {
               const IconComponent = service.icon;
+              const isSelected = activeServiceIdx === idx;
               return (
                 <article
                   key={service.num}
-                  className={`${service.spanClass} jp-landing-card-obsidian rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4`}
+                  onClick={() => scrollToServiceSlide(idx)}
+                  className={`w-[84vw] max-w-[440px] sm:w-[400px] lg:w-[440px] shrink-0 snap-start jp-landing-card-obsidian rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4 transition-all duration-300 ${
+                    isSelected ? 'border-[#C9A45C]/75' : 'border-white/12'
+                  }`}
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-3">
@@ -560,6 +656,9 @@ export default function UsCompanyLandingPage({
               );
             })}
           </div>
+          <p className="text-[11px] font-light text-slate-400 text-center sm:text-left">
+            Pārvelciet sānis vai izmantojiet bultiņas, lai secīgi apskatītu visus sešus uzņēmuma dibināšanas posmus.
+          </p>
         </div>
       </section>
 
@@ -611,11 +710,11 @@ export default function UsCompanyLandingPage({
                       </div>
 
                       <div className="jp-landing-card-graphite rounded-2xl p-5 sm:p-6 space-y-2">
-                        <div className="flex items-center justify-between gap-2 sm:hidden">
+                        <div className="flex items-center justify-between gap-2">
                           <span className="jp-landing-numerals text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
                             Solis {milestone.step}
                           </span>
-                          <StepIcon className="h-4 w-4 text-[#DFBE78]" aria-hidden="true" />
+                          <StepIcon className="h-4 w-4 text-[#DFBE78] sm:hidden" aria-hidden="true" />
                         </div>
                         <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
                           {milestone.title}
@@ -716,19 +815,19 @@ export default function UsCompanyLandingPage({
               <p className="text-sm font-light leading-relaxed text-slate-300">
                 Praktiski skaidrojumi par Delavēras štatu, Latvijas rezidentu iespējām, izpildes termiņiem, bankas kontu un attālināto sadarbību.
               </p>
-              <div className="pt-2 space-y-2 text-xs text-slate-300">
+              <div className="rounded-xl border border-white/10 bg-[#1B202B] px-4 py-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-xs text-slate-300">
                 <a
                   href="tel:+37126841758"
-                  className="flex items-center gap-2 hover:text-[#DFBE78] transition-colors jp-landing-numerals"
+                  className="inline-flex items-center justify-center gap-2 hover:text-[#DFBE78] transition-colors jp-landing-numerals"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
+                  <Phone className="h-3.5 w-3.5 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <span>+371 26 841 758</span>
                 </a>
                 <a
                   href="mailto:info@justiopro.lv"
-                  className="flex items-center gap-2 hover:text-[#DFBE78] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 hover:text-[#DFBE78] transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
+                  <Mail className="h-3.5 w-3.5 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <span>info@justiopro.lv</span>
                 </a>
               </div>
@@ -798,35 +897,35 @@ export default function UsCompanyLandingPage({
             </a>
           </div>
 
-          {/* Relevant Internal Links (Strictly verified existing routes; NO link to /buj) */}
+          {/* Relevant Internal Navigation Buttons (Strictly verified existing routes; NO link to /buj) */}
           <nav
             aria-label="Saistītās JustioPro lapas"
-            className="pt-6 mt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300"
+            className="pt-6 mt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-3 text-xs"
           >
             <Link
               to="/juridiskie-pakalpojumi-uznemumiem"
-              className="inline-flex items-center gap-1 hover:text-[#DFBE78] transition-colors"
+              className="jp-landing-secondary-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 font-medium"
             >
-              <span>Juridiskie pakalpojumi uzņēmumiem un Compliance</span>
+              <span>Juridiskie pakalpojumi uzņēmumiem</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
             </Link>
             <Link
               to="/paradu-piedzina"
-              className="inline-flex items-center gap-1 hover:text-[#DFBE78] transition-colors"
+              className="jp-landing-secondary-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 font-medium"
             >
               <span>Parādu piedziņa</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
             </Link>
             <Link
               to="/darbibas-jomas"
-              className="inline-flex items-center gap-1 hover:text-[#DFBE78] transition-colors"
+              className="jp-landing-secondary-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 font-medium"
             >
               <span>Līgumtiesības un visas darbības jomas</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />
             </Link>
             <Link
               to="/kontakti"
-              className="inline-flex items-center gap-1 hover:text-[#DFBE78] transition-colors"
+              className="jp-landing-secondary-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 font-medium"
             >
               <span>Kontaktinformācija</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#DFBE78]" aria-hidden="true" />

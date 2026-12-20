@@ -7,6 +7,7 @@ import { COMPANY_INFO } from '../../data/content';
 import { trackMetaPageView } from '../config/metaPixel';
 import WhatsAppButton from './WhatsAppButton';
 import AuthorContactSection from './AuthorContactSection';
+import GoogleReviewsSection from '../../components/GoogleReviewsSection';
 
 export interface LandingNavAnchor {
   id: string;
@@ -103,48 +104,77 @@ export default function LandingLayout({
         </div>
       </header>
 
-      {/* Main Landing Page Content */}
-      <main className="flex-grow">{children}</main>
+      {/* Scrollable Body Wrapper — Sticky WhatsApp button stops cleanly above the footer */}
+      <div className="relative flex-grow flex flex-col bg-[#141820]">
+        {/* Main Landing Page Content */}
+        <main className="flex-grow">{children}</main>
 
-      {/* Shared Understated Dark Graphite Author & Contact Section */}
-      <AuthorContactSection
-        whatsappMessage={whatsappMessage}
-        serviceName={serviceName}
-      />
+        {/* Synced Read-Only Google Reviews Section (no stars, no submission form) */}
+        <GoogleReviewsSection theme="dark" showWhenEmpty />
+
+        {/* Shared Understated Dark Graphite Author & Contact Section */}
+        <AuthorContactSection
+          whatsappMessage={whatsappMessage}
+          serviceName={serviceName}
+        />
+
+        {/* Sticky Floating WhatsApp Button (stops cleanly above footer bar) */}
+        <div className="pointer-events-none sticky bottom-3 sm:bottom-5 z-40 flex justify-end px-3 sm:px-6 py-3 bg-transparent">
+          <WhatsAppButton
+            message={whatsappMessage}
+            serviceName={serviceName}
+            placement="floating_bottom_right"
+            variant="floating"
+            className="pointer-events-auto"
+          />
+        </div>
+      </div>
 
       {/* Quiet Obsidian Footer */}
       <footer className="border-t border-white/10 bg-[#090C11] py-6 text-xs text-slate-400">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3.5">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 text-center sm:text-left leading-relaxed">
-            <span className="font-medium text-slate-200">{COMPANY_INFO.year} @ Visas tiesības aizsargātas.</span>
-            <span aria-hidden="true">·</span>
-            <span>JustioPro – profesionāli juridiskie risinājumi Jūsu biznesam un ikdienai.</span>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="text-center lg:text-left leading-relaxed text-slate-300 shrink-0">
+            {COMPANY_INFO.year} © JustioPro I Visas tiesības aizsargātas
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 py-1.5 hover:text-[#DFBE78] transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 py-1 hover:text-[#DFBE78] transition-colors text-slate-200"
             >
               <Globe className="h-3.5 w-3.5 text-[#DFBE78] shrink-0" aria-hidden="true" />
-              <span>justiopro.lv</span>
+              <span>www.justiopro.lv - Jūsu uzticamais juridiskais partneris</span>
             </Link>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => onOpenPolicy('privacy')}
-              className="py-1.5 hover:text-[#DFBE78] transition-colors cursor-pointer whitespace-nowrap"
+            <span className="hidden sm:inline text-slate-600" aria-hidden="true">•</span>
+            <div className="flex items-center justify-center gap-x-3">
+              <button
+                type="button"
+                onClick={() => onOpenPolicy('privacy')}
+                className="py-1 hover:text-[#DFBE78] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Privātuma politika
+              </button>
+              <span className="text-slate-600" aria-hidden="true">•</span>
+              <button
+                type="button"
+                onClick={() => onOpenPolicy('cookies')}
+                className="py-1 hover:text-[#DFBE78] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Sīkdatņu politika
+              </button>
+            </div>
+          </div>
+
+          <div className="text-center lg:text-right shrink-0">
+            Izstrādātājs:{' '}
+            <a
+              href="https://www.sageonmedia.eu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#C9A45C] hover:text-[#DFBE78] transition-colors font-medium"
             >
-              Privātuma politika
-            </button>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => onOpenPolicy('cookies')}
-              className="py-1.5 hover:text-[#DFBE78] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Sīkdatņu politika
-            </button>
+              Sageon Media
+            </a>
           </div>
         </div>
       </footer>

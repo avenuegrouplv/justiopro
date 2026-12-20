@@ -62,7 +62,7 @@ export default function Header() {
           className="flex items-center focus:outline-hidden py-1 transition-transform hover:opacity-90"
         >
           <img
-            src="/Justiopro-logo.webp"
+            src="/logo-share/Logo_new_landing.png"
             alt="JustioPro Juridiskie Pakalpojumi Logo"
             width={270}
             height={58}

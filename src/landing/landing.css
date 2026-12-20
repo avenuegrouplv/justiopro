@@ -127,10 +127,34 @@
   color: #dfbe78;
 }
 
+/* Floating WhatsApp CTA button (Official darker WhatsApp Green, static without movement) */
+.jp-landing-wa-floating {
+  background-color: #1da851;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.45);
+  transition: background-color 160ms ease;
+}
+
+.jp-landing-wa-floating:hover {
+  background-color: #178f44;
+}
+
+/* Hide scrollbars on horizontal snap-scroll tracks */
+.jp-landing-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.jp-landing-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jp-landing-card-obsidian,
   .jp-landing-card-graphite,
   .jp-landing-wa-btn,
+  .jp-landing-wa-floating,
   .jp-landing-secondary-btn {
     transition: none;
   }

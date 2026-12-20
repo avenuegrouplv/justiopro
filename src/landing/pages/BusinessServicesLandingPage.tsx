@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Briefcase,
@@ -28,6 +28,7 @@ import {
   ArrowUpRight,
   Coins,
   ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { PolicyModalType } from '../../types';
 import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
@@ -118,7 +119,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '01',
     icon: FileSignature,
-    title: '01. Līgumu sagatavošana, izvērtēšana un saskaņošana',
+    title: 'Līgumu sagatavošana, izvērtēšana un saskaņošana',
     intros: [
       'Sagatavojam, analizējam un pilnveidojam uzņēmuma darbībai nepieciešamos līgumus, ņemot vērā konkrētā darījuma mērķi, pušu intereses un iespējamos juridiskos riskus.',
     ],
@@ -140,7 +141,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '02',
     icon: Building2,
-    title: '02. Komerctiesības un uzņēmumu korporatīvā apkalpošana',
+    title: 'Komerctiesības un uzņēmumu korporatīvā apkalpošana',
     intros: [
       'Sniedzam juridisko palīdzību uzņēmumu dibināšanas, pārvaldības, reorganizācijas un citu korporatīvo jautājumu risināšanā.',
     ],
@@ -161,7 +162,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '03',
     icon: SearchCheck,
-    title: '03. Juridiskā izpēte un korporatīvo darījumu izvērtēšana (Legal Due Diligence)',
+    title: 'Juridiskā izpēte un korporatīvo darījumu izvērtēšana (Legal Due Diligence)',
     intros: [
       'Pirms uzņēmuma iegādes, kapitāldaļu iegādes, apvienošanās vai cita būtiska darījuma ir svarīgi identificēt juridiskos riskus un izvērtēt darījuma priekšnoteikumus.',
     ],
@@ -180,7 +181,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '04',
     icon: KeyRound,
-    title: '04. Nekustamo īpašumu darījumu juridiskā apkalpošana',
+    title: 'Nekustamo īpašumu darījumu juridiskā apkalpošana',
     intros: [
       'Nodrošinām juridisko palīdzību uzņēmumiem komerciālo un investīciju nekustamo īpašumu darījumos, izvērtējot darījuma nosacījumus un ar īpašumu saistītos juridiskos riskus.',
     ],
@@ -198,7 +199,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '05',
     icon: Building,
-    title: '05. Nekustamo īpašumu pārvaldīšanas un apsaimniekošanas juridiskie jautājumi',
+    title: 'Nekustamo īpašumu pārvaldīšanas un apsaimniekošanas juridiskie jautājumi',
     intros: [
       'Sniedzam juridisko palīdzību komerciālo un dzīvojamo nekustamo īpašumu īpašniekiem, pārvaldniekiem un apsaimniekotājiem.',
     ],
@@ -216,7 +217,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '06',
     icon: ShoppingCart,
-    title: '06. E-komercijas uzņēmumu juridiskā apkalpošana',
+    title: 'E-komercijas uzņēmumu juridiskā apkalpošana',
     intros: [
       'E-komercijas uzņēmumu darbībā būtiska nozīme ir juridiski korektiem pārdošanas noteikumiem, patērētāju tiesību ievērošanai un personas datu aizsardzībai.',
       'Palīdzam interneta veikaliem, digitālo pakalpojumu sniedzējiem un tiešsaistes platformām sakārtot uzņēmuma juridisko dokumentāciju un ar e-komerciju saistītos jautājumus.',
@@ -236,7 +237,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '07',
     icon: ShieldAlert,
-    title: '07. Normatīvās atbilstības (Compliance), AML un KYC jautājumi',
+    title: 'Normatīvās atbilstības (Compliance), AML un KYC jautājumi',
     intros: [
       'Uzņēmuma darbības atbilstība normatīvo aktu prasībām ir būtiska gan juridisko risku pārvaldībai, gan uzticamu darījumu attiecību veidošanai.',
       'Sniedzam juridisko palīdzību normatīvās atbilstības jautājumos, izvērtējot uzņēmuma darbības specifiku un tam piemērojamās prasības.',
@@ -259,7 +260,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '08',
     icon: Gavel,
-    title: '08. Komerciālo strīdu risināšana un parādu piedziņa',
+    title: 'Komerciālo strīdu risināšana un parādu piedziņa',
     intros: [
       'Palīdzam uzņēmumiem risināt strīdus ar klientiem, piegādātājiem, sadarbības partneriem un citām darījumu pusēm, prioritāti piešķirot praktiskam un ekonomiski pamatotam risinājumam.',
     ],
@@ -317,31 +318,31 @@ const B2B_PROCESS = [
   {
     step: '01.',
     icon: MessageSquare,
-    title: '01. Sākotnējā konsultācija',
+    title: 'Sākotnējā konsultācija',
     desc: 'Pārrunājam uzņēmuma darbības specifiku, aktuālos juridiskos jautājumus un nepieciešamo palīdzību. Pirmā konsultācija bez maksas.',
   },
   {
     step: '02.',
     icon: FileSearch,
-    title: '02. Situācijas un vajadzību izvērtēšana',
+    title: 'Situācijas un vajadzību izvērtēšana',
     desc: 'Izvērtējam iesniegto informāciju, dokumentus un konkrētā uzdevuma apjomu. Nosakām iespējamo risinājumu un nepieciešamos turpmākos soļus.',
   },
   {
     step: '03.',
     icon: Handshake,
-    title: '03. Sadarbības nosacījumu saskaņošana',
+    title: 'Sadarbības nosacījumu saskaņošana',
     desc: 'Vienojamies par pakalpojuma apjomu, izpildes termiņu un atlīdzību – stundas likmi, fiksētu maksu vai ikmēneša abonēšanas modeli.',
   },
   {
     step: '04.',
     icon: Scale,
-    title: '04. Juridisko pakalpojumu sniegšana',
+    title: 'Juridisko pakalpojumu sniegšana',
     desc: 'Sagatavojam nepieciešamos dokumentus, sniedzam juridiskos atzinumus, risinām juridiskos jautājumus un, ja nepieciešams, nodrošinām pārstāvību tiesā.',
   },
   {
     step: '05.',
     icon: ShieldCheck,
-    title: '05. Pastāvīga juridiskā apkalpošana',
+    title: 'Pastāvīga juridiskā apkalpošana',
     desc: 'Nepieciešamības gadījumā turpinām sadarbību ilgtermiņā, nodrošinot uzņēmumam regulāru juridisko palīdzību atbilstoši sadarbības nosacījumiem.',
   },
 ];
@@ -412,10 +413,63 @@ const B2B_FAQ_ITEMS: SEOFaqItem[] = [
   },
 ];
 
+const DESKTOP_RAIL_WIDTH_CLASSES = [
+  'w-0',
+  'w-[20%]',
+  'w-[40%]',
+  'w-[60%]',
+  'w-[80%]',
+  'w-full',
+];
+
+const MOBILE_RAIL_HEIGHT_CLASSES = [
+  'h-0',
+  'h-[20%]',
+  'h-[40%]',
+  'h-[60%]',
+  'h-[80%]',
+  'h-full',
+];
+
 export default function BusinessServicesLandingPage({
   onOpenPolicy,
 }: BusinessServicesLandingPageProps) {
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
+  const processSectionRef = useRef<HTMLElement | null>(null);
+  const [processProgressStep, setProcessProgressStep] = useState<number>(1);
+  const [activeGainIdx, setActiveGainIdx] = useState<number>(0);
+  const [isGainPaused, setIsGainPaused] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (isGainPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveGainIdx((prev) => (prev + 1) % COMPANY_GAINS.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [isGainPaused]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const el = processSectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const start = vh * 0.82;
+      const end = vh * 0.25 - rect.height * 0.4;
+      const ratio = (start - rect.top) / Math.max(1, start - end);
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const step = Math.max(1, Math.min(5, Math.ceil(clamped * 5)));
+      setProcessProgressStep(step);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
 
   return (
     <LandingLayout
@@ -492,7 +546,7 @@ export default function BusinessServicesLandingPage({
               </div>
 
               <h1 className="jp-landing-display text-3xl sm:text-5xl lg:text-[50px] font-semibold tracking-tight text-white leading-[1.12] max-w-2xl">
-                Profesionāli juridiskie risinājumi drošākai uzņēmējdarbībai
+                Juridiskie pakalpojumi uzņēmumiem
               </h1>
 
               <div className="space-y-3.5 text-base sm:text-lg font-light leading-relaxed text-slate-200 max-w-2xl">
@@ -611,25 +665,116 @@ export default function BusinessServicesLandingPage({
 
             {/* Right Column: Vertical Numbered Company Gains Panel + Visual Showcase */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 space-y-5">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <h3 className="jp-landing-display text-lg sm:text-2xl font-semibold text-white tracking-tight">
-                    Ko iegūst Jūsu uzņēmums?
-                  </h3>
-                  <ShieldCheck className="h-5 w-5 text-[#DFBE78] shrink-0" aria-hidden="true" />
+              <div
+                className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 space-y-5"
+                onMouseEnter={() => setIsGainPaused(true)}
+                onMouseLeave={() => setIsGainPaused(false)}
+                onTouchStart={() => setIsGainPaused(true)}
+                onTouchEnd={() => setIsGainPaused(false)}
+              >
+                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className="space-y-0.5">
+                    <h3 className="jp-landing-display text-lg sm:text-2xl font-semibold text-white tracking-tight">
+                      Ko iegūst Jūsu uzņēmums?
+                    </h3>
+                    <div className="jp-landing-numerals text-xs font-medium text-[#DFBE78]">
+                      {String(activeGainIdx + 1).padStart(2, '0')} / {String(COMPANY_GAINS.length).padStart(2, '0')}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      aria-label="Iepriekšējais ieguvums"
+                      onClick={() =>
+                        setActiveGainIdx((prev) => (prev - 1 + COMPANY_GAINS.length) % COMPANY_GAINS.length)
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#161A22] text-[#DFBE78] hover:border-[#DFBE78] transition-colors cursor-pointer"
+                    >
+                      <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Nākamais ieguvums"
+                      onClick={() =>
+                        setActiveGainIdx((prev) => (prev + 1) % COMPANY_GAINS.length)
+                      }
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#161A22] text-[#DFBE78] hover:border-[#DFBE78] transition-colors cursor-pointer"
+                    >
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
 
-                <ol className="divide-y divide-white/10">
-                  {COMPANY_GAINS.map((gain) => (
-                    <li key={gain.num} className="py-4 first:pt-1 last:pb-1 flex items-start gap-4">
-                      <span className="jp-landing-display jp-landing-numerals text-sm font-semibold text-[#DFBE78] pt-0.5 shrink-0">
-                        {gain.num}
-                      </span>
-                      <div className="text-sm font-light text-slate-200 leading-relaxed">
-                        <strong className="font-semibold text-white">{gain.title}</strong> – {gain.desc}
+                {/* Vertical Auto-Carousel Spotlight Window */}
+                <div className="relative h-[128px] sm:h-[116px] overflow-hidden rounded-xl border border-[#C9A45C]/35 bg-[#151A24] px-5 py-4">
+                  {COMPANY_GAINS.map((gain, idx) => {
+                    const isActive = idx === activeGainIdx;
+                    const isAbove = idx < activeGainIdx;
+                    return (
+                      <div
+                        key={gain.num}
+                        aria-hidden={!isActive}
+                        className={`absolute inset-0 px-5 py-4 flex flex-col justify-center gap-1.5 transition-all duration-500 ease-out ${
+                          isActive
+                            ? 'translate-y-0 opacity-100'
+                            : isAbove
+                              ? '-translate-y-full opacity-0 pointer-events-none'
+                              : 'translate-y-full opacity-0 pointer-events-none'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className="jp-landing-display jp-landing-numerals text-sm font-semibold text-[#DFBE78]">
+                            {gain.num}
+                          </span>
+                          <span className="h-px flex-1 bg-[#C9A45C]/35" aria-hidden="true" />
+                          <ShieldCheck className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
+                        </div>
+                        <div className="text-base sm:text-lg font-semibold text-white leading-snug">
+                          {gain.title}
+                        </div>
+                        <p className="text-xs sm:text-sm font-light text-slate-300 leading-relaxed">
+                          {gain.desc}
+                        </p>
                       </div>
-                    </li>
-                  ))}
+                    );
+                  })}
+                </div>
+
+                {/* Interactive Vertical Index Selector (All 5 items always visible & clickable) */}
+                <ol className="divide-y divide-white/8">
+                  {COMPANY_GAINS.map((gain, idx) => {
+                    const isActive = idx === activeGainIdx;
+                    return (
+                      <li key={gain.num}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveGainIdx(idx)}
+                          className={`w-full py-2.5 px-2.5 text-left flex items-center gap-3 rounded-lg transition-colors cursor-pointer ${
+                            isActive
+                              ? 'bg-[#C9A45C]/12 text-white'
+                              : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'
+                          }`}
+                        >
+                          <span
+                            className={`jp-landing-display jp-landing-numerals text-xs font-semibold shrink-0 ${
+                              isActive ? 'text-[#DFBE78]' : 'text-slate-400'
+                            }`}
+                          >
+                            {gain.num}
+                          </span>
+                          <span className="text-xs sm:text-sm font-medium leading-snug flex-1">
+                            {gain.title}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`h-1.5 w-1.5 rounded-full shrink-0 transition-all ${
+                              isActive ? 'bg-[#DFBE78] scale-125' : 'bg-white/20'
+                            }`}
+                          />
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
 
@@ -834,9 +979,10 @@ export default function BusinessServicesLandingPage({
         </div>
       </section>
 
-      {/* 5. CONNECTED HORIZONTAL TIMELINE PROCESS (Distinct Clear Monochrome Corporate Legal Scene Backdrop) */}
+      {/* 5. LIVE SCROLL-LINKED TIMELINE PROCESS (Distinct Clear Monochrome Corporate Legal Scene Backdrop) */}
       <section
         id="process"
+        ref={processSectionRef}
         className="relative overflow-hidden jp-landing-canvas-obsidian scroll-mt-20 border-y border-white/10 py-14 sm:py-20"
       >
         <img
@@ -855,8 +1001,11 @@ export default function BusinessServicesLandingPage({
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
-                Sadarbības process
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+                <span>Sadarbības process</span>
+                <span className="jp-landing-numerals text-[11px] font-medium text-slate-300">
+                  {String(processProgressStep).padStart(2, '0')} / 05
+                </span>
               </div>
               <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight drop-shadow-sm">
                 Vienkārši, pārskatāmi un bez liekas birokrātijas
@@ -871,32 +1020,75 @@ export default function BusinessServicesLandingPage({
             />
           </div>
 
-          {/* Connected Step Timeline */}
+          {/* Connected Scroll-Progress Timeline (Horizontal on Desktop, Vertical on Mobile) */}
           <div className="relative">
-            {/* Desktop Horizontal Gold Rail */}
+            {/* Desktop Horizontal Rail Track + Scroll-Filled Gold Beam */}
             <div
               aria-hidden="true"
-              className="hidden lg:block absolute top-6 left-[10%] right-[10%] h-px bg-gradient-to-r from-[#C9A45C]/30 via-[#C9A45C]/75 to-[#C9A45C]/30"
-            />
+              className="hidden lg:block absolute top-6 left-[10%] right-[10%] h-[2px] bg-white/15 rounded-full overflow-hidden"
+            >
+              <div
+                className={`h-full bg-gradient-to-r from-[#C9A45C] via-[#DFBE78] to-[#F0D696] transition-all duration-500 ease-out ${DESKTOP_RAIL_WIDTH_CLASSES[processProgressStep]}`}
+              />
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
-              {B2B_PROCESS.map((item) => {
+            {/* Mobile Vertical Rail Track + Scroll-Filled Gold Beam */}
+            <div
+              aria-hidden="true"
+              className="lg:hidden absolute left-[19px] top-6 bottom-6 w-[2px] bg-white/15 rounded-full overflow-hidden"
+            >
+              <div
+                className={`w-full bg-gradient-to-b from-[#C9A45C] via-[#DFBE78] to-[#F0D696] transition-all duration-500 ease-out ${MOBILE_RAIL_HEIGHT_CLASSES[processProgressStep]}`}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 items-stretch">
+              {B2B_PROCESS.map((item, idx) => {
                 const StepIcon = item.icon;
+                const isActive = idx + 1 <= processProgressStep;
+                const isCurrent = idx + 1 === processProgressStep;
                 return (
-                  <div key={item.step} className="relative flex flex-col items-stretch">
-                    {/* Timeline Node Badge */}
+                  <div key={item.step} className="relative pl-12 lg:pl-0 flex flex-col items-stretch">
+                    {/* Mobile Timeline Node */}
+                    <div
+                      aria-hidden="true"
+                      className={`lg:hidden absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                        isActive
+                          ? 'border-[#DFBE78] bg-[#C9A45C]/20 text-[#DFBE78] shadow-md shadow-[#C9A45C]/25'
+                          : 'border-white/20 bg-[#141820] text-slate-400'
+                      }`}
+                    >
+                      <StepIcon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+
+                    {/* Desktop Timeline Node Badge */}
                     <div className="hidden lg:flex items-center justify-center mb-4 relative z-10">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#C9A45C] bg-[#141820] text-[#DFBE78] shadow-md">
+                      <div
+                        className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-500 ${
+                          isActive
+                            ? 'border-[#DFBE78] bg-[#1C212C] text-[#DFBE78] shadow-lg shadow-[#C9A45C]/30'
+                            : 'border-white/20 bg-[#141820] text-slate-400'
+                        } ${isCurrent ? 'scale-110 ring-4 ring-[#C9A45C]/20' : 'scale-100'}`}
+                      >
                         <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
                       </div>
                     </div>
 
-                    <div className="jp-landing-card-graphite rounded-2xl bg-[#212734]/92 backdrop-blur-xs p-5 flex-1 flex flex-col space-y-2.5">
+                    <div
+                      className={`jp-landing-card-graphite rounded-2xl bg-[#212734]/92 backdrop-blur-xs p-5 flex-1 flex flex-col space-y-2.5 transition-all duration-300 ${
+                        isActive
+                          ? 'border-[#C9A45C]/70 opacity-100'
+                          : 'border-white/10 opacity-75'
+                      }`}
+                    >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="jp-landing-display jp-landing-numerals text-base font-semibold text-[#DFBE78]">
+                        <span
+                          className={`jp-landing-display jp-landing-numerals text-base font-semibold transition-colors duration-300 ${
+                            isActive ? 'text-[#DFBE78]' : 'text-slate-400'
+                          }`}
+                        >
                           {item.step}
                         </span>
-                        <StepIcon className="lg:hidden h-4 w-4 text-[#DFBE78]" aria-hidden="true" />
                       </div>
                       <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">
                         {item.title}
