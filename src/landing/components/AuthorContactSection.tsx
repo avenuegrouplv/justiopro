@@ -6,7 +6,7 @@ import WhatsAppButton from './WhatsAppButton';
  * Vienota "Par mums" / juristu profilu un kontaktinformācijas sadaļa mērķlapu noslēgumā.
  * Kad būs pieejams portreta foto, norādiet faila ceļu `AUTHOR_PHOTO_URL` (piem., '/kaspars-linters.webp').
  */
-export const AUTHOR_PHOTO_URL = '/portfolio.webp';
+export const AUTHOR_PHOTO_URL = '/Justiopro%20portfolio.webp';
 export const SECOND_LAWYER_PHOTO_URL = '';
 
 interface AuthorContactSectionProps {

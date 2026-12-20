@@ -80,7 +80,7 @@ const COMPANY_GAINS = [
   {
     num: '01',
     title: 'Izmaksu efektivitāti',
-    desc: 'nav nepieciešams uzturēt atsevišķu štata jurista darba vietu.',
+    desc: 'iespēja saņemt juridisko palīdzību atbilstoši uzņēmuma faktiskajām vajadzībām.',
   },
   {
     num: '02',
@@ -343,7 +343,7 @@ const B2B_PROCESS = [
     step: '05.',
     icon: ShieldCheck,
     title: 'Pastāvīga juridiskā apkalpošana',
-    desc: 'Nepieciešamības gadījumā turpinām sadarbību ilgtermiņā, nodrošinot uzņēmumam regulāru juridisko palīdzību atbilstoši sadarbības nosacījumiem.',
+    desc: 'Pēc pakalpojuma izpildes izvērtējam turpmākās sadarbības nepieciešamību un vienojamies par nākamajiem soļiem.',
   },
 ];
 
@@ -409,7 +409,7 @@ const B2B_FAQ_ITEMS: SEOFaqItem[] = [
   {
     question: 'Vai uzņēmums var saņemt regulāru juridisko atbalstu ikdienas darbības jautājumos?',
     answer:
-      'Jā! Piedāvājam uzņēmumiem pastāvīgu juridisko apkalpošanu, sniedzot konsultācijas ikdienas saimnieciskās darbības jautājumos, sagatavojot un izvērtējot līgumus un citus dokumentus, kā arī palīdzot risināt juridiskos jautājumus, kas rodas uzņēmuma darbības gaitā. Pakalpojuma apjomu un sadarbības modeli pielāgojam uzņēmuma vajadzībām.',
+      'Jā! Piedāvājam uzņēmumiem pastāvīgu juridisko apkalpošanu, sniedzot konsultācijas ikdienas saimnieciskās darbības jautājumos, sagatavojot un izvērtējot līgumus un citus dokumentus, kā arī palīdzot risināt juridiskos jautājumus, kas rodas uzņēmuma darbības gaitā.',
   },
 ];
 
@@ -518,18 +518,6 @@ export default function BusinessServicesLandingPage({
                   decoding="async"
                   className="h-full w-full object-contain"
                 />
-              </div>
-
-              <div className="jp-landing-card-graphite rounded-xl border border-[#C9A45C]/45 px-5 py-3.5 shadow-lg flex items-center gap-3">
-                <Clock className="h-4.5 w-4.5 text-[#DFBE78] shrink-0" aria-hidden="true" />
-                <div>
-                  <div className="text-sm font-bold text-[#DFBE78]">
-                    Pirmā konsultācija bez maksas
-                  </div>
-                  <div className="text-xs font-light text-slate-300">
-                    Pārrunāsim Jūsu uzņēmuma situāciju un nepieciešamo juridisko palīdzību.
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -641,9 +629,6 @@ export default function BusinessServicesLandingPage({
                   </h3>
                 </div>
                 <div className="space-y-2.5 text-sm font-light leading-relaxed text-slate-300">
-                  <p>
-                    Pakalpojumi pieejami Latvijas un ārvalstu uzņēmumiem, tostarp ārvalstu uzņēmējiem, kuri darbojas vai plāno uzsākt uzņēmējdarbību Latvijā.
-                  </p>
                   <p>
                     Juridisko palīdzību sniedzam attālināti visā Latvijā vai, iepriekš vienojoties, tiekoties klienta birojā.
                   </p>
@@ -811,7 +796,7 @@ export default function BusinessServicesLandingPage({
                   Juridiskie pakalpojumi uzņēmumiem
                 </h2>
                 <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-200">
-                  Nodrošinām juridisko palīdzību dažādos uzņēmuma darbības posmos – no dibināšanas un ikdienas komercdarbības līdz darījumu strukturēšanai, juridisko risku izvērtēšanai un strīdu risināšanai.
+                  Piedāvājam juridisko atbalstu astoņās uzņēmumu darbībai būtiskās jomās.
                 </p>
               </div>
 
@@ -1209,7 +1194,7 @@ export default function BusinessServicesLandingPage({
               Juridiski pārdomāti līgumi, sakārtota uzņēmuma dokumentācija un savlaicīgi izvērtēti riski palīdz veidot drošāku uzņēmējdarbības vidi un izvairīties no nevajadzīgiem sarežģījumiem.
             </p>
             <p>
-              Neatkarīgi no tā, vai nepieciešams atrisināt vienu konkrētu jautājumu vai nodrošināt uzņēmumam pastāvīgu juridisko apkalpošanu, JustioPro piedāvā profesionālus un Jūsu biznesa vajadzībām pielāgotus juridiskos pakalpojumus.
+              JustioPro palīdz uzņēmumiem risināt juridiskos jautājumus, kas rodas ikdienas komercdarbībā, darījumos un uzņēmuma attīstības gaitā.
             </p>
             <p className="font-semibold text-slate-100 pt-1">
               Piesakieties bezmaksas sākotnējai konsultācijai un pārrunāsim, kā varam palīdzēt Jūsu uzņēmumam.

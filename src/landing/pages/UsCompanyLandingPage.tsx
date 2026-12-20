@@ -78,7 +78,7 @@ const WHY_JUSTIOPRO_US = [
   {
     num: '01',
     title: 'Viss vienuviet',
-    desc: 'organizējam uzņēmuma dibināšanu un ar sākotnējo darbības uzsākšanu saistītos procesus, lai Jums nebūtu patstāvīgi jāmeklē dažādi pakalpojumu sniedzēji.',
+    desc: 'koordinējam nepieciešamo pakalpojumu sniedzēju iesaisti un ar uzņēmuma dibināšanu saistītos procesus.',
   },
   {
     num: '02',
@@ -441,7 +441,7 @@ export default function UsCompanyLandingPage({
                 Uzņēmuma dibināšana ASV var pavērt jaunas iespējas starptautiskai uzņēmējdarbībai, darbam ar ārvalstu klientiem un maksājumu pieņemšanai globālajā tirgū. Lai šo procesu īstenotu pārdomāti, svarīgi jau sākumā izvēlēties piemērotu uzņēmuma struktūru un savlaicīgi sagatavot nepieciešamos dokumentus.
               </p>
               <p>
-                JustioPro piedāvā uzņēmumu dibināšanas pakalpojumus ASV Delavēras štatā, organizējot galvenos ar LLC reģistrāciju un sākotnējo darbības uzsākšanu saistītos procesus.
+                Pirms sadarbības uzsākšanas izvērtējam Jūsu ieceri un palīdzam noteikt nepieciešamos dibināšanas soļus.
               </p>
             </div>
 
@@ -675,7 +675,7 @@ export default function UsCompanyLandingPage({
                 Kā notiek uzņēmuma dibināšana ASV?
               </h2>
               <p className="text-sm font-light leading-relaxed text-slate-300">
-                Visi posmi tiek strukturēti soli pa solim – no biznesa modeļa izvērtēšanas un Delavēras LLC dibināšanas līdz atbalstam ar EIN, bankas kontu un Stripe pieslēgšanu.
+                Sadarbība tiek organizēta secīgi, ņemot vērā Jūsu biznesa ieceri un konkrētās situācijas vajadzības.
               </p>
               <div className="pt-2">
                 <WhatsAppButton
@@ -864,7 +864,7 @@ export default function UsCompanyLandingPage({
 
           <div className="space-y-3 text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
             <p>
-              Plānojat dibināt LLC Delavēras štatā un vēlaties vienuviet organizēt uzņēmuma reģistrāciju, EIN numura iegūšanu, bankas konta atvēršanu un Stripe pieslēgšanu?
+              Vai Jums ir biznesa iecere, kuras īstenošanai nepieciešams dibināt uzņēmumu ASV?
             </p>
             <p>
               Sazinieties ar JustioPro! Pārrunāsim Jūsu biznesa ieceri, izskaidrosim uzņēmuma dibināšanas procesu un palīdzēsim saprast, kādi soļi nepieciešami, lai uzsāktu uzņēmējdarbību ASV.

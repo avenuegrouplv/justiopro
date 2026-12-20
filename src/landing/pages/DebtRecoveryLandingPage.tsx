@@ -149,7 +149,7 @@ const WHY_JUSTIOPRO_DEBT = [
   {
     num: '1.',
     title: 'Individuāls situācijas un risku izvērtējums',
-    desc: 'Katru prasījumu izvērtējam atsevišķi – analizējam dokumentus, pierādījumus, parāda apmēru un parādnieka situāciju, lai noteiktu piemērotāko piedziņas risinājumu.',
+    desc: 'Katru prasījumu izvērtējam individuāli, ņemot vērā tā tiesisko pamatojumu, pieejamos pierādījumus un konkrētās lietas apstākļus.',
   },
   {
     num: '2.',
@@ -209,7 +209,7 @@ const DEBT_BUJ_ITEMS: SEOFaqItem[] = [
   {
     question: '3. Ko darīt, ja parādnieks nepiekrīt parāda summai vai atsakās atzīt parādu?',
     answer:
-      'Šādā gadījumā vispirms izvērtējam parādnieka iebildumus, prasījuma pamatojumu un pieejamos pierādījumus. Atkarībā no situācijas nosakām piemērotāko turpmākās rīcības veidu, tostarp iespēju vērsties tiesā.',
+      'Šādā gadījumā nepieciešams izvērtēt parādnieka iebildumus, prasījuma tiesisko pamatojumu un pieejamos pierādījumus. Atkarībā no situācijas var būt nepieciešama papildu juridiskā analīze un prasījuma aizstāvēšana tiesā.',
   },
   {
     question: '4. Vai iespējams piedzīt parādu, ja parādnieks atrodas ārvalstīs?',
@@ -219,7 +219,7 @@ const DEBT_BUJ_ITEMS: SEOFaqItem[] = [
   {
     question: '5. Vai parādu iespējams piedzīt, ja nav noslēgts rakstisks līgums?',
     answer:
-      'Jā, atsevišķos gadījumos parādu iespējams atgūt arī tad, ja starp pusēm nav noslēgts rakstisks līgums. Saistību esamību un tās saturu var palīdzēt pierādīt arī rēķini, bankas maksājumi, e-pasta sarakste, īsziņas, preču vai pakalpojumu nodošanas dokumenti un citi pierādījumi. Katrs gadījums ir individuāli izvērtējams, ņemot vērā saistību rašanās apstākļus un pieejamos pierādījumus. JustioPro palīdzēs izvērtēt situāciju un noteikt piemērotāko parāda atgūšanas risinājumu.',
+      'Jā, atsevišķos gadījumos parādu iespējams atgūt arī tad, ja starp pusēm nav noslēgts rakstisks līgums. Saistību esamību un tās saturu var palīdzēt pierādīt arī rēķini, bankas maksājumi, e-pasta sarakste, īsziņas, preču vai pakalpojumu nodošanas dokumenti un citi pierādījumi. Katrs gadījums ir individuāli izvērtējams, ņemot vērā saistību rašanās apstākļus un pieejamos pierādījumus.',
   },
 ];
 
@@ -343,7 +343,7 @@ export default function DebtRecoveryLandingPage({
                   Rīcības plāns, kas balstīts uz Jūsu situāciju
                 </h3>
                 <p className="text-xs sm:text-sm font-light text-slate-200 leading-relaxed">
-                  Pirms piedziņas procesa uzsākšanas izvērtējam prasījuma tiesisko pamatojumu, pieejamos pierādījumus un parāda atgūšanas iespējas. Tas ļauj noteikt piemērotāko turpmākās rīcības ceļu un izvairīties no nevajadzīgām izmaksām.
+                  Pirms piedziņas procesa uzsākšanas izvērtējam prasījuma tiesisko pamatojumu, pieejamos pierādījumus un parāda atgūšanas iespējas, lai noteiktu piemērotāko turpmākās rīcības ceļu.
                 </p>
               </div>
             </div>
@@ -408,9 +408,6 @@ export default function DebtRecoveryLandingPage({
               </p>
               <p>
                 JustioPro palīdz izvērtēt prasījuma tiesisko pamatojumu, sagatavot nepieciešamos dokumentus un organizēt turpmāko piedziņas procesu. Ja pirmstiesas risinājums nav iespējams vai nedod rezultātu, izvērtējam tiesiskās iespējas parāda atgūšanai tiesas ceļā.
-              </p>
-              <p>
-                Mūsu pieeja ir praktiska – katrā situācijā meklējam risinājumu, kas atbilst klienta interesēm, prasījuma apmēram un faktiskajām parāda atgūšanas iespējām.
               </p>
               <p>
                 Nepieciešamības gadījumā sniedzam juridisko palīdzību arī nolēmumu izpildes procesā, sadarbojoties ar zvērinātiem tiesu izpildītājiem. Pārrobežu prasījumos izvērtējam Eiropas Savienības tiesisko instrumentu un ārvalstu juridisko partneru iesaistes iespējas.
@@ -527,7 +524,7 @@ export default function DebtRecoveryLandingPage({
                 Juridiskie risinājumi visos būtiskākajos parādu piedziņas posmos
               </h2>
               <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
-                Ritiniet uz leju, lai secīgi apskatītu visus sešus piedziņas virzienus — no pirmstiesas pieprasījumiem līdz sprieduma izpildei.
+                Apskatiet mūsu piedāvātos pakalpojumus – no pirmstiesas maksājuma pieprasījumiem līdz spriedumu izpildei.
               </p>
               <div className="hidden lg:flex flex-wrap gap-2 pt-2">
                 {CORE_CAPABILITIES.map((item) => (
@@ -848,7 +845,7 @@ export default function DebtRecoveryLandingPage({
 
               <div className="jp-landing-card-obsidian rounded-2xl p-5 space-y-3.5">
                 <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
-                  Ja Jūsu jautājums nav iekļauts biežāk uzdoto jautājumu sarakstā, atsūtiet īsu situācijas aprakstu WhatsApp – izvērtēsim dokumentus un ieteiksim piemērotāko rīcību.
+                  Ja Jums ir papildu jautājumi par parāda piedziņu, sazinieties ar mums WhatsApp – pārrunāsim Jūsu situāciju un iespējamos risinājumus.
                 </p>
                 <WhatsAppButton
                   message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
@@ -900,7 +897,7 @@ export default function DebtRecoveryLandingPage({
                 Ne vienmēr ir skaidrs, kā rīkoties, ja klients nav samaksājis rēķinu, sadarbības partneris kavē maksājumu vai aizdevums nav atmaksāts.
               </p>
               <p>
-                Sazinieties ar JustioPro un īsi pastāstiet par savu situāciju. Sākotnējās konsultācijas laikā noskaidrosim būtiskākos apstākļus, pārrunāsim iespējamos parāda atgūšanas risinājumus un informēsim par turpmākajiem soļiem un pakalpojuma izmaksām.
+                Sazinieties ar JustioPro un īsi pastāstiet par savu situāciju. Konsultācijas laikā noskaidrosim Jūsu situācijas būtiskākos apstākļus, pārrunāsim iespējamos turpmākās rīcības virzienus un informēsim par sadarbības iespējām.
               </p>
             </div>
 
@@ -930,7 +927,7 @@ export default function DebtRecoveryLandingPage({
             <span>Atgūstiet kontroli pār saviem finanšu prasījumiem</span>
           </div>
           <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-            Neatlieciet parāda piedziņu – mēs izvērtēsim Jūsu iespējas rīkoties jau šodien
+            Neatlieciet parāda piedziņu – noskaidrojiet savas juridiskās iespējas rīkoties jau šodien!
           </h2>
           <div className="space-y-3 text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
             <p>
