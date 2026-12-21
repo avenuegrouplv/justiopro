@@ -7,16 +7,18 @@ import WhatsAppButton from './WhatsAppButton';
  * Kad būs pieejams portreta foto, norādiet faila ceļu `AUTHOR_PHOTO_URL` (piem., '/kaspars-linters.webp').
  */
 export const AUTHOR_PHOTO_URL = '/Justiopro%20portfolio.webp';
-export const SECOND_LAWYER_PHOTO_URL = '';
+export const SECOND_LAWYER_PHOTO_URL = '/Portfolio_Ineta.webp';
 
 interface AuthorContactSectionProps {
   whatsappMessage: string;
   serviceName: string;
+  showHeading?: boolean;
 }
 
 export default function AuthorContactSection({
   whatsappMessage,
   serviceName,
+  showHeading = true,
 }: AuthorContactSectionProps) {
   return (
     <section
@@ -24,14 +26,16 @@ export default function AuthorContactSection({
       className="border-t border-white/10 bg-[#141820] py-12 sm:py-16 text-slate-200"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="space-y-1.5">
-          <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
-            JustioPro komanda
+        {showHeading && (
+          <div className="space-y-1.5">
+            <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+              JustioPro komanda
+            </div>
+            <h2 className="jp-landing-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+              Par mums
+            </h2>
           </div>
-          <h2 className="jp-landing-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
-            Par mums
-          </h2>
-        </div>
+        )}
 
         {/* Divas vienāda izmēra profila kartītes horizontāli blakus */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
@@ -86,9 +90,6 @@ export default function AuthorContactSection({
                   <span className="font-semibold text-[#DFBE78]">Izglītība:</span>{' '}
                   Mag.iur. BA &quot;Turība&quot;, Brussels School of Competition
                 </p>
-                <p>
-                  Vairāk nekā 20 gadu pieredze juridiskajā darbā, sniedzot juridisko palīdzību uzņēmumiem un privātpersonām dažādos tiesību jautājumos.
-                </p>
               </div>
 
               {/* Kontaktinformācijas un darba kārtības lauki */}
@@ -112,7 +113,7 @@ export default function AuthorContactSection({
                       Tikšanās
                     </div>
                     <div className="font-medium text-slate-100 text-[13px] sm:text-xs">
-                      attālināti vai klienta birojā
+                      Attālināti vai klātienē pēc vienošanās
                     </div>
                   </div>
                 </div>
@@ -180,16 +181,16 @@ export default function AuthorContactSection({
                   <div className="h-[123px] w-[123px] sm:h-[144px] sm:w-[144px] overflow-hidden rounded-full border-2 border-[#C9A45C]/65 bg-[#161A22] shadow-md shrink-0">
                     <img
                       src={SECOND_LAWYER_PHOTO_URL}
-                      alt="Vārds, uzvārds — JustioPro jurists"
+                      alt="Ineta Malahovska — JustioPro juriste"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover object-[50%_38%]"
+                      className="h-full w-full object-cover object-center scale-[1.18] origin-[50%_20%]"
                       loading="lazy"
                       decoding="async"
                     />
                   </div>
                 ) : (
                   <div
-                    aria-label="Apaļš portreta foto vietturis — Vārds, uzvārds"
+                    aria-label="Apaļš portreta foto vietturis — Ineta Malahovska"
                     className="flex h-[123px] w-[123px] sm:h-[144px] sm:w-[144px] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-2 border-[#C9A45C]/45 bg-gradient-to-b from-[#2A3140] to-[#171B24] p-2 text-center shadow-md shrink-0"
                   >
                     <UserRound className="h-5 w-5 text-[#DFBE78]" aria-hidden="true" />
@@ -201,7 +202,7 @@ export default function AuthorContactSection({
 
                 <div className="space-y-1">
                   <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold tracking-normal px-1 text-[#FFFFFF]">
-                    Vārds, uzvārds
+                    Ineta Malahovska
                   </h3>
                   <div className="text-xs sm:text-sm font-medium text-[#DFBE78] tracking-wide">
                     Juridiskā biroja partnere
@@ -209,13 +210,15 @@ export default function AuthorContactSection({
                 </div>
               </div>
 
-              {/* Specializācija un izglītība (tukša vieta sagatavei) */}
+              {/* Specializācija un izglītība */}
               <div className="space-y-2 text-sm font-light leading-relaxed text-slate-300 flex-1">
-                <p className="text-slate-200 min-h-[3.5rem]">
+                <p className="text-slate-200">
                   <span className="font-semibold text-[#DFBE78]">Specializācija:</span>{' '}
+                  Civiltiesības, līgumtiesības, ģimenes tiesības, komerctiesības un korporatīvās tiesības, ģimenes un mantojuma tiesisko jautājumu risināšana, klientu pārstāvība tiesās, šķīrējtiesās un citās institūcijās.
                 </p>
                 <p className="text-slate-200">
                   <span className="font-semibold text-[#DFBE78]">Izglītība:</span>{' '}
+                  Mag.iur. LU Juridiskā fakultāte
                 </p>
               </div>
 
@@ -240,7 +243,7 @@ export default function AuthorContactSection({
                       Tikšanās
                     </div>
                     <div className="font-medium text-slate-100 text-[13px] sm:text-xs">
-                      attālināti vai klienta birojā
+                      Attālināti vai klātienē pēc vienošanās
                     </div>
                   </div>
                 </div>
@@ -257,17 +260,20 @@ export default function AuthorContactSection({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
+                <a
+                  href="tel:+37129404540"
+                  className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5 transition-colors hover:border-[#C9A45C]/60"
+                >
                   <Phone className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
                     <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Tālrunis
                     </div>
-                    <div className="font-semibold text-white jp-landing-numerals min-h-[1.25rem]">
-                      {'\u00A0'}
+                    <div className="font-semibold text-white jp-landing-numerals truncate">
+                      +371 29 404 540
                     </div>
                   </div>
-                </div>
+                </a>
 
                 <a
                   href="mailto:info@justiopro.lv"
@@ -291,10 +297,18 @@ export default function AuthorContactSection({
                 placement="author_contact_section_second"
                 label="Sazināties WhatsApp"
                 variant="compact"
+                phoneNumber="37129404540"
                 className="w-full sm:w-auto py-2.5 px-4"
               />
             </div>
           </article>
+        </div>
+
+        {/* Kopīga pieredzes norāde abiem juridiskā biroja partneriem */}
+        <div className="rounded-2xl border border-[#C9A45C]/30 bg-[#1D222D]/90 px-5 sm:px-8 py-4 sm:py-5 text-center shadow-md">
+          <p className="text-sm sm:text-base font-light leading-relaxed text-slate-200 max-w-4xl mx-auto">
+            Vairāk nekā 20 gadu pieredze juridiskajā darbā, sniedzot juridisko palīdzību uzņēmumiem un privātpersonām dažādos tiesību jautājumos.
+          </p>
         </div>
       </div>
     </section>

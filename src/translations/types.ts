@@ -3,6 +3,7 @@ import { FaqItem, PracticeArea } from '../types';
 export interface TranslationSchema {
   nav: {
     home: string;
+    about: string;
     practices: string;
     faq: string;
     contacts: string;

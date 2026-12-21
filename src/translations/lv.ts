@@ -3,6 +3,7 @@ import { TranslationSchema } from './types';
 export const lv: TranslationSchema = {
   nav: {
     home: 'GALVENĀ',
+    about: 'PAR MUMS',
     practices: 'DARBĪBAS JOMAS',
     faq: 'BUJ',
     contacts: 'KONTAKTI',

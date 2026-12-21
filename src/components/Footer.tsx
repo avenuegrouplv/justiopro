@@ -81,6 +81,14 @@ export default function Footer({ onOpenPolicy }: FooterProps) {
               </li>
               <li>
                 <Link
+                  to="/par-mums"
+                  className="hover:text-[#C9A45C] transition-colors"
+                >
+                  {t.nav.about}
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/kontakti"
                   className="hover:text-[#C9A45C] transition-colors"
                 >

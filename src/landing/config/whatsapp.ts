@@ -21,8 +21,8 @@ export const LANDING_WHATSAPP_MESSAGES = {
 /**
  * Izveido drošu WhatsApp Business saiti ar iepriekš aizpildītu ziņojumu.
  */
-export function buildWhatsAppUrl(message: string): string {
-  const cleanDigits = WHATSAPP_CONFIG.phoneNumber.replace(/\D/g, '');
+export function buildWhatsAppUrl(message: string, phoneNumber?: string): string {
+  const cleanDigits = (phoneNumber || WHATSAPP_CONFIG.phoneNumber).replace(/\D/g, '');
   const encodedText = encodeURIComponent(message);
   return `https://wa.me/${cleanDigits}?text=${encodedText}`;
 }

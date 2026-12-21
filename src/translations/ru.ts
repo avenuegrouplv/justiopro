@@ -3,6 +3,7 @@ import { TranslationSchema } from './types';
 export const ru: TranslationSchema = {
   nav: {
     home: 'ГЛАВНАЯ',
+    about: 'О НАС',
     practices: 'СФЕРЫ ДЕЯТЕЛЬНОСТИ',
     faq: 'FAQ',
     contacts: 'КОНТАКТЫ',

@@ -10,6 +10,7 @@ interface WhatsAppButtonProps {
   label?: string;
   variant?: 'primary' | 'secondary' | 'secondaryLight' | 'compact' | 'floating';
   className?: string;
+  phoneNumber?: string;
 }
 
 function WhatsAppIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -32,8 +33,9 @@ export default function WhatsAppButton({
   label = 'Sazināties Whatsapp',
   variant = 'primary',
   className = '',
+  phoneNumber,
 }: WhatsAppButtonProps) {
-  const href = buildWhatsAppUrl(message);
+  const href = buildWhatsAppUrl(message, phoneNumber);
   const forceFullWidth = className.includes('w-full');
 
   const handleClick = () => {

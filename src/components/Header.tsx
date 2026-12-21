@@ -22,6 +22,7 @@ export default function Header() {
     { label: t.nav.home, path: '/' },
     { label: t.nav.practices, path: '/darbibas-jomas' },
     { label: t.nav.faq, path: '/buj' },
+    { label: t.nav.about, path: '/par-mums' },
     { label: t.nav.contacts, path: '/kontakti' },
   ];
 

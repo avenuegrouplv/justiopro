@@ -12,6 +12,7 @@ import PracticesPage from './pages/PracticesPage';
 import DocumentSamplesPage from './pages/DocumentSamplesPage';
 import FaqPage from './pages/FaqPage';
 import ContactPage from './pages/ContactPage';
+import AboutPage from './pages/AboutPage';
 import { LanguageProvider } from './context/LanguageContext';
 import { LightboxImageState, PolicyModalType } from './types';
 import DebtRecoveryLandingPage from './landing/pages/DebtRecoveryLandingPage';
@@ -51,8 +52,8 @@ function AnimatedRoutes({
           <Route path="/buj" element={<FaqPage />} />
           <Route path="/kontakti" element={<ContactPage />} />
 
+          <Route path="/par-mums" element={<AboutPage />} />
           {/* Graceful Redirects for consolidated pages */}
-          <Route path="/par-mums" element={<Navigate to="/" replace />} />
           <Route path="/pakalpojumi" element={<Navigate to="/darbibas-jomas" replace />} />
           <Route path="/uznemuma-atversana-asv" element={<Navigate to="/uznemumu-dibinasana-asv" replace />} />
 
