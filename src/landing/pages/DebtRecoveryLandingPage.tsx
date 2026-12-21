@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Scale,
@@ -28,6 +28,7 @@ import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
 import LandingLayout, { LandingNavAnchor } from '../components/LandingLayout';
 import LandingSEOHead, { SEOFaqItem, SEOServiceOffer } from '../components/LandingSEOHead';
 import WhatsAppButton from '../components/WhatsAppButton';
+import ApplyFormButton from '../components/ApplyFormButton';
 import legalMonochromeBackdrop from '../../assets/images/legal_monochrome_scene_clear_1797679569358.jpg';
 
 interface DebtRecoveryLandingPageProps {
@@ -149,22 +150,22 @@ const WHY_JUSTIOPRO_DEBT = [
   {
     num: '1.',
     title: 'Individuāls situācijas un risku izvērtējums',
-    desc: 'Katru prasījumu izvērtējam individuāli, ņemot vērā tā tiesisko pamatojumu, pieejamos pierādījumus un konkrētās lietas apstākļus.',
+    desc: 'Izvērtējam prasījuma pamatojumu, pierādījumus un lietas apstākļus.',
   },
   {
     num: '2.',
     title: '20 gadu praktiskā pieredze',
-    desc: 'Mūsu praktiskā pieredze ļauj orientēties dažādos parādu piedziņas jautājumos – no pirmstiesas pārrunām un vienošanos sagatavošanas līdz tiesvedībai un nolēmumu izpildes procesam.',
+    desc: 'Pieredze no pirmstiesas pārrunām līdz tiesvedībai un spriedumu izpildei.',
   },
   {
     num: '3.',
     title: 'Skaidras un paredzamas izmaksas',
-    desc: 'Pirms sadarbības uzsākšanas pārrunājam pakalpojuma apjomu un izmaksas. Neapstrīdētiem naudas prasījumiem piedāvājam arī fiksētas maksas pirmstiesas piedziņas modeli.',
+    desc: 'Izmaksas saskaņojam iepriekš; neapstrīdētiem prasījumiem – fiksēta maksa.',
   },
   {
     num: '4.',
     title: 'Juridiskā palīdzība visā piedziņas procesā',
-    desc: 'Palīdzam sagatavot nepieciešamos dokumentus, izvēlēties piemērotāko tiesisko procedūru, pārstāvam klienta intereses tiesvedībā un sadarbojamies ar zvērinātiem tiesu izpildītājiem.',
+    desc: 'Sagatavojam dokumentus, pārstāvam tiesā un sadarbojamies ar tiesu izpildītājiem.',
   },
 ];
 
@@ -250,6 +251,78 @@ const SEO_FAQ_ITEMS: SEOFaqItem[] = [
 export default function DebtRecoveryLandingPage({
   onOpenPolicy,
 }: DebtRecoveryLandingPageProps) {
+  const processSectionRef = useRef<HTMLElement | null>(null);
+  const processStepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pricingTrackRef = useRef<HTMLDivElement | null>(null);
+  const [processFocusIdx, setProcessFocusIdx] = useState<number>(0);
+  const [processProgress, setProcessProgress] = useState<number>(25);
+  const [activePricingIdx, setActivePricingIdx] = useState<number>(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const section = processSectionRef.current;
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const rawProgress = (vh * 0.72 - rect.top) / Math.max(1, rect.height - vh * 0.18);
+        const clamped = Math.max(0, Math.min(1, rawProgress));
+        setProcessProgress(Math.round(clamped * 100));
+      }
+
+      const targetCenter = (window.innerHeight || 800) * 0.52;
+      let closestIdx = 0;
+      let minDist = Number.POSITIVE_INFINITY;
+      processStepRefs.current.forEach((node, idx) => {
+        if (!node) return;
+        const r = node.getBoundingClientRect();
+        const cardCenter = r.top + r.height / 2;
+        const dist = Math.abs(cardCenter - targetCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      setProcessFocusIdx(closestIdx);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const track = pricingTrackRef.current;
+    if (!track) return;
+    const handleTrackScroll = () => {
+      const children = Array.from(track.children) as HTMLElement[];
+      if (!children.length) return;
+      let closest = 0;
+      let minDist = Number.POSITIVE_INFINITY;
+      children.forEach((child, idx) => {
+        const dist = Math.abs(child.offsetLeft - track.offsetLeft - track.scrollLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = idx;
+        }
+      });
+      setActivePricingIdx(closest);
+    };
+    track.addEventListener('scroll', handleTrackScroll, { passive: true });
+    return () => track.removeEventListener('scroll', handleTrackScroll);
+  }, []);
+
+  const scrollToProcessStep = (idx: number) => {
+    const el = processStepRefs.current[idx];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setProcessFocusIdx(idx);
+    }
+  };
+
   return (
     <LandingLayout
       navAnchors={NAV_ANCHORS}
@@ -276,53 +349,32 @@ export default function DebtRecoveryLandingPage({
         faqItems={SEO_FAQ_ITEMS}
       />
 
-      {/* 1. HERO SECTION (Charcoal-Gunmetal Anchor + Clean 3:2 Visual + Action Plan Card) */}
-      <section className="jp-landing-hero-glow border-b border-[#C9A45C]/30 py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-12 lg:items-start">
-            {/* Left Proposition */}
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
+      {/* 1. HERO SECTION (Charcoal-Gunmetal Anchor + Mobile First-Viewport Image + Desktop 7:5 Split) */}
+      <section className="jp-landing-hero-glow border-b border-[#C9A45C]/30 pt-4 pb-10 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+          <div className="grid grid-cols-1 gap-4 lg:gap-x-10 lg:gap-y-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-start">
+            {/* Text Block (Mobile: top / Desktop: col 1-7, row 1) */}
+            <div className="order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1 flex flex-col justify-center space-y-2.5 sm:space-y-5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
                 <span>Parādu piedziņa</span>
                 <span aria-hidden="true">·</span>
                 <span>Pirmstiesas un tiesas process</span>
                 <span aria-hidden="true">·</span>
-                <span>Rīga un visa Latvija</span>
+                <span>Visa Latvija</span>
               </div>
 
-              <h1 className="jp-landing-display text-3xl sm:text-5xl lg:text-[50px] font-semibold tracking-tight text-white leading-[1.12] max-w-2xl">
+              <h1 className="jp-landing-display text-[26px] sm:text-5xl lg:text-[50px] font-semibold tracking-tight text-white leading-[1.12] max-w-2xl">
                 Parādu piedziņa – palīdzēsim atgūt to, kas Jums pienākas
               </h1>
 
-              <div className="space-y-3.5 text-base sm:text-lg font-light leading-relaxed text-slate-200 max-w-2xl">
-                <p>
-                  Neapmaksāti rēķini, neatdoti aizdevumi un citas neizpildītas naudas saistības var radīt būtiskus finansiālus zaudējumus. JustioPro sniedz juridiskos pakalpojumus parādu un zaudējumu piedziņā no uzņēmumiem un privātpersonām – no pirmstiesas maksājuma pieprasījumiem un vienošanās sagatavošanas līdz pārstāvībai tiesā un spriedumu izpildes procesa organizēšanai.
-                </p>
-                <p className="text-sm sm:text-base text-slate-300">
-                  Izvērtējam katru situāciju individuāli un palīdzam izvēlēties juridiski pamatotāko un ekonomiski lietderīgāko parāda atgūšanas risinājumu.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
-                <WhatsAppButton
-                  message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
-                  serviceName="Parādu piedziņa"
-                  placement="hero_primary"
-                  label="Saņemt bezmaksas konsultāciju WhatsApp"
-                />
-                <a
-                  href="#process"
-                  className="jp-landing-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold sm:whitespace-nowrap shrink-0"
-                >
-                  <span>Kā notiek parāda piedziņa?</span>
-                  <ArrowDown className="h-4 w-4 text-[#DFBE78]" />
-                </a>
-              </div>
+              <p className="text-[14px] sm:text-lg font-light leading-snug sm:leading-relaxed text-slate-200 max-w-2xl">
+                Neapmaksāti rēķini, aizdevumi un citas neizpildītas saistības uzņēmumiem un privātpersonām – no pirmstiesas pieprasījuma līdz pārstāvībai tiesā un sprieduma izpildei.
+              </p>
             </div>
 
-            {/* Right Column: Clean Unobstructed 3:2 Image + Action Plan Card Below Image */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="relative overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#151922] aspect-[3/2] shadow-xl">
+            {/* Right Column on Desktop / Split on Mobile so image sits in first mobile viewport */}
+            <div className="contents lg:flex lg:flex-col lg:gap-4 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
+              <div className="order-2 lg:order-none relative overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#151922] aspect-[3/2] max-h-[230px] sm:max-h-none w-full mx-auto shadow-xl">
                 <img
                   src="/Bezmaksas%20konsult%C4%81cija.webp"
                   alt="Parādu piedziņa un bezmaksas sākotnējā konsultācija Latvijā — JustioPro juridiskie pakalpojumi"
@@ -334,7 +386,7 @@ export default function DebtRecoveryLandingPage({
                 />
               </div>
 
-              <div className="jp-landing-card-graphite rounded-2xl p-5 space-y-2">
+              <div className="order-4 lg:order-none jp-landing-card-graphite rounded-2xl p-5 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
                   <Scale className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Individuāla stratēģija</span>
@@ -346,6 +398,24 @@ export default function DebtRecoveryLandingPage({
                   Pirms piedziņas procesa uzsākšanas izvērtējam prasījuma tiesisko pamatojumu, pieejamos pierādījumus un parāda atgūšanas iespējas, lai noteiktu piemērotāko turpmākās rīcības ceļu.
                 </p>
               </div>
+            </div>
+
+            {/* CTAs (Mobile: below hero image / Desktop: col 1-7, row 2 right below text) */}
+            <div className="order-3 lg:col-span-7 lg:col-start-1 lg:row-start-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+              <WhatsAppButton
+                message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+                serviceName="Parādu piedziņa"
+                placement="hero_primary"
+                label="Bezmaksas konsultācija WhatsApp"
+              />
+              <ApplyFormButton />
+              <a
+                href="#process"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 px-2 py-2 text-xs sm:text-sm font-medium text-[#DFBE78] hover:underline sm:whitespace-nowrap shrink-0"
+              >
+                <span>Kā notiek parāda piedziņa?</span>
+                <ArrowDown className="h-4 w-4 text-[#DFBE78]" />
+              </a>
             </div>
           </div>
 
@@ -404,13 +474,10 @@ export default function DebtRecoveryLandingPage({
 
             <div className="lg:col-span-7 space-y-4 text-sm sm:text-base font-light leading-relaxed text-slate-300">
               <p>
-                Neapmaksāts rēķins vai neatdots aizdevums ne vienmēr nozīmē, ka uzreiz jāvēršas tiesā. Daudzos gadījumos parāda atgūšanu iespējams uzsākt ar juridiski korektu pirmstiesas komunikāciju, oficiālu maksājuma pieprasījumu un pārrunām ar parādnieku.
+                Neapmaksāts rēķins vai neatdots aizdevums ne vienmēr nozīmē, ka uzreiz jāvēršas tiesā. Daudzos gadījumos atgūšanu iespējams uzsākt ar juridiski korektu pirmstiesas maksājuma pieprasījumu un pārrunām ar parādnieku.
               </p>
               <p>
-                JustioPro palīdz izvērtēt prasījuma tiesisko pamatojumu, sagatavot nepieciešamos dokumentus un organizēt turpmāko piedziņas procesu. Ja pirmstiesas risinājums nav iespējams vai nedod rezultātu, izvērtējam tiesiskās iespējas parāda atgūšanai tiesas ceļā.
-              </p>
-              <p>
-                Nepieciešamības gadījumā sniedzam juridisko palīdzību arī nolēmumu izpildes procesā, sadarbojoties ar zvērinātiem tiesu izpildītājiem. Pārrobežu prasījumos izvērtējam Eiropas Savienības tiesisko instrumentu un ārvalstu juridisko partneru iesaistes iespējas.
+                Ja pirmstiesas risinājums nedod rezultātu, palīdzam izvēlēties piemērotāko tiesas procedūru, organizējam sprieduma izpildi sadarbībā ar zvērinātiem tiesu izpildītājiem, kā arī izvērtējam ES pārrobežu instrumentus.
               </p>
             </div>
           </div>
@@ -489,15 +556,16 @@ export default function DebtRecoveryLandingPage({
 
           {/* Scope Boundary Notice + CTA */}
           <div className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2.5 max-w-3xl text-xs sm:text-sm font-light leading-relaxed text-slate-200">
+            <div className="max-w-3xl text-xs sm:text-sm font-light leading-relaxed text-slate-200">
               <p>
                 <strong className="font-semibold text-white">
-                  Fiksētā maksa attiecas tikai uz iepriekš saskaņoto pirmstiesas piedziņas pakalpojuma apjomu.
+                  Fiksētā maksa attiecas tikai uz saskaņoto pirmstiesas piedziņas apjomu.
                 </strong>{' '}
-                Tiesvedība, tiesas valsts nodevas, zvērināta tiesu izpildītāja izdevumi, notāru pakalpojumi un citas trešo personu izmaksas tiek aprēķinātas atsevišķi.
-              </p>
-              <p className="text-slate-300">
-                Fiksētās maksas apmēru nosakām atbilstoši parāda summai, dokumentu skaitam un lietas apstākļiem. Izmaksas ir zināmas pirms pakalpojuma uzsākšanas.
+                Detalizēts izcenojums un izņēmumu nosacījumi norādīti zemāk sadaļā{' '}
+                <a href="#cenas" className="text-[#DFBE78] font-medium hover:underline">
+                  Cenas
+                </a>
+                .
               </p>
             </div>
             <div className="w-full lg:w-auto shrink-0">
@@ -565,7 +633,7 @@ export default function DebtRecoveryLandingPage({
                     <h3 className="text-base sm:text-xl font-semibold text-white leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-200">
+                    <p className="text-sm font-light leading-relaxed text-slate-200">
                       {item.desc}
                     </p>
                   </article>
@@ -596,11 +664,14 @@ export default function DebtRecoveryLandingPage({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 items-stretch">
+          <div
+            ref={pricingTrackRef}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 xl:gap-5 items-stretch jp-landing-no-scrollbar"
+          >
             {PRICING_TIERS.map((tier) => (
               <div
                 key={tier.tier}
-                className="jp-landing-card-obsidian rounded-2xl border-t-2 border-t-[#C9A45C] p-5 xl:p-6 flex flex-col"
+                className="w-[78vw] max-w-[300px] sm:w-auto sm:max-w-none shrink-0 snap-start jp-landing-card-obsidian rounded-2xl border-t-2 border-t-[#C9A45C] p-5 xl:p-6 flex flex-col"
               >
                 <h3 className="text-base font-semibold text-white leading-snug lg:min-h-[3rem] mb-4">
                   {tier.tier}
@@ -613,7 +684,7 @@ export default function DebtRecoveryLandingPage({
                     {tier.price}
                   </div>
                   {tier.extra && (
-                    <p className="text-[11px] lg:text-[10.5px] xl:text-xs font-normal text-slate-200 leading-relaxed tracking-[-0.01em] whitespace-normal min-[360px]:whitespace-nowrap">
+                    <p className="text-xs lg:text-[10.5px] xl:text-xs font-normal text-slate-200 leading-relaxed tracking-[-0.01em] whitespace-normal sm:whitespace-nowrap">
                       {tier.extra}
                     </p>
                   )}
@@ -621,50 +692,58 @@ export default function DebtRecoveryLandingPage({
               </div>
             ))}
           </div>
+          <div className="flex sm:hidden items-center justify-center gap-1.5 -mt-6">
+            {PRICING_TIERS.map((tier, idx) => (
+              <span
+                key={tier.tier}
+                aria-hidden="true"
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activePricingIdx === idx ? 'w-5 bg-[#DFBE78]' : 'w-1.5 bg-white/25'
+                }`}
+              />
+            ))}
+          </div>
 
           <div className="jp-landing-card-obsidian rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2.5 max-w-3xl text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+            <div className="space-y-2.5 max-w-2xl text-xs sm:text-sm font-light leading-relaxed text-slate-300">
               <p>
-                Norādītās cenas ir sākotnējs piedāvājums vienkāršiem pirmstiesas piedziņas gadījumiem. Galīgā maksa tiek saskaņota pirms darba uzsākšanas, ņemot vērā prasījuma apstākļus, dokumentu skaitu un pakalpojuma apjomu.
-              </p>
-              <p>
-                Ja prasījums ir apstrīdēts, nepieciešama tiesvedība vai cita sarežģītāka juridiskā procedūra, pakalpojuma izmaksas nosakām individuāli.
+                Norādītās cenas ir sākotnējs piedāvājums vienkāršiem pirmstiesas piedziņas gadījumiem; galīgā maksa tiek saskaņota pirms darba uzsākšanas. Apstrīdētiem prasījumiem un tiesvedībai izmaksas nosakām individuāli.
               </p>
               <p>
                 Tiesas valsts nodevas, tiesu izpildītāja izdevumi, notāru un citu trešo personu pakalpojumi nav iekļauti fiksētajā maksā un tiek aprēķināti atsevišķi.
               </p>
             </div>
-            <div className="w-full lg:w-auto shrink-0">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
               <WhatsAppButton
                 message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
                 serviceName="Parādu piedziņa — izmaksu aprēķins"
                 placement="pricing_cta"
-                label="Noskaidrot sava parāda piedziņas izmaksas"
+                label="Noskaidrot izmaksas WhatsApp"
               />
+              <ApplyFormButton />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. SADARBĪBAS PROCESS (Charcoal Canvas + Clear Monochrome Legal Scene Backdrop) */}
+      {/* 6. SADARBĪBAS PROCESS (Viewport-Center Spotlight Focus + Pinned Slim Reading Meter + Parallax Backdrop) */}
       <section
         id="process"
-        className="relative overflow-hidden jp-landing-canvas-obsidian scroll-mt-20 border-y border-white/10 py-14 sm:py-20"
+        ref={processSectionRef}
+        className="relative overflow-x-clip jp-landing-canvas-obsidian scroll-mt-20 border-y border-white/10 py-14 sm:py-20"
       >
-        <img
-          src={legalMonochromeBackdrop}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          loading="lazy"
-          decoding="async"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center grayscale contrast-110 opacity-[0.38]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#101319]/75 via-[#101319]/55 to-[#101319]/80"
-        />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src={legalMonochromeBackdrop}
+            alt=""
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center grayscale contrast-110 opacity-[0.38]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#101319]/75 via-[#101319]/55 to-[#101319]/82" />
+        </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
@@ -683,29 +762,86 @@ export default function DebtRecoveryLandingPage({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PROCESS_STEPS.map((item) => {
+          {/* Pinned Slim Step Tracker & Live Reading Meter (Desktop & Mobile) */}
+          <div className="sticky top-[52px] sm:top-[72px] z-20 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="rounded-xl border border-[#C9A45C]/35 bg-[#12161E]/92 backdrop-blur-md px-3.5 py-2.5 shadow-lg space-y-2">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto jp-landing-no-scrollbar">
+                  {PROCESS_STEPS.map((s, idx) => {
+                    const isActive = idx === processFocusIdx;
+                    return (
+                      <button
+                        key={s.step}
+                        type="button"
+                        onClick={() => scrollToProcessStep(idx)}
+                        className={`jp-landing-numerals shrink-0 rounded-md px-2 py-1 font-semibold transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-[#C9A45C]/25 text-[#DFBE78] border border-[#C9A45C]/60'
+                            : 'text-slate-400 hover:text-white border border-transparent'
+                        }`}
+                      >
+                        {s.step} solis
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="jp-landing-numerals shrink-0 font-semibold text-[#DFBE78]">
+                  {processFocusIdx + 1} / {PROCESS_STEPS.length}
+                </span>
+              </div>
+              <div className="h-[2px] w-full rounded-full bg-white/12 overflow-hidden">
+                <div
+                  style={{ width: `${processProgress}%` }}
+                  className="h-full bg-gradient-to-r from-[#C9A45C] via-[#DFBE78] to-[#F3DC9F] transition-all duration-200 ease-out"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-4 sm:space-y-5 max-w-4xl mx-auto">
+            {PROCESS_STEPS.map((item, idx) => {
               const StepIcon = item.icon;
+              const isFocused = idx === processFocusIdx;
               return (
                 <div
                   key={item.step}
-                  className="jp-landing-card-graphite rounded-2xl bg-[#212734]/90 backdrop-blur-xs p-6 flex flex-col justify-between space-y-4"
+                  ref={(el) => {
+                    processStepRefs.current[idx] = el;
+                  }}
+                  onClick={() => setProcessFocusIdx(idx)}
+                  className={`rounded-2xl p-5 sm:p-7 backdrop-blur-xs transition-[border-color,background-color,opacity,box-shadow] duration-300 border cursor-pointer ${
+                    isFocused
+                      ? 'bg-[#212734]/95 border-[#C9A45C]/80 shadow-xl shadow-[#C9A45C]/12 opacity-100'
+                      : 'bg-[#171B24]/85 border-white/12 opacity-85'
+                  }`}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="jp-landing-display jp-landing-numerals text-2xl font-semibold text-[#DFBE78]">
+                  <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                    <div className="flex items-center justify-between sm:flex-col sm:items-center gap-2 shrink-0">
+                      <div
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors duration-300 ${
+                          isFocused
+                            ? 'border-[#DFBE78] bg-[#C9A45C]/20 text-[#DFBE78]'
+                            : 'border-[#C9A45C]/30 bg-[#C9A45C]/8 text-slate-300'
+                        }`}
+                      >
+                        <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                      </div>
+                      <span
+                        className={`jp-landing-display jp-landing-numerals text-lg sm:text-xl font-semibold transition-colors duration-300 ${
+                          isFocused ? 'text-[#DFBE78]' : 'text-slate-400'
+                        }`}
+                      >
                         {item.step}
                       </span>
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
-                        <StepIcon className="h-4 w-4" aria-hidden="true" />
-                      </div>
                     </div>
-                    <h3 className="text-base font-semibold text-white leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
-                      {item.desc}
-                    </p>
+                    <div className="space-y-2 flex-1">
+                      <h3 className="text-base sm:text-xl font-semibold text-white leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm font-light leading-relaxed text-slate-200">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
@@ -816,7 +952,7 @@ export default function DebtRecoveryLandingPage({
                 <h3 className="text-base font-semibold text-white leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+                <p className="text-sm font-light leading-relaxed text-slate-300">
                   {item.desc}
                 </p>
               </div>
@@ -844,7 +980,7 @@ export default function DebtRecoveryLandingPage({
               </div>
 
               <div className="jp-landing-card-obsidian rounded-2xl p-5 space-y-3.5">
-                <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+                <p className="text-sm font-light leading-relaxed text-slate-300">
                   Ja Jums ir papildu jautājumi par parāda piedziņu, sazinieties ar mums WhatsApp – pārrunāsim Jūsu situāciju un iespējamos risinājumus.
                 </p>
                 <WhatsAppButton
@@ -878,32 +1014,27 @@ export default function DebtRecoveryLandingPage({
         </div>
       </section>
 
-      {/* 10. FREE INITIAL CONSULTATION SPOTLIGHT (Charcoal Canvas + Gold Bordered Card) */}
-      <section id="bezmaksas-konsultacija" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
+      {/* 10. FREE INITIAL CONSULTATION SPOTLIGHT (Compact Card) */}
+      <section id="bezmaksas-konsultacija" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="jp-landing-card-graphite rounded-2xl border-[#C9A45C]/45 p-6 sm:p-10 space-y-6">
-            <div className="space-y-2.5 max-w-3xl">
+          <div className="jp-landing-card-graphite rounded-2xl border-[#C9A45C]/45 p-6 sm:p-8 space-y-5">
+            <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
                 <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Nezināt, ar ko sākt parāda piedziņu?</span>
+                <span>Nezināt, ar ko sākt?</span>
               </div>
-              <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-                Saņemiet bezmaksas sākotnējo konsultāciju līdz 15 minūtēm!
+              <h2 className="jp-landing-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+                Bezmaksas sākotnējā konsultācija līdz 15 minūtēm
               </h2>
             </div>
 
-            <div className="space-y-3.5 text-sm sm:text-base font-light leading-relaxed text-slate-200 max-w-3xl">
-              <p>
-                Ne vienmēr ir skaidrs, kā rīkoties, ja klients nav samaksājis rēķinu, sadarbības partneris kavē maksājumu vai aizdevums nav atmaksāts.
-              </p>
-              <p>
-                Sazinieties ar JustioPro un īsi pastāstiet par savu situāciju. Konsultācijas laikā noskaidrosim Jūsu situācijas būtiskākos apstākļus, pārrunāsim iespējamos turpmākās rīcības virzienus un informēsim par sadarbības iespējām.
-              </p>
-            </div>
+            <p className="text-sm sm:text-base font-light leading-relaxed text-slate-200 max-w-3xl">
+              Sazinieties ar JustioPro – noskaidrosim situācijas būtiskākos apstākļus, pārrunāsim iespējamos rīcības virzienus un sadarbības nosacījumus.
+            </p>
 
-            <div className="rounded-xl border border-[#C9A45C]/35 bg-[#151A24] p-4 sm:p-5">
-              <p className="text-xs sm:text-sm font-medium leading-relaxed text-slate-100">
-                Bezmaksas konsultācija ilgst līdz 15 minūtēm un ir paredzēta sākotnējai situācijas noskaidrošanai. Tā neietver dokumentu detalizētu juridisko analīzi, juridiskā atzinuma sagatavošanu vai individuālas piedziņas stratēģijas izstrādi.
+            <div className="rounded-xl border border-[#C9A45C]/35 bg-[#151A24] p-4">
+              <p className="text-sm font-medium leading-relaxed text-slate-100">
+                Bezmaksas konsultācija neietver dokumentu detalizētu juridisko analīzi, juridiskā atzinuma sagatavošanu vai individuālas piedziņas stratēģijas izstrādi.
               </p>
             </div>
 
@@ -929,21 +1060,17 @@ export default function DebtRecoveryLandingPage({
           <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
             Neatlieciet parāda piedziņu – noskaidrojiet savas juridiskās iespējas rīkoties jau šodien!
           </h2>
-          <div className="space-y-3 text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            <p>
-              Jo savlaicīgāk tiek izvērtēts parāda pamatojums un uzsākta atbilstoša rīcība, jo vairāk iespēju var būt parāda atgūšanai.
-            </p>
-            <p>
-              Sazinieties ar JustioPro, lai pārrunātu savu situāciju un noskaidrotu piemērotāko pirmstiesas vai tiesas piedziņas risinājumu.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <p className="text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Jo savlaicīgāk uzsākta rīcība, jo vairāk iespēju parāda atgūšanai. Sazinieties ar JustioPro, lai pārrunātu piemērotāko pirmstiesas vai tiesas risinājumu.
+          </p>
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 pt-2">
             <WhatsAppButton
               message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
               serviceName="Parādu piedziņa"
               placement="closing_cta"
               label="Sazināties ar JustioPro WhatsApp"
             />
+            <ApplyFormButton />
           </div>
 
           {/* Subtle Internal Navigation Links to Existing JustioPro Website Sections (BUJ link removed per request) */}

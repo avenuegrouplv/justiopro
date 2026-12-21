@@ -35,6 +35,7 @@ import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
 import LandingLayout, { LandingNavAnchor } from '../components/LandingLayout';
 import LandingSEOHead, { SEOFaqItem } from '../components/LandingSEOHead';
 import WhatsAppButton from '../components/WhatsAppButton';
+import ApplyFormButton from '../components/ApplyFormButton';
 import b2bMonochromeBackdrop from '../../assets/images/b2b_legal_monochrome_scene_1797682590959.jpg';
 
 interface BusinessServicesLandingPageProps {
@@ -52,27 +53,27 @@ const HERO_BENEFITS = [
   {
     icon: Clock,
     title: 'Pirmā konsultācija bez maksas',
-    desc: 'Pārrunāsim Jūsu uzņēmuma situāciju un nepieciešamo juridisko palīdzību.',
+    desc: 'Īsa sākotnējā saruna par uzņēmuma situāciju.',
   },
   {
     icon: Coins,
     title: 'Elastīga pakalpojumu apmaksa',
-    desc: 'Stundas likme, fiksēta maksa par konkrētu uzdevumu vai ikmēneša abonēšanas līgums.',
+    desc: 'Stundas likme, fiksēta maksa vai abonements.',
   },
   {
     icon: Repeat,
     title: 'Pastāvīga juridiskā apkalpošana',
-    desc: 'Regulāra juridiskā palīdzība atbilstoši uzņēmuma darbības specifikai un nepieciešamajam pakalpojumu apjomam.',
+    desc: 'Regulārs atbalsts ikdienas komercdarbībai.',
   },
   {
     icon: FileCheck2,
     title: 'Operatīva dokumentu sagatavošana',
-    desc: 'Saskaņojam izpildes termiņus atbilstoši uzdevuma sarežģītībai. Steidzamus jautājumus izvērtējam individuāli.',
+    desc: 'Saskaņoti termiņi, steidzamas lietas – individuāli.',
   },
   {
     icon: Globe2,
     title: 'Attālināti visā Latvijā',
-    desc: 'Sadarbojamies ar uzņēmumiem Latvijā un ārvalstu uzņēmējiem, kuri veic vai plāno komercdarbību Latvijā.',
+    desc: 'Latvijas un ārvalstu uzņēmējiem.',
   },
 ];
 
@@ -80,12 +81,12 @@ const COMPANY_GAINS = [
   {
     num: '01',
     title: 'Izmaksu efektivitāti',
-    desc: 'iespēja saņemt juridisko palīdzību atbilstoši uzņēmuma faktiskajām vajadzībām.',
+    desc: 'maksājat tikai par faktiski nepieciešamo darba apjomu bez štata izmaksām.',
   },
   {
     num: '02',
     title: 'Elastību',
-    desc: 'juridisko pakalpojumu apjomu pielāgojam uzņēmuma faktiskajām vajadzībām.',
+    desc: 'apjomu un sadarbības ritmu pielāgojam uzņēmuma aktuālajai slodzei.',
   },
   {
     num: '03',
@@ -121,79 +122,63 @@ const B2B_SERVICES: B2BServiceItem[] = [
     icon: FileSignature,
     title: 'Līgumu sagatavošana, izvērtēšana un saskaņošana',
     intros: [
-      'Sagatavojam, analizējam un pilnveidojam uzņēmuma darbībai nepieciešamos līgumus, ņemot vērā konkrētā darījuma mērķi, pušu intereses un iespējamos juridiskos riskus.',
+      'Sagatavojam, analizējam un grozām uzņēmuma līgumus, ņemot vērā darījuma mērķi un juridiskos riskus.',
     ],
     listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'Pirkuma, piegādes un tirdzniecības līgumus.',
-      'Pakalpojumu sniegšanas un uzņēmuma darbības līgumus.',
-      'Sadarbības, izplatīšanas un franšīzes līgumus.',
-      'Ražošanas, būvniecības un pārvadājumu līgumus.',
-      'Aizdevuma, galvojuma un ķīlas līgumus.',
-      'Nomas un īres līgumus.',
-      'Konfidencialitātes līgumus (NDA).',
-      'Personas datu apstrādes līgumus.',
-      'Darba un citus uzņēmuma darbībai nepieciešamos līgumus.',
+      'Pirkuma, piegādes un tirdzniecības līgumi.',
+      'Pakalpojumu, sadarbības un franšīzes līgumi.',
+      'Būvniecības, ražošanas un pārvadājumu līgumi.',
+      'Aizdevuma, galvojuma, ķīlas un nomas līgumi.',
+      'Konfidencialitātes (NDA) un datu apstrādes līgumi.',
+      'Darba līgumi un esošo līgumu grozījumi.',
     ],
-    outro:
-      'Izvērtējam arī jau noslēgtu līgumu noteikumus, palīdzam identificēt nelabvēlīgus nosacījumus un sagatavot nepieciešamos grozījumus.',
   },
   {
     num: '02',
     icon: Building2,
     title: 'Komerctiesības un uzņēmumu korporatīvā apkalpošana',
     intros: [
-      'Sniedzam juridisko palīdzību uzņēmumu dibināšanas, pārvaldības, reorganizācijas un citu korporatīvo jautājumu risināšanā.',
+      'Juridiskā palīdzība uzņēmumu dibināšanā, pārvaldībā, reorganizācijā un korporatīvajā dokumentācijā.',
     ],
     listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'SIA un citu komercsabiedrību dibināšanas dokumentu sagatavošanu.',
-      'Dalībnieku, valdes un citu reģistrācijas datu izmaiņu noformēšanu.',
-      'Pamatkapitāla palielināšanu un samazināšanu.',
-      'Dalībnieku lēmumu un sapulču protokolu sagatavošanu.',
-      'Statūtu un citu korporatīvo dokumentu izstrādi un grozīšanu.',
-      'Kapitāldaļu atsavināšanas un iegādes darījumu dokumentāciju.',
-      'Uzņēmumu reorganizācijas un likvidācijas dokumentu sagatavošanu.',
-      'Patieso labuma guvēju informācijas un citu reģistrācijas jautājumu sakārtošanu.',
+      'SIA un citu komercsabiedrību dibināšana.',
+      'Dalībnieku, valdes un statūtu izmaiņu noformēšana.',
+      'Pamatkapitāla izmaiņas un dalībnieku lēmumi.',
+      'Kapitāldaļu atsavināšanas un iegādes dokumenti.',
+      'Reorganizācijas, likvidācijas un PLG jautājumi.',
     ],
-    outro:
-      'Palīdzam nodrošināt, lai uzņēmuma korporatīvā dokumentācija un reģistrētā informācija atbilstu faktiskajai situācijai un piemērojamajām tiesību aktu prasībām.',
   },
   {
     num: '03',
     icon: SearchCheck,
     title: 'Juridiskā izpēte un korporatīvo darījumu izvērtēšana (Legal Due Diligence)',
     intros: [
-      'Pirms uzņēmuma iegādes, kapitāldaļu iegādes, apvienošanās vai cita būtiska darījuma ir svarīgi identificēt juridiskos riskus un izvērtēt darījuma priekšnoteikumus.',
+      'Pirms uzņēmuma vai kapitāldaļu iegādes identificējam galvenos juridiskos riskus un darījuma priekšnoteikumus.',
     ],
-    listHeading: 'Veicam juridisko dokumentu un darījumu apstākļu izpēti, tostarp:',
+    listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'Uzņēmuma korporatīvās dokumentācijas izvērtēšanu.',
-      'Būtiskāko līgumu un saistību analīzi.',
-      'Tiesvedību un iespējamo strīdu risku izvērtēšanu.',
-      'Īpašumtiesību un citu tiesisko attiecību pārbaudi.',
-      'Būtisko juridisko risku identificēšanu.',
-      'Juridisko atzinumu un izpētes rezultātu sagatavošanu.',
+      'Korporatīvās dokumentācijas un būtisko līgumu izpēte.',
+      'Tiesvedību un iespējamo strīdu risku analīze.',
+      'Īpašumtiesību un saistību pārbaude.',
+      'Juridisko atzinumu un izpētes kopsavilkuma sagatavošana.',
     ],
-    outro:
-      'Sniedzam arī juridiskus atzinumus par komerctiesiskiem un korporatīviem jautājumiem, kā arī palīdzam izvērtēt konkurences tiesību un negodīgas komercprakses jautājumus.',
   },
   {
     num: '04',
     icon: KeyRound,
     title: 'Nekustamo īpašumu darījumu juridiskā apkalpošana',
     intros: [
-      'Nodrošinām juridisko palīdzību uzņēmumiem komerciālo un investīciju nekustamo īpašumu darījumos, izvērtējot darījuma nosacījumus un ar īpašumu saistītos juridiskos riskus.',
+      'Atbalsts komerciālo un investīciju nekustamo īpašumu darījumos, izvērtējot nosacījumus un riskus.',
     ],
     listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'Nekustamā īpašuma pirkuma un pārdevuma līgumu sagatavošanu un izvērtēšanu.',
-      'Komerctelpu nomas un īres līgumu sagatavošanu.',
-      'Nekustamā īpašuma dāvinājuma un citus atsavināšanas darījumus.',
-      'Aizdevuma un hipotēkas darījumu dokumentācijas sagatavošanu.',
-      'Īpašuma apgrūtinājumu, servitūtu un īpašumtiesību izvērtēšanu.',
-      'Dokumentu sagatavošanu īpašumtiesību un citu tiesību nostiprināšanai Zemesgrāmatā.',
-      'Nekustamā īpašuma sadalīšanas un apvienošanas juridisko jautājumu risināšanu.',
+      'Pirkuma, pārdevuma un dāvinājuma līgumi.',
+      'Komerctelpu nomas, aizdevuma un hipotēkas darījumi.',
+      'Apgrūtinājumu, servitūtu un īpašumtiesību pārbaude.',
+      'Dokumenti tiesību nostiprināšanai Zemesgrāmatā.',
+      'Īpašuma sadalīšanas un apvienošanas jautājumi.',
     ],
   },
   {
@@ -201,17 +186,14 @@ const B2B_SERVICES: B2BServiceItem[] = [
     icon: Building,
     title: 'Nekustamo īpašumu pārvaldīšanas un apsaimniekošanas juridiskie jautājumi',
     intros: [
-      'Sniedzam juridisko palīdzību komerciālo un dzīvojamo nekustamo īpašumu īpašniekiem, pārvaldniekiem un apsaimniekotājiem.',
+      'Juridiskā palīdzība nekustamo īpašumu īpašniekiem, pārvaldniekiem un apsaimniekotājiem.',
     ],
     listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'Nekustamo īpašumu pārvaldīšanas un apsaimniekošanas līgumu sagatavošanu un izvērtēšanu.',
-      'Nomas un īres attiecību juridisko jautājumu risināšanu.',
-      'Īrnieku un nomnieku saistību izpildes izvērtēšanu.',
-      'Nomas, īres un apsaimniekošanas maksājumu parādu piedziņu.',
-      'Brīdinājumu, paziņojumu un citu juridisko dokumentu sagatavošanu.',
-      'Strīdu risināšanu ar īpašniekiem, nomniekiem, īrniekiem un pakalpojumu sniedzējiem.',
-      'Juridisko pārstāvību tiesā likumā pieļautajos gadījumos.',
+      'Pārvaldīšanas un apsaimniekošanas līgumi.',
+      'Nomas, īres attiecību un saistību izpildes jautājumi.',
+      'Nomas, īres un apsaimniekošanas parādu piedziņa.',
+      'Brīdinājumi, strīdu risināšana un pārstāvība tiesā.',
     ],
   },
   {
@@ -219,19 +201,15 @@ const B2B_SERVICES: B2BServiceItem[] = [
     icon: ShoppingCart,
     title: 'E-komercijas uzņēmumu juridiskā apkalpošana',
     intros: [
-      'E-komercijas uzņēmumu darbībā būtiska nozīme ir juridiski korektiem pārdošanas noteikumiem, patērētāju tiesību ievērošanai un personas datu aizsardzībai.',
-      'Palīdzam interneta veikaliem, digitālo pakalpojumu sniedzējiem un tiešsaistes platformām sakārtot uzņēmuma juridisko dokumentāciju un ar e-komerciju saistītos jautājumus.',
+      'Palīdzam interneta veikaliem un digitālajām platformām sakārtot pārdošanas noteikumus, patērētāju tiesību un datu aizsardzības dokumentāciju.',
     ],
     listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'E-veikala lietošanas un pirkuma noteikumu sagatavošanu.',
-      'Distances līgumu un pirmslīguma informācijas sagatavošanu.',
-      'Atteikuma tiesību un preču atgriešanas kārtības izstrādi.',
-      'Privātuma politiku un sīkdatņu politiku sagatavošanu.',
-      'Abonēšanas un digitālā satura pārdošanas noteikumu izstrādi.',
-      'Maksājumu, piegādes un preču atgriešanas nosacījumu juridisko izvērtēšanu.',
-      'E-komercijas reklāmas un komercprakses juridisko izvērtēšanu.',
-      'Sadarbības, piegādes un citu komercdarbības līgumu sagatavošanu.',
+      'E-veikala lietošanas, pirkuma un distances noteikumi.',
+      'Atteikuma tiesību un preču atgriešanas kārtība.',
+      'Privātuma un sīkdatņu politikas.',
+      'Abonēšanas un digitālā satura pārdošanas noteikumi.',
+      'Reklāmas, komercprakses un piegādes nosacījumu izvērtēšana.',
     ],
   },
   {
@@ -239,40 +217,30 @@ const B2B_SERVICES: B2BServiceItem[] = [
     icon: ShieldAlert,
     title: 'Normatīvās atbilstības (Compliance), AML un KYC jautājumi',
     intros: [
-      'Uzņēmuma darbības atbilstība normatīvo aktu prasībām ir būtiska gan juridisko risku pārvaldībai, gan uzticamu darījumu attiecību veidošanai.',
-      'Sniedzam juridisko palīdzību normatīvās atbilstības jautājumos, izvērtējot uzņēmuma darbības specifiku un tam piemērojamās prasības.',
+      'Izvērtējam uzņēmumam piemērojamās normatīvās prasības un palīdzam ieviest iekšējās kontroles procesus.',
     ],
     listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'AML prasību un uzņēmuma pienākumu izvērtēšanu.',
-      'Iekšējās kontroles sistēmu un iekšējo procedūru izstrādi.',
-      'KYC klientu un patieso labuma guvēju izpētes procedūru izstrādi.',
-      'Klientu identifikācijas un izpētes dokumentācijas sagatavošanu.',
-      'PEP, sankciju sarakstu un publiski pieejamās negatīvās informācijas pārbaudes procedūru izstrādi.',
-      'Sankciju regulējuma prasību izvērtēšanu.',
-      'GDPR un personas datu aizsardzības jautājumu risināšanu.',
-      'Kiberdrošības regulējuma prasību juridisko izvērtēšanu.',
-      'Uzņēmuma darbības juridiskās atbilstības un risku izvērtēšanu.',
+      'AML prasību un uzņēmuma pienākumu izvērtēšana.',
+      'Iekšējās kontroles sistēmas un KYC procedūras.',
+      'PEP, sankciju un negatīvās informācijas pārbaužu kārtība.',
+      'GDPR personas datu aizsardzības jautājumi.',
+      'Kiberdrošības regulējuma un risku izvērtēšana.',
     ],
-    outro:
-      'Pakalpojumu saturs un piemērojamās prasības tiek noteiktas atbilstoši konkrētā uzņēmuma darbības veidam un normatīvajam regulējumam.',
   },
   {
     num: '08',
     icon: Gavel,
     title: 'Komerciālo strīdu risināšana un parādu piedziņa',
     intros: [
-      'Palīdzam uzņēmumiem risināt strīdus ar klientiem, piegādātājiem, sadarbības partneriem un citām darījumu pusēm, prioritāti piešķirot praktiskam un ekonomiski pamatotam risinājumam.',
+      'Palīdzam risināt strīdus ar klientiem, piegādātājiem un partneriem, meklējot praktisku un ekonomiski pamatotu risinājumu.',
     ],
     listHeading: 'Pakalpojumi ietver:',
     bullets: [
-      'Juridisko situācijas un pierādījumu izvērtēšanu.',
-      'Pretenziju, brīdinājumu un atbilžu sagatavošanu.',
-      'Pirmstiesas parādu piedziņu.',
-      'Vienošanos un izlīgumu sagatavošanu.',
-      'Prasības pieteikumu un citu procesuālo dokumentu sagatavošanu.',
-      'Juridisko pārstāvību tiesā likumā pieļautajos gadījumos.',
-      'Spriedumu izpildes procesa juridisko jautājumu risināšanu sadarbībā ar zvērinātiem tiesu izpildītājiem.',
+      'Situācijas un pierādījumu juridiskā izvērtēšana.',
+      'Pretenzijas, brīdinājumi un pirmstiesas parādu piedziņa.',
+      'Vienošanās, izlīgumi un procesuālie dokumenti.',
+      'Pārstāvība tiesā un sadarbība ar tiesu izpildītājiem.',
     ],
     internalLink: {
       to: '/paradu-piedzina',
@@ -384,51 +352,33 @@ const B2B_FAQ_ITEMS: SEOFaqItem[] = [
   {
     question: 'Vai juridiskais ārpakalpojums var aizstāt uzņēmuma štata juristu?',
     answer:
-      'Daudzos gadījumos jā. Ja uzņēmumam nepieciešama regulāra juridiskā palīdzība, bet nav nepieciešams pilna laika jurists, juridiskais ārpakalpojums var būt piemērota alternatīva. Sadarbības apjomu un pieejamību nosakām atbilstoši uzņēmuma vajadzībām un noslēgtajam līgumam.',
+      'Daudzos gadījumos jā — ja uzņēmumam nav nepieciešams pilna laika jurists, apjomu un pieejamību pielāgojam noslēgtajam līgumam.',
   },
   {
     question: 'Vai iespējams saņemt tikai vienu konkrētu juridisko pakalpojumu?',
     answer:
-      'Jā. Nav nepieciešams slēgt ilgtermiņa sadarbības vai abonēšanas līgumu. Varat vērsties pie mums arī viena konkrēta uzdevuma veikšanai, piemēram, līguma sagatavošanai, juridiskai konsultācijai vai uzņēmuma dokumentu izvērtēšanai.',
+      'Jā, abonēšanas līgums nav obligāts — varat vērsties arī viena līguma, konsultācijas vai dokumenta izvērtēšanai.',
   },
   {
     question: 'Kā tiek noteikta juridisko pakalpojumu cena?',
     answer:
-      'Atkarībā no uzdevuma specifikas un apjoma piemērojam stundas likmi, fiksētu maksu par konkrētu pakalpojumu vai ikmēneša abonēšanas maksu. Pirms darba uzsākšanas vienojamies par pakalpojuma apjomu, cenu un izpildes termiņu.',
+      'Piemērojam stundas likmi, fiksētu maksu vai ikmēneša abonementu; apjomu, cenu un termiņu vienmēr saskaņojam iepriekš.',
   },
   {
     question: 'Cik ātri iespējams sagatavot līgumu vai citu juridisku dokumentu?',
     answer:
-      'Izpildes termiņš ir atkarīgs no dokumenta veida, sarežģītības, nepieciešamās informācijas un saskaņošanas procesa. Vienkāršākus dokumentus iespējams sagatavot operatīvi, savukārt sarežģītākiem darījumiem nepieciešams ilgāks izvērtēšanas laiks. Steidzamus uzdevumus izvērtējam individuāli.',
+      'Termiņš ir atkarīgs no dokumenta sarežģītības un pieejamās informācijas. Steidzamus uzdevumus izvērtējam individuāli.',
   },
   {
     question: 'Vai juridiskos pakalpojumus iespējams saņemt attālināti?',
     answer:
-      'Jā. Sadarbību iespējams organizēt pilnībā attālināti – sazinoties pa tālruni, e-pastu vai citiem elektroniskās saziņas līdzekļiem un apmainoties ar dokumentiem elektroniski. Nepieciešamības gadījumā iespējama arī tikšanās klienta birojā.',
+      'Jā, visu procesu var organizēt elektroniski; nepieciešamības gadījumā iespējama arī tikšanās klienta birojā.',
   },
   {
     question: 'Vai uzņēmums var saņemt regulāru juridisko atbalstu ikdienas darbības jautājumos?',
     answer:
-      'Jā! Piedāvājam uzņēmumiem pastāvīgu juridisko apkalpošanu, sniedzot konsultācijas ikdienas saimnieciskās darbības jautājumos, sagatavojot un izvērtējot līgumus un citus dokumentus, kā arī palīdzot risināt juridiskos jautājumus, kas rodas uzņēmuma darbības gaitā.',
+      'Jā, piedāvājam pastāvīgu juridisko apkalpošanu ikdienas konsultācijām, līgumiem un uzņēmuma juridiskajiem jautājumiem.',
   },
-];
-
-const DESKTOP_RAIL_WIDTH_CLASSES = [
-  'w-0',
-  'w-[20%]',
-  'w-[40%]',
-  'w-[60%]',
-  'w-[80%]',
-  'w-full',
-];
-
-const MOBILE_RAIL_HEIGHT_CLASSES = [
-  'h-0',
-  'h-[20%]',
-  'h-[40%]',
-  'h-[60%]',
-  'h-[80%]',
-  'h-full',
 ];
 
 export default function BusinessServicesLandingPage({
@@ -436,7 +386,9 @@ export default function BusinessServicesLandingPage({
 }: BusinessServicesLandingPageProps) {
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
   const processSectionRef = useRef<HTMLElement | null>(null);
+  const processCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [processProgressStep, setProcessProgressStep] = useState<number>(1);
+  const [processFillPct, setProcessFillPct] = useState<number>(20);
   const [activeGainIdx, setActiveGainIdx] = useState<number>(0);
   const [isGainPaused, setIsGainPaused] = useState<boolean>(false);
 
@@ -454,12 +406,32 @@ export default function BusinessServicesLandingPage({
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
+      const isDesktop = window.innerWidth >= 1024;
       const start = vh * 0.82;
-      const end = vh * 0.25 - rect.height * 0.4;
+      const end = vh * 0.25 - rect.height * 0.42;
       const ratio = (start - rect.top) / Math.max(1, start - end);
       const clamped = Math.max(0, Math.min(1, ratio));
-      const step = Math.max(1, Math.min(5, Math.ceil(clamped * 5)));
-      setProcessProgressStep(step);
+
+      setProcessFillPct(Math.round(clamped * 100));
+
+      if (isDesktop) {
+        const step = Math.max(1, Math.min(5, Math.floor(clamped * 4.99) + 1));
+        setProcessProgressStep(step);
+      } else {
+        const focusLine = vh * 0.52;
+        let closestStep = 1;
+        let minDist = Number.POSITIVE_INFINITY;
+        processCardRefs.current.forEach((node, idx) => {
+          if (!node) return;
+          const r = node.getBoundingClientRect();
+          const dist = Math.abs(r.top + r.height / 2 - focusLine);
+          if (dist < minDist) {
+            minDist = dist;
+            closestStep = idx + 1;
+          }
+        });
+        setProcessProgressStep(closestStep);
+      }
     };
 
     handleScroll();
@@ -502,13 +474,13 @@ export default function BusinessServicesLandingPage({
         faqItems={B2B_FAQ_ITEMS}
       />
 
-      {/* 1. HERO SECTION — Left Graphic Frame + Right Value Proposition + Unified Ledger Bar Below */}
-      <section className="jp-landing-hero-glow border-b border-[#C9A45C]/30 py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 gap-8 lg:gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Image Column (Distinct from Debt Recovery's right-image hero) */}
-            <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-4">
-              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#121620] shadow-xl">
+      {/* 1. HERO SECTION — Mobile First-Viewport Image / Desktop Exact Left Image + Right Proposition */}
+      <section className="jp-landing-hero-glow border-b border-[#C9A45C]/30 pt-4 pb-10 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+          <div className="grid grid-cols-1 gap-4 lg:gap-x-12 lg:gap-y-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:items-center">
+            {/* Image Column (Mobile: order-2 right under headline+intro / Desktop: left 5 cols spanning both rows) */}
+            <div className="order-2 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
+              <div className="relative aspect-[3/2] max-h-[230px] sm:max-h-none w-full overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#121620] shadow-xl">
                 <img
                   src="/Pakalpojumi%20uz%C5%86%C4%93mumiem.webp"
                   alt="Juridiskie pakalpojumi uzņēmumiem Latvijā un juridiskais ārpakalpojums — JustioPro"
@@ -521,46 +493,43 @@ export default function BusinessServicesLandingPage({
               </div>
             </div>
 
-            {/* Right Proposition Column */}
-            <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col justify-center space-y-5 sm:space-y-6">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
+            {/* Text Column (Mobile: order-1 at top / Desktop: right 7 cols, row 1) */}
+            <div className="order-1 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-end flex flex-col justify-center space-y-2.5 sm:space-y-5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
                 <span>Juridiskais ārpakalpojums</span>
                 <span aria-hidden="true">·</span>
                 <span>Komerctiesības</span>
                 <span aria-hidden="true">·</span>
                 <span>Līgumi</span>
                 <span aria-hidden="true">·</span>
-                <span>Uzņēmumu juridiskā apkalpošana</span>
+                <span>Compliance</span>
               </div>
 
-              <h1 className="jp-landing-display text-3xl sm:text-5xl lg:text-[50px] font-semibold tracking-tight text-white leading-[1.12] max-w-2xl">
+              <h1 className="jp-landing-display text-[26px] sm:text-5xl lg:text-[50px] font-semibold tracking-tight text-white leading-[1.12] max-w-2xl">
                 Juridiskie pakalpojumi uzņēmumiem
               </h1>
 
-              <div className="space-y-3.5 text-base sm:text-lg font-light leading-relaxed text-slate-200 max-w-2xl">
-                <p>
-                  Nodrošinām uzņēmumiem juridisko palīdzību ikdienas komercdarbībā, līgumattiecību veidošanā, darījumos un dažādu ikdienas juridisko jautājumu risināšanā. Saņemiet profesionālu juridisko apkalpošanu bez nepieciešamības uzturēt štata jurista darba vietu.
-                </p>
-                <p className="text-sm sm:text-base text-slate-300">
-                  Neatkarīgi no tā, vai nepieciešams sagatavot vienu līgumu, atrisināt konkrētu juridisku jautājumu vai nodrošināt uzņēmumam pastāvīgu juridisko apkalpošanu, piedāvājam sadarbības modeli, kas pielāgots Jūsu biznesa vajadzībām.
-                </p>
-              </div>
+              <p className="text-[14px] sm:text-lg font-light leading-snug sm:leading-relaxed text-slate-200 max-w-2xl">
+                Juridiskā palīdzība ikdienas komercdarbībā, līgumos un darījumos bez štata jurista izmaksām — vienam uzdevumam vai pastāvīgai apkalpošanai.
+              </p>
+            </div>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
-                <WhatsAppButton
-                  message={LANDING_WHATSAPP_MESSAGES.businessServices}
-                  serviceName="Juridiskie pakalpojumi uzņēmumiem"
-                  placement="hero_primary"
-                  label="Pieteikt bezmaksas konsultāciju"
-                />
-                <a
-                  href="#pakalpojumi"
-                  className="jp-landing-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold sm:whitespace-nowrap shrink-0"
-                >
-                  <span>Juridiskie pakalpojumi uzņēmumiem</span>
-                  <ArrowDown className="h-4 w-4 text-[#DFBE78]" />
-                </a>
-              </div>
+            {/* CTA Row (Mobile: order-3 below image / Desktop: right 7 cols, row 2 right below text) */}
+            <div className="order-3 lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-start flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+              <WhatsAppButton
+                message={LANDING_WHATSAPP_MESSAGES.businessServices}
+                serviceName="Juridiskie pakalpojumi uzņēmumiem"
+                placement="hero_primary"
+                label="Bezmaksas konsultācija WhatsApp"
+              />
+              <ApplyFormButton />
+              <a
+                href="#pakalpojumi"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 px-2 py-2 text-xs sm:text-sm font-medium text-[#DFBE78] hover:underline sm:whitespace-nowrap shrink-0"
+              >
+                <span>Skatīt 8 jomas</span>
+                <ArrowDown className="h-4 w-4 text-[#DFBE78]" />
+              </a>
             </div>
           </div>
 
@@ -576,11 +545,11 @@ export default function BusinessServicesLandingPage({
                   <div key={benefit.title} className="p-4 sm:p-5 space-y-2 flex flex-col">
                     <div className="flex items-center gap-2 text-[#DFBE78]">
                       <BenefitIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <h3 className="text-xs sm:text-sm font-semibold text-[#DFBE78] leading-snug">
+                      <h3 className="text-sm sm:text-sm font-semibold text-[#DFBE78] leading-snug">
                         {benefit.title}
                       </h3>
                     </div>
-                    <p className="text-xs font-light text-slate-300 leading-relaxed">
+                    <p className="text-[13px] sm:text-xs font-light text-slate-300 leading-relaxed">
                       {benefit.desc}
                     </p>
                   </div>
@@ -636,7 +605,7 @@ export default function BusinessServicesLandingPage({
                     Sadarbībā ievērojam konfidencialitāti un rūpīgu attieksmi pret klienta sniegto informāciju un dokumentiem.
                   </p>
                 </div>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                   <WhatsAppButton
                     message={LANDING_WHATSAPP_MESSAGES.businessServices}
                     serviceName="Juridiskie pakalpojumi uzņēmumiem"
@@ -644,6 +613,7 @@ export default function BusinessServicesLandingPage({
                     label="Pārrunāt sadarbības iespējas"
                     variant="secondary"
                   />
+                  <ApplyFormButton />
                 </div>
               </div>
             </div>
@@ -838,6 +808,29 @@ export default function BusinessServicesLandingPage({
 
             {/* Right Scrolling Service Ledger Cards (8 cols) */}
             <div className="lg:col-span-8 space-y-5">
+              {/* Mobile Sticky Horizontal Area Jump Strip (8 domains) */}
+              <div className="lg:hidden sticky top-[52px] sm:top-[72px] z-20 -mx-4 px-4 pb-1">
+                <nav
+                  aria-label="Ātrā pāreja pa juridiskajām jomām"
+                  className="flex items-center gap-1.5 overflow-x-auto jp-landing-no-scrollbar rounded-xl border border-[#C9A45C]/35 bg-[#12161E]/94 backdrop-blur-md p-1.5 shadow-lg"
+                >
+                  {B2B_SERVICES.map((service) => (
+                    <a
+                      key={service.num}
+                      href={`#b2b-${service.num}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        document
+                          .getElementById(`b2b-${service.num}`)
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      className="jp-landing-numerals shrink-0 rounded-lg border border-white/10 bg-[#1B212D] px-2.5 py-1.5 text-xs font-semibold text-[#DFBE78] hover:border-[#DFBE78] transition-colors"
+                    >
+                      {service.num}
+                    </a>
+                  ))}
+                </nav>
+              </div>
               {B2B_SERVICES.map((service) => {
                 const IconComponent = service.icon;
                 return (
@@ -872,7 +865,7 @@ export default function BusinessServicesLandingPage({
                         <div className="text-xs font-semibold uppercase tracking-wider text-[#DFBE78]">
                           {service.listHeading}
                         </div>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm font-light text-slate-200">
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm font-light text-slate-200">
                           {service.bullets.map((bullet) => (
                             <li key={bullet} className="flex items-start gap-2.5">
                               <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-0.5" aria-hidden="true" />
@@ -988,7 +981,7 @@ export default function BusinessServicesLandingPage({
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
                 <span>Sadarbības process</span>
-                <span className="jp-landing-numerals text-[11px] font-medium text-slate-300">
+                <span className="jp-landing-numerals text-xs font-medium text-slate-300">
                   {String(processProgressStep).padStart(2, '0')} / 05
                 </span>
               </div>
@@ -1013,7 +1006,8 @@ export default function BusinessServicesLandingPage({
               className="hidden lg:block absolute top-6 left-[10%] right-[10%] h-[2px] bg-white/15 rounded-full overflow-hidden"
             >
               <div
-                className={`h-full bg-gradient-to-r from-[#C9A45C] via-[#DFBE78] to-[#F0D696] transition-all duration-500 ease-out ${DESKTOP_RAIL_WIDTH_CLASSES[processProgressStep]}`}
+                style={{ width: `${processFillPct}%` }}
+                className="h-full bg-gradient-to-r from-[#C9A45C] via-[#DFBE78] to-[#F0D696] transition-all duration-150 ease-out will-change-[width]"
               />
             </div>
 
@@ -1023,7 +1017,8 @@ export default function BusinessServicesLandingPage({
               className="lg:hidden absolute left-[19px] top-6 bottom-6 w-[2px] bg-white/15 rounded-full overflow-hidden"
             >
               <div
-                className={`w-full bg-gradient-to-b from-[#C9A45C] via-[#DFBE78] to-[#F0D696] transition-all duration-500 ease-out ${MOBILE_RAIL_HEIGHT_CLASSES[processProgressStep]}`}
+                style={{ height: `${processFillPct}%` }}
+                className="w-full bg-gradient-to-b from-[#C9A45C] via-[#DFBE78] to-[#F0D696] transition-all duration-150 ease-out will-change-[height]"
               />
             </div>
 
@@ -1033,15 +1028,21 @@ export default function BusinessServicesLandingPage({
                 const isActive = idx + 1 <= processProgressStep;
                 const isCurrent = idx + 1 === processProgressStep;
                 return (
-                  <div key={item.step} className="relative pl-12 lg:pl-0 flex flex-col items-stretch">
+                  <div
+                    key={item.step}
+                    ref={(el) => {
+                      processCardRefs.current[idx] = el;
+                    }}
+                    className="relative pl-12 lg:pl-0 flex flex-col items-stretch"
+                  >
                     {/* Mobile Timeline Node */}
                     <div
                       aria-hidden="true"
-                      className={`lg:hidden absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                      className={`lg:hidden absolute left-0 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
                         isActive
-                          ? 'border-[#DFBE78] bg-[#C9A45C]/20 text-[#DFBE78] shadow-md shadow-[#C9A45C]/25'
+                          ? 'border-[#DFBE78] bg-[#1C212C] text-[#DFBE78] shadow-md shadow-[#C9A45C]/25'
                           : 'border-white/20 bg-[#141820] text-slate-400'
-                      }`}
+                      } ${isCurrent ? 'ring-4 ring-[#C9A45C]/20' : ''}`}
                     >
                       <StepIcon className="h-4 w-4" aria-hidden="true" />
                     </div>
@@ -1049,21 +1050,23 @@ export default function BusinessServicesLandingPage({
                     {/* Desktop Timeline Node Badge */}
                     <div className="hidden lg:flex items-center justify-center mb-4 relative z-10">
                       <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition-all duration-500 ${
+                        className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
                           isActive
-                            ? 'border-[#DFBE78] bg-[#1C212C] text-[#DFBE78] shadow-lg shadow-[#C9A45C]/30'
+                            ? 'border-[#DFBE78] bg-[#1C212C] text-[#DFBE78] shadow-lg shadow-[#C9A45C]/25'
                             : 'border-white/20 bg-[#141820] text-slate-400'
-                        } ${isCurrent ? 'scale-110 ring-4 ring-[#C9A45C]/20' : 'scale-100'}`}
+                        } ${isCurrent ? 'ring-4 ring-[#C9A45C]/20' : ''}`}
                       >
                         <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
                       </div>
                     </div>
 
                     <div
-                      className={`jp-landing-card-graphite rounded-2xl bg-[#212734]/92 backdrop-blur-xs p-5 flex-1 flex flex-col space-y-2.5 transition-all duration-300 ${
-                        isActive
-                          ? 'border-[#C9A45C]/70 opacity-100'
-                          : 'border-white/10 opacity-75'
+                      className={`jp-landing-card-graphite rounded-2xl bg-[#212734]/92 backdrop-blur-xs p-5 flex-1 flex flex-col space-y-2.5 transition-[border-color,opacity,box-shadow] duration-300 ${
+                        isCurrent
+                          ? 'border-[#DFBE78] opacity-100 shadow-xl shadow-[#C9A45C]/15'
+                          : isActive
+                            ? 'border-[#C9A45C]/55 opacity-95'
+                            : 'border-white/12 opacity-80'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -1078,7 +1081,7 @@ export default function BusinessServicesLandingPage({
                       <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+                      <p className="text-sm font-light leading-relaxed text-slate-300">
                         {item.desc}
                       </p>
                     </div>
@@ -1189,24 +1192,17 @@ export default function BusinessServicesLandingPage({
           <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
             Sakārtojiet sava uzņēmuma juridiskos jautājumus profesionāli
           </h2>
-          <div className="space-y-3 text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            <p>
-              Juridiski pārdomāti līgumi, sakārtota uzņēmuma dokumentācija un savlaicīgi izvērtēti riski palīdz veidot drošāku uzņēmējdarbības vidi un izvairīties no nevajadzīgiem sarežģījumiem.
-            </p>
-            <p>
-              JustioPro palīdz uzņēmumiem risināt juridiskos jautājumus, kas rodas ikdienas komercdarbībā, darījumos un uzņēmuma attīstības gaitā.
-            </p>
-            <p className="font-semibold text-slate-100 pt-1">
-              Piesakieties bezmaksas sākotnējai konsultācijai un pārrunāsim, kā varam palīdzēt Jūsu uzņēmumam.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <p className="text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Juridiski pārdomāti līgumi un sakārtota dokumentācija samazina uzņēmuma riskus. Piesakieties bezmaksas sākotnējai konsultācijai un pārrunāsim piemērotāko sadarbības modeli.
+          </p>
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 pt-2">
             <WhatsAppButton
               message={LANDING_WHATSAPP_MESSAGES.businessServices}
               serviceName="Juridiskie pakalpojumi uzņēmumiem"
               placement="closing_cta"
               label="Pieteikt konsultāciju WhatsApp"
             />
+            <ApplyFormButton />
           </div>
 
           {/* Relevant Internal Links (No link to /buj per request) */}

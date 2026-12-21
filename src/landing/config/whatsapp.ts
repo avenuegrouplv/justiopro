@@ -5,9 +5,8 @@
  * starptautiskajā formātā bez "+" un atstarpēm (piemēram: "37126841758").
  */
 export const WHATSAPP_CONFIG = {
-  // Vietturis — nomainiet uz īsto WhatsApp numuru pirms reklāmas palaišanas
-  phoneNumber: '37100000000',
-  isPlaceholder: true,
+  phoneNumber: '37126841758',
+  isPlaceholder: false,
 };
 
 export const LANDING_WHATSAPP_MESSAGES = {

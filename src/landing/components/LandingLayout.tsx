@@ -7,6 +7,7 @@ import { COMPANY_INFO } from '../../data/content';
 import { trackMetaPageView } from '../config/metaPixel';
 import WhatsAppButton from './WhatsAppButton';
 import AuthorContactSection from './AuthorContactSection';
+import LandingContactFormSection from './LandingContactFormSection';
 import GoogleReviewsSection from '../../components/GoogleReviewsSection';
 
 export interface LandingNavAnchor {
@@ -111,6 +112,9 @@ export default function LandingLayout({
 
         {/* Synced Read-Only Google Reviews Section (no stars, no submission form) */}
         <GoogleReviewsSection theme="dark" showWhenEmpty />
+
+        {/* Embedded Application Form (exact layout of main site form, placed directly above "Par mums") */}
+        <LandingContactFormSection serviceName={serviceName} />
 
         {/* Shared Understated Dark Graphite Author & Contact Section */}
         <AuthorContactSection

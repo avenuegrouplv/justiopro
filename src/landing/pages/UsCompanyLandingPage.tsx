@@ -28,6 +28,7 @@ import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
 import LandingLayout, { LandingNavAnchor } from '../components/LandingLayout';
 import LandingSEOHead, { SEOFaqItem } from '../components/LandingSEOHead';
 import WhatsAppButton from '../components/WhatsAppButton';
+import ApplyFormButton from '../components/ApplyFormButton';
 import usCorporateMonochromeBackdrop from '../../assets/images/us_corporate_monochrome_scene_1797686047118.jpg';
 
 interface UsCompanyLandingPageProps {
@@ -235,7 +236,11 @@ export default function UsCompanyLandingPage({
   onOpenPolicy,
 }: UsCompanyLandingPageProps) {
   const servicesTrackRef = useRef<HTMLDivElement | null>(null);
+  const processSectionRef = useRef<HTMLElement | null>(null);
+  const milestoneRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeServiceIdx, setActiveServiceIdx] = useState<number>(0);
+  const [activeMilestoneIdx, setActiveMilestoneIdx] = useState<number>(0);
+  const [milestoneFillPct, setMilestoneFillPct] = useState<number>(20);
 
   useEffect(() => {
     const track = servicesTrackRef.current;
@@ -263,6 +268,49 @@ export default function UsCompanyLandingPage({
       track.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    const handleScrollEffects = () => {
+      const procEl = processSectionRef.current;
+      if (procEl) {
+        const rect = procEl.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const raw = (vh * 0.72 - rect.top) / Math.max(1, rect.height - vh * 0.2);
+        const clamped = Math.max(0, Math.min(1, raw));
+        setMilestoneFillPct(Math.round(clamped * 100));
+      }
+
+      const focusLine = (window.innerHeight || 800) * 0.5;
+      let closestIdx = 0;
+      let minDist = Number.POSITIVE_INFINITY;
+      milestoneRefs.current.forEach((node, idx) => {
+        if (!node) return;
+        const r = node.getBoundingClientRect();
+        const dist = Math.abs(r.top + r.height / 2 - focusLine);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      setActiveMilestoneIdx(closestIdx);
+    };
+
+    handleScrollEffects();
+    window.addEventListener('scroll', handleScrollEffects, { passive: true });
+    window.addEventListener('resize', handleScrollEffects, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScrollEffects);
+      window.removeEventListener('resize', handleScrollEffects);
+    };
+  }, []);
+
+  const scrollToMilestone = (idx: number) => {
+    const el = milestoneRefs.current[idx];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setActiveMilestoneIdx(idx);
+    }
+  };
 
   const scrollToServiceSlide = (index: number) => {
     const track = servicesTrackRef.current;
@@ -304,51 +352,54 @@ export default function UsCompanyLandingPage({
         faqItems={US_FAQ_ITEMS}
       />
 
-      {/* 1. HERO SECTION — Compact Centered Masthead + First-Viewport 6:6 Image & Deliverables Stage */}
-      <section className="jp-landing-hero-glow border-b border-[#C9A45C]/30 pt-7 pb-10 sm:pt-10 sm:pb-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-8">
-          {/* Top Centered Masthead + Actions */}
-          <div className="mx-auto max-w-4xl text-center space-y-3 sm:space-y-4">
-            <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
-              <span>Uzņēmējdarbība ASV</span>
-              <span aria-hidden="true">·</span>
-              <span>Delavēras LLC</span>
-              <span aria-hidden="true">·</span>
-              <span>Bankas konts</span>
-              <span aria-hidden="true">·</span>
-              <span>Stripe</span>
+      {/* 1. HERO SECTION — Mobile First-Viewport Image / Desktop Exact Centered Masthead + 6:6 Stage */}
+      <section className="jp-landing-hero-glow border-b border-[#C9A45C]/30 pt-4 pb-10 sm:pt-10 sm:pb-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-4 lg:block lg:space-y-8">
+          {/* Top Centered Masthead on Desktop / Headings order-1 & Buttons order-3 on Mobile */}
+          <div className="contents lg:block lg:mx-auto lg:max-w-4xl lg:text-center lg:space-y-4">
+            <div className="order-1 text-center space-y-2 sm:space-y-3">
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-[#DFBE78]">
+                <span>Uzņēmējdarbība ASV</span>
+                <span aria-hidden="true">·</span>
+                <span>Delavēras LLC</span>
+                <span aria-hidden="true">·</span>
+                <span>Bankas konts</span>
+                <span aria-hidden="true">·</span>
+                <span>Stripe</span>
+              </div>
+
+              <h1 className="jp-landing-display text-[26px] sm:text-4xl lg:text-[46px] font-semibold tracking-tight text-white leading-[1.1]">
+                Uzņēmumu dibināšana ASV
+              </h1>
+
+              <h2 className="text-sm sm:text-xl font-medium text-[#DFBE78] tracking-tight leading-snug">
+                No idejas līdz darbībai Delavēras štatā
+              </h2>
             </div>
 
-            <h1 className="jp-landing-display text-3xl sm:text-4xl lg:text-[46px] font-semibold tracking-tight text-white leading-[1.1]">
-              Uzņēmumu dibināšana ASV
-            </h1>
-
-            <h2 className="text-base sm:text-xl font-medium text-[#DFBE78] tracking-tight leading-snug">
-              Uzņēmuma dibināšana ASV – no idejas līdz darbībai
-            </h2>
-
-            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-1">
+            <div className="order-3 lg:order-none flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 pt-1 lg:pt-2">
               <WhatsAppButton
                 message={LANDING_WHATSAPP_MESSAGES.usCompany}
                 serviceName="Uzņēmumu dibināšana ASV"
                 placement="hero_primary"
-                label="Pieteikties konsultācijai WhatsApp"
+                label="Konsultācija WhatsApp"
               />
+              <ApplyFormButton />
               <a
                 href="#process"
-                className="jp-landing-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold sm:whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 px-2 py-2 text-xs sm:text-sm font-medium text-[#DFBE78] hover:underline sm:whitespace-nowrap shrink-0"
               >
-                <span>Uzzināt par sadarbības procesu</span>
+                <span>Sadarbības process</span>
                 <ArrowDown className="h-4 w-4 text-[#DFBE78]" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Side-by-Side Stage Visible in First Viewport: Compact 16:9 Image + Scope & Deliverables */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-center">
-            {/* Left Image Container (+10% wider compact 16:9 showcase above the fold) */}
-            <div className="lg:col-span-6 flex flex-col items-center space-y-3">
-              <div className="w-full max-w-[594px] overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#121620] shadow-2xl">
+          {/* Side-by-Side Stage on Desktop / Reordered cleanly on Mobile so image sits in first viewport */}
+          <div className="contents lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center">
+            {/* Left Image Container */}
+            <div className="contents lg:flex lg:col-span-6 lg:flex-col lg:items-center lg:space-y-3">
+              <div className="order-2 lg:order-none w-full max-w-[594px] mx-auto overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#121620] shadow-2xl">
                 <div className="relative aspect-video w-full overflow-hidden bg-[#0E121A]">
                   <img
                     src="/Uznemejdarbiba%20ASV.webp"
@@ -363,7 +414,7 @@ export default function UsCompanyLandingPage({
               </div>
 
               {/* Direct Contact Quick Strip Centered under Image */}
-              <div className="w-full flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-center text-xs sm:text-sm text-slate-300">
+              <div className="order-4 lg:order-none w-full flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5 text-center text-xs sm:text-sm text-slate-300">
                 <a
                   href="tel:+37126841758"
                   className="inline-flex items-center justify-center gap-2 hover:text-[#DFBE78] transition-colors jp-landing-numerals"
@@ -382,18 +433,10 @@ export default function UsCompanyLandingPage({
             </div>
 
             {/* Right Proposition Summary + 2x3 Deliverables Grid */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="space-y-2.5 text-xs sm:text-sm font-light leading-relaxed text-slate-200">
-                <p>
-                  Palīdzam uzsākt uzņēmējdarbību ASV, nodrošinot Delavēras LLC dibināšanai un sākotnējai darbības uzsākšanai nepieciešamo dokumentu sagatavošanu un reģistrācijas procesu organizēšanu.
-                </p>
-                <p>
-                  Piedāvājam kompleksu pakalpojumu, kas ietver uzņēmuma reģistrāciju Delavēras štatā, EIN numura iegūšanu, juridiskās adreses pakalpojumu, kā arī biznesa bankas konta atvēršanu un Stripe maksājumu sistēmas pieslēgšanu.
-                </p>
-                <p className="text-slate-300">
-                  Neatkarīgi no tā, vai plānojat darboties individuāli vai kopā ar biznesa partneriem, palīdzēsim sagatavot nepieciešamo dokumentāciju un pieteikumus uzņēmējdarbības uzsākšanai ASV.
-                </p>
-              </div>
+            <div className="order-5 lg:order-none lg:col-span-6 space-y-4">
+              <p className="text-sm font-light leading-relaxed text-slate-200">
+                Nodrošinām Delavēras LLC dibināšanai un sākotnējai darbības uzsākšanai nepieciešamo dokumentu sagatavošanu un procesu organizēšanu — neatkarīgi no tā, vai dibināt uzņēmumu individuāli vai ar partneriem.
+              </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {HERO_DELIVERABLE_SUMMARY.map((item) => {
@@ -407,10 +450,10 @@ export default function UsCompanyLandingPage({
                         <ItemIcon className="h-3.5 w-3.5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-semibold text-white leading-snug">
+                        <div className="text-[13px] sm:text-xs font-semibold text-white leading-snug">
                           {item.label}
                         </div>
-                        <div className="text-[11px] font-light text-slate-300 leading-snug">
+                        <div className="text-xs font-light text-slate-300 leading-snug">
                           {item.note}
                         </div>
                       </div>
@@ -441,19 +484,14 @@ export default function UsCompanyLandingPage({
                 Uzņēmuma dibināšana ASV var pavērt jaunas iespējas starptautiskai uzņēmējdarbībai, darbam ar ārvalstu klientiem un maksājumu pieņemšanai globālajā tirgū. Lai šo procesu īstenotu pārdomāti, svarīgi jau sākumā izvēlēties piemērotu uzņēmuma struktūru un savlaicīgi sagatavot nepieciešamos dokumentus.
               </p>
               <p>
-                Pirms sadarbības uzsākšanas izvērtējam Jūsu ieceri un palīdzam noteikt nepieciešamos dibināšanas soļus.
+                Pirms sadarbības uzsākšanas izvērtējam Jūsu ieceri, dibinātāju struktūru un darbības modeli, lai noteiktu nepieciešamos soļus un sagatavotu atbilstošu dokumentāciju.
               </p>
             </div>
 
             <div className="lg:col-span-6 space-y-4 text-sm sm:text-base font-light leading-relaxed text-slate-300 flex flex-col justify-between">
-              <div className="space-y-4">
-                <p>
-                  Pirms uzņēmuma dibināšanas pārrunājam Jūsu biznesa ieceri, dibinātāju struktūru un plānoto darbības modeli, lai izvērtētu nepieciešamos soļus un sagatavotu atbilstošu dokumentāciju.
-                </p>
-                <p>
-                  Mūsu mērķis ir padarīt uzņēmuma dibināšanas procesu saprotamu, pārskatāmu un ērtu, sniedzot atbalstu no sākotnējās ieceres līdz galveno reģistrācijas un norēķinu jautājumu sakārtošanai.
-                </p>
-              </div>
+              <p>
+                Mūsu mērķis ir padarīt uzņēmuma dibināšanas procesu saprotamu, pārskatāmu un ērtu — no sākotnējās ieceres līdz galveno reģistrācijas un norēķinu jautājumu sakārtošanai.
+              </p>
 
               <div className="pt-5 border-t border-white/10">
                 <Link
@@ -469,7 +507,7 @@ export default function UsCompanyLandingPage({
         </div>
       </section>
 
-      {/* 3. KĀPĒC IZVĒLĒTIES JUSTIOPRO? — Distinct Monochrome US Architecture Backdrop + 5-Row Editorial Ledger */}
+      {/* 3. KĀPĒC IZVĒLĒTIES JUSTIOPRO? — Parallax Monochrome US Architecture Backdrop + 5-Row Editorial Ledger */}
       <section
         id="kapec-justiopro"
         className="relative overflow-hidden jp-landing-canvas-obsidian scroll-mt-20 border-y border-white/10 py-14 sm:py-20"
@@ -505,14 +543,15 @@ export default function UsCompanyLandingPage({
                 <p className="text-xs sm:text-sm font-light text-slate-200 leading-relaxed">
                   Attālināts juridiskais un procesuālais atbalsts ASV Delavēras uzņēmuma reģistrācijai latviešu, krievu vai angļu valodā.
                 </p>
-                <div className="flex flex-col items-center space-y-3.5">
+                <div className="flex flex-col items-stretch space-y-2.5">
                   <WhatsAppButton
                     message={LANDING_WHATSAPP_MESSAGES.usCompany}
                     serviceName="Uzņēmumu dibināšana ASV"
                     placement="why_justiopro_card"
-                    label="Uzzināt par uzņēmuma dibināšanu ASV"
+                    label="Uzzināt WhatsApp"
                     className="w-full justify-center"
                   />
+                  <ApplyFormButton className="w-full justify-center" />
                   <div className="w-full flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-xs text-slate-300 pt-1">
                     <a
                       href="tel:+37126841758"
@@ -656,16 +695,20 @@ export default function UsCompanyLandingPage({
               );
             })}
           </div>
-          <p className="text-[11px] font-light text-slate-400 text-center sm:text-left">
+          <p className="text-xs font-light text-slate-400 text-center sm:text-left">
             Pārvelciet sānis vai izmantojiet bultiņas, lai secīgi apskatītu visus sešus uzņēmuma dibināšanas posmus.
           </p>
         </div>
       </section>
 
-      {/* 5. SADARBĪBAS PROCESS — Vertical Stepped Milestone Roadmap (Obsidian Canvas) */}
-      <section id="process" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
+      {/* 5. SADARBĪBAS PROCESS — Calm Synced Step-Jump Rail + Smooth Scroll-Filled Vertical Gold Line */}
+      <section
+        id="process"
+        ref={processSectionRef}
+        className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20 overflow-x-clip"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Intro (4 cols) */}
             <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
               <div className="text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
@@ -677,6 +720,31 @@ export default function UsCompanyLandingPage({
               <p className="text-sm font-light leading-relaxed text-slate-300">
                 Sadarbība tiek organizēta secīgi, ņemot vērā Jūsu biznesa ieceri un konkrētās situācijas vajadzības.
               </p>
+
+              {/* Desktop Synced Vertical Milestone Jump List */}
+              <div className="hidden lg:flex flex-col gap-1.5 pt-1">
+                {US_PROCESS_STEPS.map((m, idx) => {
+                  const isActive = idx === activeMilestoneIdx;
+                  return (
+                    <button
+                      key={m.step}
+                      type="button"
+                      onClick={() => scrollToMilestone(idx)}
+                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs transition-all cursor-pointer border ${
+                        isActive
+                          ? 'bg-[#C9A45C]/15 border-[#C9A45C]/60 text-white'
+                          : 'bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      <span className={`jp-landing-numerals font-semibold ${isActive ? 'text-[#DFBE78]' : 'text-slate-500'}`}>
+                        {m.step}
+                      </span>
+                      <span className="truncate">{m.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
               <div className="pt-2">
                 <WhatsAppButton
                   message={LANDING_WHATSAPP_MESSAGES.usCompany}
@@ -689,32 +757,77 @@ export default function UsCompanyLandingPage({
 
             {/* Right Connected Vertical Milestone Rail (8 cols) */}
             <div className="lg:col-span-8 relative">
+              {/* Mobile Sticky Horizontal Step-Jump Bar */}
+              <div className="lg:hidden sticky top-[52px] sm:top-[72px] z-20 -mx-4 px-4 mb-5">
+                <div className="flex items-center gap-1.5 overflow-x-auto jp-landing-no-scrollbar rounded-xl border border-[#C9A45C]/35 bg-[#12161E]/94 backdrop-blur-md p-1.5 shadow-lg">
+                  {US_PROCESS_STEPS.map((m, idx) => {
+                    const isActive = idx === activeMilestoneIdx;
+                    return (
+                      <button
+                        key={m.step}
+                        type="button"
+                        onClick={() => scrollToMilestone(idx)}
+                        className={`jp-landing-numerals flex-1 min-w-[54px] shrink-0 rounded-lg px-2 py-1.5 text-center text-xs font-semibold transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-[#DFBE78] text-[#10141C]'
+                            : 'text-slate-300 hover:bg-white/10'
+                        }`}
+                      >
+                        {m.step}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Vertical Rail Track + Smooth Scroll-Filled Gold Line (Desktop & Mobile) */}
               <div
                 aria-hidden="true"
-                className="hidden sm:block absolute left-5 top-6 bottom-6 w-px bg-gradient-to-b from-[#C9A45C] via-[#C9A45C]/45 to-transparent"
-              />
+                className="absolute left-4 sm:left-5 top-6 bottom-6 w-[2px] bg-white/15 rounded-full overflow-hidden"
+              >
+                <div
+                  style={{ height: `${milestoneFillPct}%` }}
+                  className="w-full bg-gradient-to-b from-[#C9A45C] via-[#DFBE78] to-[#F0D696] transition-all duration-150 ease-out will-change-[height]"
+                />
+              </div>
               <div className="space-y-4">
-                {US_PROCESS_STEPS.map((milestone) => {
+                {US_PROCESS_STEPS.map((milestone, idx) => {
                   const StepIcon = milestone.icon;
+                  const isPassed = idx <= activeMilestoneIdx;
+                  const isActive = idx === activeMilestoneIdx;
                   return (
                     <div
                       key={milestone.step}
-                      className="relative sm:pl-14"
+                      ref={(el) => {
+                        milestoneRefs.current[idx] = el;
+                      }}
+                      className="relative pl-11 sm:pl-14"
                     >
                       {/* Step Node on Rail */}
                       <div
                         aria-hidden="true"
-                        className="hidden sm:flex absolute left-0 top-5 h-10 w-10 items-center justify-center rounded-full border border-[#C9A45C] bg-[#161A22] text-[#DFBE78] shadow-md"
+                        className={`flex absolute left-0 top-5 h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border-2 transition-colors duration-300 shadow-md ${
+                          isPassed
+                            ? 'border-[#DFBE78] bg-[#1C212C] text-[#DFBE78]'
+                            : 'border-white/20 bg-[#141820] text-slate-400'
+                        } ${isActive ? 'ring-4 ring-[#C9A45C]/20' : ''}`}
                       >
-                        <StepIcon className="h-4 w-4" aria-hidden="true" />
+                        <StepIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                       </div>
 
-                      <div className="jp-landing-card-graphite rounded-2xl p-5 sm:p-6 space-y-2">
+                      <div
+                        className={`jp-landing-card-graphite rounded-2xl p-5 sm:p-6 space-y-2 transition-[border-color,opacity,box-shadow] duration-300 ${
+                          isActive
+                            ? 'border-[#DFBE78] opacity-100 shadow-lg shadow-[#C9A45C]/12'
+                            : isPassed
+                              ? 'border-[#C9A45C]/50 opacity-95'
+                              : 'border-white/12 opacity-80'
+                        }`}
+                      >
                         <div className="flex items-center justify-between gap-2">
                           <span className="jp-landing-numerals text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
                             Solis {milestone.step}
                           </span>
-                          <StepIcon className="h-4 w-4 text-[#DFBE78] sm:hidden" aria-hidden="true" />
                         </div>
                         <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
                           {milestone.title}
@@ -775,23 +888,23 @@ export default function UsCompanyLandingPage({
               <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Būtiski nosacījumi un juridiskā skaidrība</span>
             </div>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm font-light leading-relaxed text-slate-300">
               <li className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  LLC reģistrācija Delavērā, reģistrētā aģenta nodrošināšana un EIN nodokļu numura piešķiršana ir atsevišķi procesi — EIN numurs netiek piešķirts automātiski līdz ar uzņēmuma reģistrāciju.
+                  LLC reģistrācija un EIN numura piešķiršana ir atsevišķi procesi — EIN netiek izsniegts automātiski.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  Biznesa bankas konta atvēršana un Stripe konta apstiprināšana vienmēr ir atkarīga no attiecīgā pakalpojumu sniedzēja prasībām un individuālā klienta izvērtējuma.
+                  Bankas konta un Stripe apstiprināšana vienmēr ir atkarīga no pakalpojumu sniedzēja izvērtējuma.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  ASV uzņēmuma dibināšana automātiski neatbrīvo īpašniekus no nodokļu saistībām Latvijā vai citās valstīs — tās ir atkarīgas no nodokļu rezidences, struktūras un faktiskās darbības.
+                  ASV LLC automātiski neatbrīvo īpašniekus no nodokļu saistībām Latvijā vai citās valstīs.
                 </span>
               </li>
             </ul>
@@ -862,17 +975,9 @@ export default function UsCompanyLandingPage({
             Uzsāciet uzņēmējdarbību ASV ar pārdomātu pirmo soli!
           </h2>
 
-          <div className="space-y-3 text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            <p>
-              Vai Jums ir biznesa iecere, kuras īstenošanai nepieciešams dibināt uzņēmumu ASV?
-            </p>
-            <p>
-              Sazinieties ar JustioPro! Pārrunāsim Jūsu biznesa ieceri, izskaidrosim uzņēmuma dibināšanas procesu un palīdzēsim saprast, kādi soļi nepieciešami, lai uzsāktu uzņēmējdarbību ASV.
-            </p>
-            <p className="font-semibold text-slate-100 pt-1">
-              Rakstiet mums WhatsApp, lai saņemtu sākotnējo informāciju par uzņēmuma dibināšanu ASV un sadarbības iespējām.
-            </p>
-          </div>
+          <p className="text-sm sm:text-base font-light text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Sazinieties ar JustioPro — pārrunāsim Jūsu biznesa ieceri, dibināšanas procesu un nepieciešamos pirmos soļus uzņēmējdarbībai ASV.
+          </p>
 
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 pt-2">
             <WhatsAppButton
@@ -881,16 +986,17 @@ export default function UsCompanyLandingPage({
               placement="closing_cta"
               label="Sazināties WhatsApp"
             />
+            <ApplyFormButton />
             <a
               href="tel:+37126841758"
-              className="jp-landing-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold sm:whitespace-nowrap shrink-0 jp-landing-numerals"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:text-[#DFBE78] transition-colors sm:whitespace-nowrap shrink-0 jp-landing-numerals"
             >
               <Phone className="h-4 w-4 text-[#DFBE78]" aria-hidden="true" />
               <span>+371 26 841 758</span>
             </a>
             <a
               href="mailto:info@justiopro.lv"
-              className="jp-landing-secondary-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold sm:whitespace-nowrap shrink-0"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium text-slate-200 hover:text-[#DFBE78] transition-colors sm:whitespace-nowrap shrink-0"
             >
               <Mail className="h-4 w-4 text-[#DFBE78]" aria-hidden="true" />
               <span>info@justiopro.lv</span>

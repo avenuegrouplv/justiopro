@@ -60,7 +60,7 @@ export default function AuthorContactSection({
                     <div className="jp-landing-display text-sm font-semibold tracking-wider text-white leading-none">
                       KL
                     </div>
-                    <div className="text-[9px] uppercase tracking-wider text-slate-400 leading-none">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400 leading-none">
                       Foto
                     </div>
                   </div>
@@ -72,7 +72,7 @@ export default function AuthorContactSection({
               </div>
 
               {/* Specializācija, izglītība un pieredzes apraksts */}
-              <div className="space-y-2 text-xs sm:text-sm font-light leading-relaxed text-slate-300">
+              <div className="space-y-2 text-sm font-light leading-relaxed text-slate-300">
                 <p className="text-slate-200">
                   <span className="font-semibold text-[#DFBE78]">Specializācija:</span>{' '}
                   civiltiesības, līgumtiesības, komerctiesības un korporatīvās tiesības, e-komercijas uzņēmumu juridiskā apkalpošana, parādu piedziņa, nekustamo īpašumu darījumi un normatīvās atbilstības (Compliance) jautājumi.
@@ -91,10 +91,10 @@ export default function AuthorContactSection({
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
                   <Languages className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Saziņas valodas
                     </div>
-                    <div className="font-medium text-slate-100 text-xs">
+                    <div className="font-medium text-slate-100 text-[13px] sm:text-xs">
                       latviešu, krievu, angļu
                     </div>
                   </div>
@@ -103,10 +103,10 @@ export default function AuthorContactSection({
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
                   <MapPin className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Tikšanās
                     </div>
-                    <div className="font-medium text-slate-100 text-xs">
+                    <div className="font-medium text-slate-100 text-[13px] sm:text-xs">
                       attālināti vai klienta birojā
                     </div>
                   </div>
@@ -115,10 +115,10 @@ export default function AuthorContactSection({
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
                   <Clock className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Darba laiks
                     </div>
-                    <div className="font-medium text-slate-100 text-xs jp-landing-numerals">
+                    <div className="font-medium text-slate-100 text-[13px] sm:text-xs jp-landing-numerals">
                       P.–Pk. 09.00–18.00
                     </div>
                   </div>
@@ -130,7 +130,7 @@ export default function AuthorContactSection({
                 >
                   <Phone className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Tālrunis
                     </div>
                     <div className="font-semibold text-white jp-landing-numerals truncate">
@@ -145,7 +145,7 @@ export default function AuthorContactSection({
                 >
                   <Mail className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       E-pasts
                     </div>
                     <div className="font-semibold text-white truncate">info@justiopro.lv</div>
@@ -188,7 +188,7 @@ export default function AuthorContactSection({
                     className="flex h-[123px] w-[123px] sm:h-[144px] sm:w-[144px] flex-col items-center justify-center gap-1 overflow-hidden rounded-full border-2 border-[#C9A45C]/45 bg-gradient-to-b from-[#2A3140] to-[#171B24] p-2 text-center shadow-md shrink-0"
                   >
                     <UserRound className="h-5 w-5 text-[#DFBE78]" aria-hidden="true" />
-                    <div className="text-[9px] uppercase tracking-wider text-slate-400 leading-none">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400 leading-none">
                       Foto
                     </div>
                   </div>
@@ -200,7 +200,7 @@ export default function AuthorContactSection({
               </div>
 
               {/* Specializācija un izglītība (tukša vieta sagatavei) */}
-              <div className="space-y-2 text-xs sm:text-sm font-light leading-relaxed text-slate-300 flex-1">
+              <div className="space-y-2 text-sm font-light leading-relaxed text-slate-300 flex-1">
                 <p className="text-slate-200 min-h-[3.5rem]">
                   <span className="font-semibold text-[#DFBE78]">Specializācija:</span>{' '}
                 </p>
@@ -214,10 +214,10 @@ export default function AuthorContactSection({
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
                   <Languages className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Saziņas valodas
                     </div>
-                    <div className="font-medium text-slate-100 text-xs">
+                    <div className="font-medium text-slate-100 text-[13px] sm:text-xs">
                       latviešu, krievu, angļu
                     </div>
                   </div>
@@ -226,10 +226,10 @@ export default function AuthorContactSection({
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
                   <MapPin className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Tikšanās
                     </div>
-                    <div className="font-medium text-slate-100 text-xs">
+                    <div className="font-medium text-slate-100 text-[13px] sm:text-xs">
                       attālināti vai klienta birojā
                     </div>
                   </div>
@@ -238,10 +238,10 @@ export default function AuthorContactSection({
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
                   <Clock className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Darba laiks
                     </div>
-                    <div className="font-medium text-slate-100 text-xs jp-landing-numerals">
+                    <div className="font-medium text-slate-100 text-[13px] sm:text-xs jp-landing-numerals">
                       P.–Pk. 09.00–18.00
                     </div>
                   </div>
@@ -250,7 +250,7 @@ export default function AuthorContactSection({
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#252C3A] px-3.5 py-2.5">
                   <Phone className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       Tālrunis
                     </div>
                     <div className="font-semibold text-white jp-landing-numerals min-h-[1.25rem]">
@@ -265,7 +265,7 @@ export default function AuthorContactSection({
                 >
                   <Mail className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                    <div className="text-[11px] uppercase tracking-wider text-slate-400">
                       E-pasts
                     </div>
                     <div className="font-semibold text-white truncate">info@justiopro.lv</div>
