@@ -66,9 +66,14 @@ export default function AuthorContactSection({
                   </div>
                 )}
 
-                <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold tracking-normal px-1 text-[#FFFFFF]">
-                  Kaspars Linters
-                </h3>
+                <div className="space-y-1">
+                  <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold tracking-normal px-1 text-[#FFFFFF]">
+                    Kaspars Linters
+                  </h3>
+                  <div className="text-xs sm:text-sm font-medium text-[#DFBE78] tracking-wide">
+                    Juridiskā biroja partneris
+                  </div>
+                </div>
               </div>
 
               {/* Specializācija, izglītība un pieredzes apraksts */}
@@ -194,9 +199,14 @@ export default function AuthorContactSection({
                   </div>
                 )}
 
-                <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold tracking-normal px-1 text-[#FFFFFF]">
-                  Vārds, uzvārds
-                </h3>
+                <div className="space-y-1">
+                  <h3 className="jp-landing-display text-xl sm:text-2xl font-semibold tracking-normal px-1 text-[#FFFFFF]">
+                    Vārds, uzvārds
+                  </h3>
+                  <div className="text-xs sm:text-sm font-medium text-[#DFBE78] tracking-wide">
+                    Juridiskā biroja partnere
+                  </div>
+                </div>
               </div>
 
               {/* Specializācija un izglītība (tukša vieta sagatavei) */}
