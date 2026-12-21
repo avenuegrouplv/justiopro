@@ -22,6 +22,7 @@ import {
   Briefcase,
   ArrowUpRight,
   HelpCircle,
+  Plus,
 } from 'lucide-react';
 import { PolicyModalType } from '../../types';
 import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
@@ -257,6 +258,7 @@ export default function DebtRecoveryLandingPage({
   const [processFocusIdx, setProcessFocusIdx] = useState<number>(0);
   const [processProgress, setProcessProgress] = useState<number>(25);
   const [activePricingIdx, setActivePricingIdx] = useState<number>(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -486,102 +488,8 @@ export default function DebtRecoveryLandingPage({
 
       <div className="jp-landing-divider mx-auto max-w-6xl" />
 
-      {/* 3. FIXED-FEE DEBT RECOVERY SPOTLIGHT (Gunmetal Grey Canvas + Brushed Gold Highlights) */}
-      <section id="fikseta-maksa" className="jp-landing-canvas-graphite scroll-mt-20 py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
-              <Coins className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Parādu piedziņa par fiksētu maksu</span>
-            </div>
-            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
-              Atgūstiet neapmaksātos rēķinus ar iepriekš zināmām izmaksām
-            </h2>
-            <p className="text-sm sm:text-base font-light leading-relaxed text-slate-200">
-              Ja Jums ir neapmaksāts rēķins vai cits dokumentāri pamatots naudas prasījums, kura esamību, pamatojumu un apmēru parādnieks nav apstrīdējis, piedāvājam pirmstiesas parādu piedziņas pakalpojumu par fiksētu maksu.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Block 1: Undisputed Claim Definition */}
-            <div className="jp-landing-card-obsidian rounded-2xl p-6 space-y-3.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
-                <FileCheck2 className="h-4.5 w-4.5" aria-hidden="true" />
-              </div>
-              <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
-                Ko šajā gadījumā saprotam ar neapstrīdētu prasījumu?
-              </h3>
-              <p className="text-sm font-light leading-relaxed text-slate-300">
-                Tas ir naudas prasījums, kuram ir dokumentāri pierādāms tiesiskais pamats un kura izpildes termiņš ir iestājies, bet parādnieks nav izteicis konkrētus iebildumus pret parāda esamību, pamatojumu vai apmēru.
-              </p>
-              <p className="text-sm font-light leading-relaxed text-slate-300">
-                Piemēram, neapmaksāts rēķins par piegādātām precēm vai sniegtajiem pakalpojumiem, neatmaksāts aizdevums vai kavēta īres maksa, ja attiecīgās saistības ir pienācīgi dokumentētas.
-              </p>
-            </div>
-
-            {/* Block 2: Included Scope */}
-            <div className="jp-landing-card-obsidian rounded-2xl border-[#C9A45C]/40 p-6 space-y-3.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
-                <Check className="h-4.5 w-4.5" aria-hidden="true" />
-              </div>
-              <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
-                Fiksētās maksas pirmstiesas pakalpojumā var ietilpt:
-              </h3>
-              <ul className="space-y-2.5 text-sm font-light text-slate-300">
-                {FIXED_FEE_INCLUDED.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Block 3: Exceptions */}
-            <div className="jp-landing-card-obsidian rounded-2xl p-6 space-y-3.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78]">
-                <AlertCircle className="h-4.5 w-4.5" aria-hidden="true" />
-              </div>
-              <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
-                Kad fiksētās maksas pakalpojums nav piemērojams?
-              </h3>
-              <p className="text-sm font-light leading-relaxed text-slate-300">
-                Šis piedāvājums nav paredzēts gadījumiem, kuros nepieciešama padziļināta strīda izskatīšana vai individuāla tiesvedības stratēģija. Piemēram, ja parādnieks apstrīd saistību esamību vai rēķina summu, norāda uz preču vai pakalpojumu trūkumiem, apgalvo, ka saistības nav izpildītas, vai pastāv pretprasījumi un savstarpēji ieskaita prasījumi.
-              </p>
-              <p className="text-sm font-light leading-relaxed text-slate-300">
-                Parādnieka klusēšana pati par sevi nenozīmē, ka viņš ir atzinis parādu vai piekritis tā pamatotībai. Tāpēc katru prasījumu pirms sadarbības uzsākšanas izvērtējam individuāli.
-              </p>
-            </div>
-          </div>
-
-          {/* Scope Boundary Notice + CTA */}
-          <div className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="max-w-3xl text-xs sm:text-sm font-light leading-relaxed text-slate-200">
-              <p>
-                <strong className="font-semibold text-white">
-                  Fiksētā maksa attiecas tikai uz saskaņoto pirmstiesas piedziņas apjomu.
-                </strong>{' '}
-                Detalizēts izcenojums un izņēmumu nosacījumi norādīti zemāk sadaļā{' '}
-                <a href="#cenas" className="text-[#DFBE78] font-medium hover:underline">
-                  Cenas
-                </a>
-                .
-              </p>
-            </div>
-            <div className="w-full lg:w-auto shrink-0">
-              <WhatsAppButton
-                message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
-                serviceName="Parādu piedziņa par fiksētu maksu"
-                placement="fixed_fee_spotlight"
-                label="Noskaidrot fiksētās maksas piedāvājumu WhatsApp"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. MŪSU PIEDĀVĀTIE PAKALPOJUMI (Sticky Stacking Dossier Deck — Desktop & Mobile) */}
-      <section id="pakalpojumi" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
+      {/* 3. MŪSU PIEDĀVĀTIE PAKALPOJUMI (Sticky Stacking Dossier Deck — Desktop & Mobile) */}
+      <section id="pakalpojumi" className="jp-landing-canvas-graphite scroll-mt-20 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
@@ -620,7 +528,7 @@ export default function DebtRecoveryLandingPage({
                   <article
                     id={`debt-cap-${item.num}`}
                     key={item.num}
-                    className={`sticky ${item.stackOffset} jp-landing-card-graphite rounded-2xl border-t-2 border-t-[#C9A45C]/80 p-5 sm:p-7 space-y-3 shadow-2xl scroll-mt-24`}
+                    className={`sticky ${item.stackOffset} jp-landing-card-obsidian rounded-2xl border-t-2 border-t-[#C9A45C]/80 p-5 sm:p-7 space-y-3 shadow-2xl scroll-mt-24`}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="jp-landing-display jp-landing-numerals text-lg sm:text-xl font-semibold tracking-wider text-[#DFBE78]">
@@ -639,6 +547,121 @@ export default function DebtRecoveryLandingPage({
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="jp-landing-divider mx-auto max-w-6xl" />
+
+      {/* 4. FIXED-FEE DEBT RECOVERY SPOTLIGHT (Collapsing Sticky Folder Stack — Desktop & Mobile) */}
+      <section id="fikseta-maksa" className="jp-landing-canvas-obsidian scroll-mt-20 border-t border-white/10 py-14 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#DFBE78]">
+              <Coins className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Parādu piedziņa par fiksētu maksu</span>
+            </div>
+            <h2 className="jp-landing-display text-2xl sm:text-4xl font-semibold text-white tracking-tight">
+              Atgūstiet neapmaksātos rēķinus ar iepriekš zināmām izmaksām
+            </h2>
+            <p className="text-sm sm:text-base font-light leading-relaxed text-slate-200">
+              Ja Jums ir neapmaksāts rēķins vai cits dokumentāri pamatots naudas prasījums, kura esamību, pamatojumu un apmēru parādnieks nav apstrīdējis, piedāvājam pirmstiesas parādu piedziņas pakalpojumu par fiksētu maksu.
+            </p>
+          </div>
+
+          <div className="space-y-5 pb-4">
+            {/* Folder Card 01: Undisputed Claim Definition */}
+            <article className="sticky top-[64px] lg:top-[84px] z-10 jp-landing-card-graphite rounded-2xl border-t-2 border-t-[#C9A45C]/80 p-5 sm:p-7 space-y-4 shadow-2xl">
+              <div className="flex items-center gap-3 pb-3 border-b border-white/10">
+                <span className="jp-landing-display jp-landing-numerals text-sm sm:text-base font-semibold text-[#DFBE78] shrink-0">
+                  01
+                </span>
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
+                  <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
+                  Ko šajā gadījumā saprotam ar neapstrīdētu prasījumu?
+                </h3>
+              </div>
+              <div className="space-y-3 text-sm sm:text-[15px] font-light leading-relaxed text-slate-200">
+                <p>
+                  Tas ir naudas prasījums, kuram ir dokumentāri pierādāms tiesiskais pamats un kura izpildes termiņš ir iestājies, bet parādnieks nav izteicis konkrētus iebildumus pret parāda esamību, pamatojumu vai apmēru.
+                </p>
+                <p>
+                  Piemēram, neapmaksāts rēķins par piegādātām precēm vai sniegtajiem pakalpojumiem, neatmaksāts aizdevums vai kavēta īres maksa, ja attiecīgās saistības ir pienācīgi dokumentētas.
+                </p>
+              </div>
+            </article>
+
+            {/* Folder Card 02: Included Scope */}
+            <article className="sticky top-[116px] lg:top-[142px] z-20 jp-landing-card-graphite rounded-2xl border-t-2 border-t-[#DFBE78] p-5 sm:p-7 space-y-4 shadow-2xl">
+              <div className="flex items-center gap-3 pb-3 border-b border-white/10">
+                <span className="jp-landing-display jp-landing-numerals text-sm sm:text-base font-semibold text-[#DFBE78] shrink-0">
+                  02
+                </span>
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
+                  Fiksētās maksas pirmstiesas pakalpojumā var ietilpt:
+                </h3>
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-light text-slate-200">
+                {FIXED_FEE_INCLUDED.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-[#DFBE78] shrink-0 mt-1" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            {/* Folder Card 03: Exceptions */}
+            <article className="sticky top-[168px] lg:top-[200px] z-30 jp-landing-card-graphite rounded-2xl border-t-2 border-t-[#C9A45C]/80 p-5 sm:p-7 space-y-4 shadow-2xl">
+              <div className="flex items-center gap-3 pb-3 border-b border-white/10">
+                <span className="jp-landing-display jp-landing-numerals text-sm sm:text-base font-semibold text-[#DFBE78] shrink-0">
+                  03
+                </span>
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#C9A45C]/12 text-[#DFBE78] shrink-0">
+                  <AlertCircle className="h-4 w-4" aria-hidden="true" />
+                </div>
+                <h3 className="text-base sm:text-lg font-semibold text-white leading-snug">
+                  Kad fiksētās maksas pakalpojums nav piemērojams?
+                </h3>
+              </div>
+              <div className="space-y-3 text-sm sm:text-[15px] font-light leading-relaxed text-slate-200">
+                <p>
+                  Šis piedāvājums nav paredzēts gadījumiem, kuros nepieciešama padziļināta strīda izskatīšana vai individuāla tiesvedības stratēģija. Piemēram, ja parādnieks apstrīd saistību esamību vai rēķina summu, norāda uz preču vai pakalpojumu trūkumiem, apgalvo, ka saistības nav izpildītas, vai pastāv pretprasījumi un savstarpēji ieskaita prasījumi.
+                </p>
+                <p>
+                  Parādnieka klusēšana pati par sevi nenozīmē, ka viņš ir atzinis parādu vai piekritis tā pamatotībai. Tāpēc katru prasījumu pirms sadarbības uzsākšanas izvērtējam individuāli.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          {/* Scope Boundary Notice + CTA */}
+          <div className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-3xl text-xs sm:text-sm font-light leading-relaxed text-slate-200">
+              <p>
+                <strong className="font-semibold text-white">
+                  Fiksētā maksa attiecas tikai uz saskaņoto pirmstiesas piedziņas apjomu.
+                </strong>{' '}
+                Detalizēts izcenojums un izņēmumu nosacījumi norādīti zemāk sadaļā{' '}
+                <a href="#cenas" className="text-[#DFBE78] font-medium hover:underline">
+                  Cenas
+                </a>
+                .
+              </p>
+            </div>
+            <div className="w-full lg:w-auto shrink-0">
+              <WhatsAppButton
+                message={LANDING_WHATSAPP_MESSAGES.debtRecovery}
+                serviceName="Parādu piedziņa par fiksētu maksu"
+                placement="fixed_fee_spotlight"
+                label="Noskaidrot fiksētās maksas piedāvājumu WhatsApp"
+              />
             </div>
           </div>
         </div>
@@ -994,21 +1017,55 @@ export default function DebtRecoveryLandingPage({
               </div>
             </div>
 
-            {/* Left Scrolling FAQ Cards */}
-            <div className="lg:col-span-8 lg:order-1 space-y-4">
-              {DEBT_BUJ_ITEMS.map((faq) => (
-                <div
-                  key={faq.question}
-                  className="jp-landing-card-obsidian rounded-2xl p-6 space-y-2.5"
-                >
-                  <h3 className="text-base sm:text-lg font-semibold text-[#DFBE78] leading-snug">
-                    {faq.question}
-                  </h3>
-                  <p className="text-sm font-light leading-relaxed text-slate-300">
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
+            {/* Left Collapsible FAQ Accordion Cards */}
+            <div className="lg:col-span-8 lg:order-1 space-y-3.5">
+              {DEBT_BUJ_ITEMS.map((faq, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <div
+                    key={faq.question}
+                    className={`jp-landing-card-obsidian rounded-2xl overflow-hidden transition-colors ${
+                      isOpen ? 'border-[#C9A45C]/55' : ''
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`debt-faq-answer-${idx}`}
+                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                      className="w-full px-5 sm:px-6 py-4.5 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C9A45C]"
+                    >
+                      <h3 className="text-base sm:text-lg font-semibold text-[#DFBE78] leading-snug">
+                        {faq.question}
+                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className={`flex h-8 w-8 items-center justify-center rounded-lg border shrink-0 transition-colors duration-200 ${
+                          isOpen
+                            ? 'border-[#DFBE78] bg-[#C9A45C]/18 text-[#DFBE78]'
+                            : 'border-[#C9A45C]/40 bg-[#161A22] text-[#DFBE78]'
+                        }`}
+                      >
+                        <Plus
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            isOpen ? 'rotate-45' : ''
+                          }`}
+                        />
+                      </span>
+                    </button>
+                    <div
+                      id={`debt-faq-answer-${idx}`}
+                      className={
+                        isOpen
+                          ? 'px-5 sm:px-6 pb-5 pt-0.5 text-sm font-light leading-relaxed text-slate-300 border-t border-white/8 block'
+                          : 'hidden'
+                      }
+                    >
+                      <p className="pt-3.5">{faq.answer}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

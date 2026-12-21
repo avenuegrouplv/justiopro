@@ -247,7 +247,7 @@ export default function LandingContactFormSection({
                   required
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Lūdzu, īsi aprakstiet situāciju vai jautājumu, kurā nepieciešama juridiskā palīdzība..."
+                  placeholder="Lūdzu īsi aprakstiet savu situāciju vai jautājumu, kurā Jums ir nepieciešama juridiskā palīdzība"
                   className="rounded-xl border border-white/20 bg-[#10141C] px-4 py-3 text-base sm:text-sm text-white font-normal placeholder-slate-500 transition-colors focus:border-[#DFBE78] focus:bg-[#141923] focus:outline-none focus:ring-1 focus:ring-[#DFBE78]"
                 />
               </div>

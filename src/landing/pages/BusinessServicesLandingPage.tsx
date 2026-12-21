@@ -28,7 +28,6 @@ import {
   ArrowUpRight,
   Coins,
   ChevronDown,
-  ChevronUp,
 } from 'lucide-react';
 import { PolicyModalType } from '../../types';
 import { LANDING_WHATSAPP_MESSAGES } from '../config/whatsapp';
@@ -108,6 +107,7 @@ const COMPANY_GAINS = [
 interface B2BServiceItem {
   num: string;
   icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+  stackOffset: string;
   title: string;
   intros: string[];
   listHeading?: string;
@@ -120,6 +120,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '01',
     icon: FileSignature,
+    stackOffset: 'top-[104px] lg:top-[76px]',
     title: 'Līgumu sagatavošana, izvērtēšana un saskaņošana',
     intros: [
       'Sagatavojam, analizējam un grozām uzņēmuma līgumus, ņemot vērā darījuma mērķi un juridiskos riskus.',
@@ -137,6 +138,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '02',
     icon: Building2,
+    stackOffset: 'top-[108px] lg:top-[84px]',
     title: 'Komerctiesības un uzņēmumu korporatīvā apkalpošana',
     intros: [
       'Juridiskā palīdzība uzņēmumu dibināšanā, pārvaldībā, reorganizācijā un korporatīvajā dokumentācijā.',
@@ -153,6 +155,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '03',
     icon: SearchCheck,
+    stackOffset: 'top-[112px] lg:top-[92px]',
     title: 'Juridiskā izpēte un korporatīvo darījumu izvērtēšana (Legal Due Diligence)',
     intros: [
       'Pirms uzņēmuma vai kapitāldaļu iegādes identificējam galvenos juridiskos riskus un darījuma priekšnoteikumus.',
@@ -168,6 +171,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '04',
     icon: KeyRound,
+    stackOffset: 'top-[116px] lg:top-[100px]',
     title: 'Nekustamo īpašumu darījumu juridiskā apkalpošana',
     intros: [
       'Atbalsts komerciālo un investīciju nekustamo īpašumu darījumos, izvērtējot nosacījumus un riskus.',
@@ -184,6 +188,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '05',
     icon: Building,
+    stackOffset: 'top-[120px] lg:top-[108px]',
     title: 'Nekustamo īpašumu pārvaldīšanas un apsaimniekošanas juridiskie jautājumi',
     intros: [
       'Juridiskā palīdzība nekustamo īpašumu īpašniekiem, pārvaldniekiem un apsaimniekotājiem.',
@@ -199,6 +204,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '06',
     icon: ShoppingCart,
+    stackOffset: 'top-[124px] lg:top-[116px]',
     title: 'E-komercijas uzņēmumu juridiskā apkalpošana',
     intros: [
       'Palīdzam interneta veikaliem un digitālajām platformām sakārtot pārdošanas noteikumus, patērētāju tiesību un datu aizsardzības dokumentāciju.',
@@ -215,6 +221,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '07',
     icon: ShieldAlert,
+    stackOffset: 'top-[128px] lg:top-[124px]',
     title: 'Normatīvās atbilstības (Compliance), AML un KYC jautājumi',
     intros: [
       'Izvērtējam uzņēmumam piemērojamās normatīvās prasības un palīdzam ieviest iekšējās kontroles procesus.',
@@ -231,6 +238,7 @@ const B2B_SERVICES: B2BServiceItem[] = [
   {
     num: '08',
     icon: Gavel,
+    stackOffset: 'top-[132px] lg:top-[132px]',
     title: 'Komerciālo strīdu risināšana un parādu piedziņa',
     intros: [
       'Palīdzam risināt strīdus ar klientiem, piegādātājiem un partneriem, meklējot praktisku un ekonomiski pamatotu risinājumu.',
@@ -389,16 +397,21 @@ export default function BusinessServicesLandingPage({
   const processCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [processProgressStep, setProcessProgressStep] = useState<number>(1);
   const [processFillPct, setProcessFillPct] = useState<number>(20);
-  const [activeGainIdx, setActiveGainIdx] = useState<number>(0);
-  const [isGainPaused, setIsGainPaused] = useState<boolean>(false);
+  const serviceSentinelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileServiceNavRef = useRef<HTMLElement | null>(null);
+  const mobileServiceChipRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [activeServiceIdx, setActiveServiceIdx] = useState<number>(0);
 
-  useEffect(() => {
-    if (isGainPaused) return;
-    const timer = window.setInterval(() => {
-      setActiveGainIdx((prev) => (prev + 1) % COMPANY_GAINS.length);
-    }, 3800);
-    return () => window.clearInterval(timer);
-  }, [isGainPaused]);
+  const scrollToB2bService = (idx: number) => {
+    const sentinel = serviceSentinelRefs.current[idx];
+    if (sentinel) {
+      sentinel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      document
+        .getElementById(`b2b-${B2B_SERVICES[idx]?.num}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -442,6 +455,41 @@ export default function BusinessServicesLandingPage({
       window.removeEventListener('resize', handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    const updateActiveService = () => {
+      const vh = window.innerHeight || 800;
+      const triggerY = window.innerWidth >= 1024 ? vh * 0.42 : vh * 0.45;
+      let current = 0;
+      serviceSentinelRefs.current.forEach((node, idx) => {
+        if (!node) return;
+        if (node.getBoundingClientRect().top <= triggerY) {
+          current = idx;
+        }
+      });
+      setActiveServiceIdx(current);
+    };
+
+    updateActiveService();
+    window.addEventListener('scroll', updateActiveService, { passive: true });
+    window.addEventListener('resize', updateActiveService, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActiveService);
+      window.removeEventListener('resize', updateActiveService);
+    };
+  }, []);
+
+  useEffect(() => {
+    const nav = mobileServiceNavRef.current;
+    const chip = mobileServiceChipRefs.current[activeServiceIdx];
+    if (!nav || !chip) return;
+    const navRect = nav.getBoundingClientRect();
+    const chipRect = chip.getBoundingClientRect();
+    const offset = chipRect.left - navRect.left - navRect.width / 2 + chipRect.width / 2;
+    if (Math.abs(offset) > 8) {
+      nav.scrollTo({ left: nav.scrollLeft + offset, behavior: 'smooth' });
+    }
+  }, [activeServiceIdx]);
 
   return (
     <LandingLayout
@@ -620,116 +668,32 @@ export default function BusinessServicesLandingPage({
 
             {/* Right Column: Vertical Numbered Company Gains Panel + Visual Showcase */}
             <div className="lg:col-span-6 space-y-6">
-              <div
-                className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 space-y-5"
-                onMouseEnter={() => setIsGainPaused(true)}
-                onMouseLeave={() => setIsGainPaused(false)}
-                onTouchStart={() => setIsGainPaused(true)}
-                onTouchEnd={() => setIsGainPaused(false)}
-              >
-                <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-                  <div className="space-y-0.5">
-                    <h3 className="jp-landing-display text-lg sm:text-2xl font-semibold text-white tracking-tight">
-                      Ko iegūst Jūsu uzņēmums?
-                    </h3>
-                    <div className="jp-landing-numerals text-xs font-medium text-[#DFBE78]">
-                      {String(activeGainIdx + 1).padStart(2, '0')} / {String(COMPANY_GAINS.length).padStart(2, '0')}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      aria-label="Iepriekšējais ieguvums"
-                      onClick={() =>
-                        setActiveGainIdx((prev) => (prev - 1 + COMPANY_GAINS.length) % COMPANY_GAINS.length)
-                      }
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#161A22] text-[#DFBE78] hover:border-[#DFBE78] transition-colors cursor-pointer"
-                    >
-                      <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Nākamais ieguvums"
-                      onClick={() =>
-                        setActiveGainIdx((prev) => (prev + 1) % COMPANY_GAINS.length)
-                      }
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C9A45C]/45 bg-[#161A22] text-[#DFBE78] hover:border-[#DFBE78] transition-colors cursor-pointer"
-                    >
-                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
+              <div className="jp-landing-card-graphite rounded-2xl p-6 sm:p-8 space-y-5">
+                <div className="border-b border-white/10 pb-4">
+                  <h3 className="jp-landing-display text-lg sm:text-2xl font-semibold text-white tracking-tight">
+                    Ko iegūst Jūsu uzņēmums?
+                  </h3>
                 </div>
 
-                {/* Vertical Auto-Carousel Spotlight Window */}
-                <div className="relative h-[128px] sm:h-[116px] overflow-hidden rounded-xl border border-[#C9A45C]/35 bg-[#151A24] px-5 py-4">
-                  {COMPANY_GAINS.map((gain, idx) => {
-                    const isActive = idx === activeGainIdx;
-                    const isAbove = idx < activeGainIdx;
-                    return (
-                      <div
-                        key={gain.num}
-                        aria-hidden={!isActive}
-                        className={`absolute inset-0 px-5 py-4 flex flex-col justify-center gap-1.5 transition-all duration-500 ease-out ${
-                          isActive
-                            ? 'translate-y-0 opacity-100'
-                            : isAbove
-                              ? '-translate-y-full opacity-0 pointer-events-none'
-                              : 'translate-y-full opacity-0 pointer-events-none'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="jp-landing-display jp-landing-numerals text-sm font-semibold text-[#DFBE78]">
-                            {gain.num}
-                          </span>
-                          <span className="h-px flex-1 bg-[#C9A45C]/35" aria-hidden="true" />
-                          <ShieldCheck className="h-4 w-4 text-[#DFBE78] shrink-0" aria-hidden="true" />
-                        </div>
-                        <div className="text-base sm:text-lg font-semibold text-white leading-snug">
+                <ol className="divide-y divide-white/10">
+                  {COMPANY_GAINS.map((gain) => (
+                    <li
+                      key={gain.num}
+                      className="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5"
+                    >
+                      <span className="jp-landing-display jp-landing-numerals text-sm font-semibold text-[#DFBE78] shrink-0 pt-0.5">
+                        {gain.num}
+                      </span>
+                      <div className="space-y-0.5">
+                        <div className="text-sm sm:text-base font-semibold text-white leading-snug">
                           {gain.title}
                         </div>
                         <p className="text-xs sm:text-sm font-light text-slate-300 leading-relaxed">
                           {gain.desc}
                         </p>
                       </div>
-                    );
-                  })}
-                </div>
-
-                {/* Interactive Vertical Index Selector (All 5 items always visible & clickable) */}
-                <ol className="divide-y divide-white/8">
-                  {COMPANY_GAINS.map((gain, idx) => {
-                    const isActive = idx === activeGainIdx;
-                    return (
-                      <li key={gain.num}>
-                        <button
-                          type="button"
-                          onClick={() => setActiveGainIdx(idx)}
-                          className={`w-full py-2.5 px-2.5 text-left flex items-center gap-3 rounded-lg transition-colors cursor-pointer ${
-                            isActive
-                              ? 'bg-[#C9A45C]/12 text-white'
-                              : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'
-                          }`}
-                        >
-                          <span
-                            className={`jp-landing-display jp-landing-numerals text-xs font-semibold shrink-0 ${
-                              isActive ? 'text-[#DFBE78]' : 'text-slate-400'
-                            }`}
-                          >
-                            {gain.num}
-                          </span>
-                          <span className="text-xs sm:text-sm font-medium leading-snug flex-1">
-                            {gain.title}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className={`h-1.5 w-1.5 rounded-full shrink-0 transition-all ${
-                              isActive ? 'bg-[#DFBE78] scale-125' : 'bg-white/20'
-                            }`}
-                          />
-                        </button>
-                      </li>
-                    );
-                  })}
+                    </li>
+                  ))}
                 </ol>
               </div>
 
@@ -774,26 +738,36 @@ export default function BusinessServicesLandingPage({
                 aria-label="Uzņēmumu pakalpojumu saraksts"
                 className="hidden lg:block rounded-2xl border border-white/10 bg-[#171B24]/90 p-3 divide-y divide-white/8"
               >
-                {B2B_SERVICES.map((service) => (
-                  <a
-                    key={service.num}
-                    href={`#b2b-${service.num}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document
-                        .getElementById(`b2b-${service.num}`)
-                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className="flex items-start gap-2.5 py-2 px-2 text-xs text-slate-300 hover:text-[#DFBE78] transition-colors rounded-lg hover:bg-white/[0.03]"
-                  >
-                    <span className="jp-landing-numerals font-semibold text-[#DFBE78] shrink-0">
-                      {service.num}.
-                    </span>
-                    <span className="leading-snug">
-                      {service.title.replace(/^\d+\.\s*/, '')}
-                    </span>
-                  </a>
-                ))}
+                {B2B_SERVICES.map((service, idx) => {
+                  const isActive = idx === activeServiceIdx;
+                  return (
+                    <a
+                      key={service.num}
+                      href={`#b2b-${service.num}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToB2bService(idx);
+                      }}
+                      className={`flex items-start gap-2.5 py-2 px-2.5 text-xs transition-colors rounded-lg ${
+                        isActive
+                          ? 'bg-[#C9A45C]/16 text-white border-l-2 border-[#DFBE78]'
+                          : 'text-slate-300 hover:text-[#DFBE78] hover:bg-white/[0.03]'
+                      }`}
+                    >
+                      <span
+                        className={`jp-landing-numerals font-semibold shrink-0 transition-colors ${
+                          isActive ? 'text-[#DFBE78]' : 'text-[#DFBE78]/70'
+                        }`}
+                      >
+                        {service.num}.
+                      </span>
+                      <span className={`leading-snug ${isActive ? 'font-semibold' : ''}`}>
+                        {service.title.replace(/^\d+\.\s*/, '')}
+                      </span>
+                    </a>
+                  );
+                })}
               </nav>
 
               <WhatsAppButton
@@ -806,39 +780,56 @@ export default function BusinessServicesLandingPage({
               />
             </aside>
 
-            {/* Right Scrolling Service Ledger Cards (8 cols) */}
-            <div className="lg:col-span-8 space-y-5">
+            {/* Right Sticky Stacking Dossier Deck (8 cols) */}
+            <div className="lg:col-span-8 space-y-5 pb-4">
               {/* Mobile Sticky Horizontal Area Jump Strip (8 domains) */}
               <div className="lg:hidden sticky top-[52px] sm:top-[72px] z-20 -mx-4 px-4 pb-1">
                 <nav
+                  ref={mobileServiceNavRef}
                   aria-label="Ātrā pāreja pa juridiskajām jomām"
-                  className="flex items-center gap-1.5 overflow-x-auto jp-landing-no-scrollbar rounded-xl border border-[#C9A45C]/35 bg-[#12161E]/94 backdrop-blur-md p-1.5 shadow-lg"
+                  className="flex items-center gap-1.5 overflow-x-auto jp-landing-no-scrollbar rounded-xl border border-[#C9A45C]/35 bg-[#12161E]/95 backdrop-blur-md p-1.5 shadow-lg"
                 >
-                  {B2B_SERVICES.map((service) => (
-                    <a
-                      key={service.num}
-                      href={`#b2b-${service.num}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document
-                          .getElementById(`b2b-${service.num}`)
-                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }}
-                      className="jp-landing-numerals shrink-0 rounded-lg border border-white/10 bg-[#1B212D] px-2.5 py-1.5 text-xs font-semibold text-[#DFBE78] hover:border-[#DFBE78] transition-colors"
-                    >
-                      {service.num}
-                    </a>
-                  ))}
+                  {B2B_SERVICES.map((service, idx) => {
+                    const isActive = idx === activeServiceIdx;
+                    return (
+                      <a
+                        key={service.num}
+                        ref={(el) => {
+                          mobileServiceChipRefs.current[idx] = el;
+                        }}
+                        href={`#b2b-${service.num}`}
+                        aria-current={isActive ? 'true' : undefined}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToB2bService(idx);
+                        }}
+                        className={`jp-landing-numerals flex-1 min-w-[40px] shrink-0 rounded-lg border px-2.5 py-1.5 text-center text-xs font-semibold transition-colors ${
+                          isActive
+                            ? 'bg-[#DFBE78] text-[#10141C] border-[#DFBE78] shadow-sm'
+                            : 'border-white/10 bg-[#1B212D] text-slate-300 hover:border-[#DFBE78] hover:text-[#DFBE78]'
+                        }`}
+                      >
+                        {service.num}
+                      </a>
+                    );
+                  })}
                 </nav>
               </div>
-              {B2B_SERVICES.map((service) => {
+              {B2B_SERVICES.map((service, idx) => {
                 const IconComponent = service.icon;
                 return (
-                  <article
-                    id={`b2b-${service.num}`}
-                    key={service.num}
-                    className="jp-landing-card-obsidian scroll-mt-24 rounded-2xl p-6 sm:p-7 space-y-5"
-                  >
+                  <React.Fragment key={service.num}>
+                    <div
+                      ref={(el) => {
+                        serviceSentinelRefs.current[idx] = el;
+                      }}
+                      aria-hidden="true"
+                      className="h-0 -mb-5 scroll-mt-32 lg:scroll-mt-24 pointer-events-none"
+                    />
+                    <article
+                      id={`b2b-${service.num}`}
+                      className={`sticky ${service.stackOffset} z-10 jp-landing-card-obsidian scroll-mt-32 lg:scroll-mt-24 rounded-2xl border-t-2 border-t-[#C9A45C]/80 p-5 sm:p-7 space-y-5 shadow-2xl`}
+                    >
                     {/* Header & Intro Summary */}
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
@@ -895,7 +886,8 @@ export default function BusinessServicesLandingPage({
                         )}
                       </div>
                     )}
-                  </article>
+                    </article>
+                  </React.Fragment>
                 );
               })}
             </div>
