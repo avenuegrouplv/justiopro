@@ -67,6 +67,15 @@ function GoogleGLogo({ className = 'h-5 w-5' }: { className?: string }) {
   );
 }
 
+const PINNED_REVIEWS: SyncedGoogleReview[] = [
+  {
+    id: 'pinned-ivars-mucenieks',
+    authorName: 'Ivars Mucenieks',
+    authorRole: 'Nekustamā īpašuma darījums',
+    text: 'Paldies par profesionālo juridisko atbalstu nesenajā nekustamā īpašuma iegādes darījumā, kā arī par palīdzību komunikācijā ar kredītiestādi. Īpaši novērtēju rūpību, individuālo pieeju un spēju nodrošināt raitu un nepārtrauktu darījuma norisi. Noteikti iesaku arī citiem.',
+  },
+];
+
 const SAMPLE_REVIEWS: SyncedGoogleReview[] = [
   {
     id: 'sample-1',
@@ -74,12 +83,7 @@ const SAMPLE_REVIEWS: SyncedGoogleReview[] = [
     authorRole: 'SIA “Baltijas Loģistika”, valdes loceklis',
     text: 'Operatīva un ļoti skaidra pieeja parāda piedziņas jautājumā. Jau pirmajā sarunā sapratām reālos soļus un izmaksas, un rezultāts tika panākts ātrāk, nekā gaidījām.',
   },
-  {
-    id: 'sample-5',
-    authorName: 'Ivars Mucenieks',
-    authorRole: 'Nekustamā īpašuma darījums',
-    text: 'Paldies par profesionālo juridisko atbalstu nesenajā nekustamā īpašuma iegādes darījumā, kā arī par palīdzību komunikācijā ar kredītiestādi. Īpaši novērtēju rūpību, individuālo pieeju un spēju nodrošināt raitu un nepārtrauktu darījuma norisi. Noteikti iesaku arī citiem.',
-  },
+  ...PINNED_REVIEWS,
   {
     id: 'sample-6',
     authorName: 'Arts Kļavinskis',
@@ -113,13 +117,20 @@ function useSlidesPerView() {
 function DarkReviewsCarousel({ reviews }: { reviews: SyncedGoogleReview[] }) {
   const slidesPerView = useSlidesPerView();
   const total = reviews.length;
-  const canLoop = total > 1;
+  const canLoop = total > slidesPerView;
   const [index, setIndex] = useState<number>(0);
   const [withTransition, setWithTransition] = useState<boolean>(true);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const touchStartXRef = useRef<number | null>(null);
 
   const trackReviews = canLoop ? [...reviews, ...reviews] : reviews;
+
+  useEffect(() => {
+    if (!canLoop) {
+      setWithTransition(false);
+      setIndex(0);
+    }
+  }, [canLoop]);
 
   useEffect(() => {
     if (!canLoop || isPaused) return;
@@ -189,11 +200,11 @@ function DarkReviewsCarousel({ reviews }: { reviews: SyncedGoogleReview[] }) {
       <div className="overflow-hidden mx-auto max-w-[90%] sm:max-w-[1036px]">
         <div
           onTransitionEnd={handleTransitionEnd}
-          className={`flex items-stretch ${
+          className={`flex items-stretch ${canLoop ? '' : 'justify-center'} ${
             withTransition ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]' : ''
           }`}
           style={{
-            transform: `translate3d(-${index * stepPercent}%, 0, 0)`,
+            transform: canLoop ? `translate3d(-${index * stepPercent}%, 0, 0)` : undefined,
           }}
         >
           {trackReviews.map((review, idx) => {
@@ -236,8 +247,11 @@ function DarkReviewsCarousel({ reviews }: { reviews: SyncedGoogleReview[] }) {
                         <GoogleGLogo className="h-6 w-6" />
                       </a>
                     ) : (
-                      <span className="shrink-0 mt-0.5 inline-flex items-center opacity-90">
-                        <GoogleGLogo className="h-6 w-6" />
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 mt-0.5 inline-flex items-center text-[#DFBE78]/70"
+                      >
+                        <MessageSquareQuote className="h-5 w-5" />
                       </span>
                     )}
                   </div>
@@ -321,7 +335,18 @@ export default function GoogleReviewsSection({
     return null;
   }
 
-  const displayedReviews = hasReviews && data ? data.reviews : SAMPLE_REVIEWS;
+  const displayedReviews =
+    hasReviews && data
+      ? [
+          ...data.reviews,
+          ...PINNED_REVIEWS.filter(
+            (pinned) =>
+              !data.reviews.some(
+                (r) => r.authorName.trim().toLowerCase() === pinned.authorName.trim().toLowerCase(),
+              ),
+          ),
+        ]
+      : SAMPLE_REVIEWS;
   const isDark = theme === 'dark';
 
   return (
@@ -415,8 +440,11 @@ export default function GoogleReviewsSection({
                         <GoogleGLogo className="h-5 w-5" />
                       </a>
                     ) : (
-                      <span className="shrink-0 mt-0.5 inline-flex items-center">
-                        <GoogleGLogo className="h-5 w-5" />
+                      <span
+                        aria-hidden="true"
+                        className="shrink-0 mt-0.5 inline-flex items-center text-[#7A591C]/75"
+                      >
+                        <MessageSquareQuote className="h-5 w-5" />
                       </span>
                     )}
                   </div>

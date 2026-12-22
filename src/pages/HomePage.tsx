@@ -20,6 +20,7 @@ import GoogleReviewsSection from '../components/GoogleReviewsSection';
 import { PolicyModalType } from '../types';
 import { COMPANY_INFO } from '../data/content';
 import { useTranslation } from '../translations';
+import '../landing/landing.css';
 
 interface HomePageProps {
   onOpenLightbox: (src: string, alt: string, caption?: string) => void;
@@ -591,8 +592,10 @@ export default function HomePage({ onOpenLightbox, onOpenPolicy }: HomePageProps
         </div>
       </section>
 
-      {/* 5. SYNCED GOOGLE REVIEWS (read-only, no stars, no submission form) */}
-      <GoogleReviewsSection theme="light" />
+      {/* 5. SYNCED GOOGLE REVIEWS (exact same dark carousel design as landing pages, includes Ivars Mucenieks) */}
+      <div className="jp-landing-root !min-h-0">
+        <GoogleReviewsSection theme="dark" showWhenEmpty />
+      </div>
 
       {/* 6. CONTACT FORM & INFO SECTION (With prominent image on homepage) */}
       <ContactFormSection id="home-contact-section" showBottomImage={true} />
