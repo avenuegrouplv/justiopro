@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ExternalLink, MessageSquareQuote } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { ExternalLink, MessageSquareQuote, X } from 'lucide-react';
 
 export interface SyncedGoogleReview {
   id: string;
@@ -76,22 +77,6 @@ const PINNED_REVIEWS: SyncedGoogleReview[] = [
   },
 ];
 
-const SAMPLE_REVIEWS: SyncedGoogleReview[] = [
-  {
-    id: 'sample-1',
-    authorName: 'Mārtiņš Ozoliņš',
-    authorRole: 'SIA “Baltijas Loģistika”, valdes loceklis',
-    text: 'Operatīva un ļoti skaidra pieeja parāda piedziņas jautājumā. Jau pirmajā sarunā sapratām reālos soļus un izmaksas, un rezultāts tika panākts ātrāk, nekā gaidījām.',
-  },
-  ...PINNED_REVIEWS,
-  {
-    id: 'sample-6',
-    authorName: 'Arts Kļavinskis',
-    authorRole: 'Līguma sagatavošana',
-    text: 'Patīkami pārsteidza darba ātrums un izcilā kvalitāte. Noteikti iesaku Kaspara pakalpojumus.',
-  },
-];
-
 function useSlidesPerView() {
   const [count, setCount] = useState<number>(() => {
     if (typeof window === 'undefined') return 3;
@@ -114,7 +99,330 @@ function useSlidesPerView() {
   return count;
 }
 
-function DarkReviewsCarousel({ reviews }: { reviews: SyncedGoogleReview[] }) {
+function ReviewCard({
+  review,
+  isDark,
+  onReadMore,
+}: {
+  review: SyncedGoogleReview;
+  isDark: boolean;
+  onReadMore: (review: SyncedGoogleReview) => void;
+}) {
+  const textRef = useRef<HTMLParagraphElement | null>(null);
+  const [isOverflowing, setIsOverflowing] = useState(false);
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+
+    const checkOverflow = () => {
+      setIsOverflowing(el.scrollHeight > el.clientHeight + 2);
+    };
+
+    checkOverflow();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(checkOverflow);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener('resize', checkOverflow, { passive: true });
+    return () => window.removeEventListener('resize', checkOverflow);
+  }, [review.text]);
+
+  const initial = review.authorName.trim().charAt(0).toUpperCase() || 'K';
+
+  if (isDark) {
+    return (
+      <article className="w-full h-[184px] sm:h-[192px] rounded-xl border border-[#C9A45C]/25 border-t-2 border-t-[#C9A45C]/50 bg-[radial-gradient(ellipse_at_top_right,rgba(201,164,92,0.16),transparent_60%),linear-gradient(155deg,#262E3D_0%,#1A202B_58%,#131822_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_28px_-14px_rgba(0,0,0,0.55)] hover:border-[#DFBE78]/60 transition-colors p-[18px] sm:p-5 flex flex-col">
+        <div className="flex items-start justify-between gap-2.5 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              aria-hidden="true"
+              className="h-9 w-9 rounded-full flex items-center justify-center text-[13px] font-semibold shrink-0 bg-[#2C3546] text-[#DFBE78] border border-[#C9A45C]/35 shadow-inner"
+            >
+              {initial}
+            </div>
+            <div className="min-w-0">
+              <div className="text-[13px] sm:text-sm font-semibold text-slate-100 leading-snug truncate">
+                {review.authorName}
+              </div>
+              {review.authorRole && (
+                <div className="text-[11px] text-slate-300/80 leading-snug mt-0.5 truncate">
+                  {review.authorRole}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {review.googleMapsUri ? (
+            <a
+              href={review.googleMapsUri}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Skatīt atsauksmi"
+              className="shrink-0 mt-0.5 opacity-90 transition-opacity hover:opacity-100"
+            >
+              <GoogleGLogo className="h-6 w-6" />
+            </a>
+          ) : (
+            <span
+              aria-hidden="true"
+              className="shrink-0 mt-0.5 inline-flex items-center text-[#DFBE78]/70"
+            >
+              <MessageSquareQuote className="h-5 w-5" />
+            </span>
+          )}
+        </div>
+
+        <p
+          ref={textRef}
+          className="mt-3 text-[12.5px] sm:text-[13px] leading-relaxed font-light text-slate-200/90 line-clamp-3 overflow-hidden"
+        >
+          {review.text}
+        </p>
+
+        {isOverflowing && (
+          <div className="mt-auto pt-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onReadMore(review)}
+              className="text-[12px] font-medium text-[#DFBE78] hover:text-[#F0D69B] transition-colors underline decoration-[#C9A45C]/40 underline-offset-4 hover:decoration-[#F0D69B] cursor-pointer"
+            >
+              Lasīt pilnu atsauksmi
+            </button>
+          </div>
+        )}
+      </article>
+    );
+  }
+
+  return (
+    <article className="w-full h-[196px] sm:h-[204px] rounded-2xl border border-[#DADCE0] bg-white p-5 sm:p-6 shadow-sm flex flex-col">
+      <div className="flex items-start justify-between gap-3 shrink-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <div
+            aria-hidden="true"
+            className={`h-10 w-10 rounded-full flex items-center justify-center text-sm font-semibold shrink-0 ${getAvatarColor(
+              review.authorName,
+            )}`}
+          >
+            {initial}
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm sm:text-[15px] font-semibold text-[#202124] leading-snug truncate">
+              {review.authorName}
+            </div>
+            {review.authorRole && (
+              <div className="text-xs text-[#5F6368] leading-snug mt-0.5 truncate">
+                {review.authorRole}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {review.googleMapsUri ? (
+          <a
+            href={review.googleMapsUri}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Skatīt atsauksmi"
+            className="shrink-0 mt-0.5 transition-opacity hover:opacity-80"
+          >
+            <GoogleGLogo className="h-5 w-5" />
+          </a>
+        ) : (
+          <span
+            aria-hidden="true"
+            className="shrink-0 mt-0.5 inline-flex items-center text-[#7A591C]/75"
+          >
+            <MessageSquareQuote className="h-5 w-5" />
+          </span>
+        )}
+      </div>
+
+      <p
+        ref={textRef}
+        className="mt-3 text-sm leading-relaxed font-normal text-[#3C4043] line-clamp-3 overflow-hidden"
+      >
+        {review.text}
+      </p>
+
+      {isOverflowing && (
+        <div className="mt-auto pt-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => onReadMore(review)}
+            className="text-xs font-semibold text-[#0B1F33] hover:text-[#7A591C] transition-colors underline decoration-[#7A591C]/40 underline-offset-4 cursor-pointer"
+          >
+            Lasīt pilnu atsauksmi
+          </button>
+        </div>
+      )}
+    </article>
+  );
+}
+
+function ReviewModal({
+  review,
+  isDark,
+  onClose,
+}: {
+  review: SyncedGoogleReview;
+  isDark: boolean;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
+
+  const initial = review.authorName.trim().charAt(0).toUpperCase() || 'K';
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="review-modal-author"
+      onClick={onClose}
+    >
+      <div
+        className={
+          isDark
+            ? 'relative w-full max-w-xl rounded-2xl border border-[#C9A45C]/35 border-t-2 border-t-[#DFBE78]/70 bg-[radial-gradient(ellipse_at_top_right,rgba(201,164,92,0.16),transparent_60%),linear-gradient(155deg,#262E3D_0%,#1A202B_58%,#131822_100%)] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.85)] p-6 sm:p-7 text-slate-100'
+            : 'relative w-full max-w-xl rounded-2xl border border-[#DADCE0] bg-white shadow-2xl p-6 sm:p-7 text-[#202124]'
+        }
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              aria-hidden="true"
+              className={
+                isDark
+                  ? 'h-11 w-11 rounded-full flex items-center justify-center text-sm font-semibold shrink-0 bg-[#2C3546] text-[#DFBE78] border border-[#C9A45C]/35 shadow-inner'
+                  : `h-11 w-11 rounded-full flex items-center justify-center text-sm font-semibold shrink-0 ${getAvatarColor(
+                      review.authorName,
+                    )}`
+              }
+            >
+              {initial}
+            </div>
+            <div className="min-w-0">
+              <h3
+                id="review-modal-author"
+                className={`text-base sm:text-lg font-semibold leading-snug ${
+                  isDark ? 'text-white' : 'text-[#202124]'
+                }`}
+              >
+                {review.authorName}
+              </h3>
+              {review.authorRole && (
+                <div
+                  className={`text-xs mt-0.5 ${
+                    isDark ? 'text-slate-300/80' : 'text-[#5F6368]'
+                  }`}
+                >
+                  {review.authorRole}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Aizvērt atsauksmi"
+            className={`shrink-0 rounded-lg p-1.5 transition-colors cursor-pointer ${
+              isDark
+                ? 'text-slate-300 hover:text-white hover:bg-white/10'
+                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div
+          className={`mt-5 max-h-[60vh] overflow-y-auto pr-1 text-sm sm:text-[15px] leading-relaxed whitespace-pre-line ${
+            isDark ? 'font-light text-slate-200/95' : 'text-[#3C4043]'
+          }`}
+        >
+          {review.text}
+        </div>
+
+        <div
+          className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${
+            isDark ? 'border-white/10' : 'border-black/10'
+          }`}
+        >
+          {review.googleMapsUri ? (
+            <a
+              href={review.googleMapsUri}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 text-xs sm:text-sm font-medium transition-colors ${
+                isDark
+                  ? 'text-[#DFBE78] hover:text-[#F0D69B]'
+                  : 'text-[#0B1F33] hover:text-[#7A591C]'
+              }`}
+            >
+              <GoogleGLogo className="h-4 w-4 shrink-0" />
+              <span>Skatīt Google profilā</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          ) : (
+            <span
+              className={`inline-flex items-center gap-1.5 text-xs ${
+                isDark ? 'text-slate-300/75' : 'text-[#5F6368]'
+              }`}
+            >
+              <MessageSquareQuote className="h-4 w-4 text-[#DFBE78]" aria-hidden="true" />
+              <span>Klienta atsauksme</span>
+            </span>
+          )}
+
+          <button
+            type="button"
+            onClick={onClose}
+            className={`rounded-lg px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              isDark
+                ? 'border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10'
+                : 'border border-black/15 bg-slate-100 text-slate-800 hover:bg-slate-200'
+            }`}
+          >
+            Aizvērt
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function DarkReviewsCarousel({
+  reviews,
+  isModalOpen,
+  onReadMore,
+}: {
+  reviews: SyncedGoogleReview[];
+  isModalOpen: boolean;
+  onReadMore: (review: SyncedGoogleReview) => void;
+}) {
   const slidesPerView = useSlidesPerView();
   const total = reviews.length;
   const canLoop = total > slidesPerView;
@@ -133,7 +441,7 @@ function DarkReviewsCarousel({ reviews }: { reviews: SyncedGoogleReview[] }) {
   }, [canLoop]);
 
   useEffect(() => {
-    if (!canLoop || isPaused) return;
+    if (!canLoop || isPaused || isModalOpen) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia &&
@@ -148,7 +456,7 @@ function DarkReviewsCarousel({ reviews }: { reviews: SyncedGoogleReview[] }) {
     }, 4200);
 
     return () => window.clearInterval(timer);
-  }, [canLoop, isPaused, total]);
+  }, [canLoop, isPaused, isModalOpen, total]);
 
   const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget || e.propertyName !== 'transform') return;
@@ -207,62 +515,15 @@ function DarkReviewsCarousel({ reviews }: { reviews: SyncedGoogleReview[] }) {
             transform: canLoop ? `translate3d(-${index * stepPercent}%, 0, 0)` : undefined,
           }}
         >
-          {trackReviews.map((review, idx) => {
-            const initial = review.authorName.trim().charAt(0).toUpperCase() || 'K';
-            return (
-              <div
-                key={`${review.id}-${idx}`}
-                className="shrink-0 px-2 sm:px-2.5 flex"
-                style={{ width: `${stepPercent}%` }}
-              >
-                <article className="w-full rounded-xl border border-[#C9A45C]/25 border-t-2 border-t-[#C9A45C]/50 bg-[radial-gradient(ellipse_at_top_right,rgba(201,164,92,0.16),transparent_60%),linear-gradient(155deg,#262E3D_0%,#1A202B_58%,#131822_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_28px_-14px_rgba(0,0,0,0.55)] hover:border-[#DFBE78]/60 transition-colors p-[18px] sm:p-5 flex flex-col gap-3">
-                  <div className="flex items-start justify-between gap-2.5">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div
-                        aria-hidden="true"
-                        className="h-9 w-9 rounded-full flex items-center justify-center text-[13px] font-semibold shrink-0 bg-[#2C3546] text-[#DFBE78] border border-[#C9A45C]/35 shadow-inner"
-                      >
-                        {initial}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-[13px] sm:text-sm font-semibold text-slate-100 leading-snug truncate">
-                          {review.authorName}
-                        </div>
-                        {review.authorRole && (
-                          <div className="text-[11px] text-slate-300/80 leading-snug mt-0.5">
-                            {review.authorRole}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {review.googleMapsUri ? (
-                      <a
-                        href={review.googleMapsUri}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Skatīt atsauksmi"
-                        className="shrink-0 mt-0.5 opacity-90 transition-opacity hover:opacity-100"
-                      >
-                        <GoogleGLogo className="h-6 w-6" />
-                      </a>
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="shrink-0 mt-0.5 inline-flex items-center text-[#DFBE78]/70"
-                      >
-                        <MessageSquareQuote className="h-5 w-5" />
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="text-[12.5px] sm:text-[13px] leading-relaxed font-light text-slate-200/90">
-                    {review.text}
-                  </p>
-                </article>
-              </div>
-            );
-          })}
+          {trackReviews.map((review, idx) => (
+            <div
+              key={`${review.id}-${idx}`}
+              className="shrink-0 px-2 sm:px-2.5 flex"
+              style={{ width: `${stepPercent}%` }}
+            >
+              <ReviewCard review={review} isDark onReadMore={onReadMore} />
+            </div>
+          ))}
         </div>
       </div>
 
@@ -298,6 +559,7 @@ export default function GoogleReviewsSection({
   showWhenEmpty = false,
 }: GoogleReviewsSectionProps) {
   const [data, setData] = useState<GoogleReviewsResponse | null>(null);
+  const [selectedReview, setSelectedReview] = useState<SyncedGoogleReview | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -318,7 +580,7 @@ export default function GoogleReviewsSection({
           setData(json);
         }
       } catch {
-        // Silently fall back when reviews endpoint is unavailable
+        // Silently fall back to pinned reviews when reviews endpoint is unavailable
       }
     };
 
@@ -346,7 +608,7 @@ export default function GoogleReviewsSection({
               ),
           ),
         ]
-      : SAMPLE_REVIEWS;
+      : PINNED_REVIEWS;
   const isDark = theme === 'dark';
 
   return (
@@ -397,67 +659,33 @@ export default function GoogleReviewsSection({
         </div>
 
         {isDark ? (
-          <DarkReviewsCarousel reviews={displayedReviews} />
+          <DarkReviewsCarousel
+            reviews={displayedReviews}
+            isModalOpen={Boolean(selectedReview)}
+            onReadMore={setSelectedReview}
+          />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-            {displayedReviews.map((review) => {
-              const initial = review.authorName.trim().charAt(0).toUpperCase() || 'K';
-              return (
-                <article
-                  key={review.id}
-                  className="rounded-2xl border border-[#DADCE0] bg-white p-6 shadow-sm flex flex-col gap-4"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        aria-hidden="true"
-                        className={`h-10 w-10 rounded-full flex items-center justify-center text-sm font-semibold shrink-0 ${getAvatarColor(
-                          review.authorName,
-                        )}`}
-                      >
-                        {initial}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-sm sm:text-[15px] font-semibold text-[#202124] leading-snug truncate">
-                          {review.authorName}
-                        </div>
-                        {review.authorRole && (
-                          <div className="text-xs text-[#5F6368] leading-snug mt-0.5">
-                            {review.authorRole}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {review.googleMapsUri ? (
-                      <a
-                        href={review.googleMapsUri}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Skatīt atsauksmi"
-                        className="shrink-0 mt-0.5 transition-opacity hover:opacity-80"
-                      >
-                        <GoogleGLogo className="h-5 w-5" />
-                      </a>
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="shrink-0 mt-0.5 inline-flex items-center text-[#7A591C]/75"
-                      >
-                        <MessageSquareQuote className="h-5 w-5" />
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="text-sm leading-relaxed font-normal text-[#3C4043]">
-                    {review.text}
-                  </p>
-                </article>
-              );
-            })}
+            {displayedReviews.map((review) => (
+              <div key={review.id} className="flex">
+                <ReviewCard
+                  review={review}
+                  isDark={false}
+                  onReadMore={setSelectedReview}
+                />
+              </div>
+            ))}
           </div>
         )}
       </div>
+
+      {selectedReview && (
+        <ReviewModal
+          review={selectedReview}
+          isDark={isDark}
+          onClose={() => setSelectedReview(null)}
+        />
+      )}
     </section>
   );
 }
