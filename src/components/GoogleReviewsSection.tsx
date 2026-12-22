@@ -288,16 +288,27 @@ export default function GoogleReviewsSection({
   useEffect(() => {
     let active = true;
 
-    fetch('/api/google-reviews')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((json: GoogleReviewsResponse | null) => {
+    const loadReviews = async () => {
+      try {
+        let res = await fetch('/api/google-reviews');
+        let contentType = res.headers.get('content-type') || '';
+
+        if (!res.ok || !contentType.includes('application/json')) {
+          res = await fetch('/.netlify/functions/google-reviews');
+          contentType = res.headers.get('content-type') || '';
+        }
+
+        if (!res.ok || !contentType.includes('application/json')) return;
+        const json = (await res.json()) as GoogleReviewsResponse | null;
         if (active && json && Array.isArray(json.reviews)) {
           setData(json);
         }
-      })
-      .catch(() => {
+      } catch {
         // Silently fall back when reviews endpoint is unavailable
-      });
+      }
+    };
+
+    loadReviews();
 
     return () => {
       active = false;
