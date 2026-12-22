@@ -75,12 +75,6 @@ const SAMPLE_REVIEWS: SyncedGoogleReview[] = [
     text: 'Operatīva un ļoti skaidra pieeja parāda piedziņas jautājumā. Jau pirmajā sarunā sapratām reālos soļus un izmaksas, un rezultāts tika panākts ātrāk, nekā gaidījām.',
   },
   {
-    id: 'sample-4',
-    authorName: 'Zintis Gailis',
-    authorRole: 'Biedrība "Policistu velobiedrība"',
-    text: 'Paldies par lielisko sadarbību, profesionalitāti un atbalstu visos man interesējošajos jautājumos projektu īstenošanā. Uzticams un zinošs juridiskais partneris, kuru noteikti iesaku!',
-  },
-  {
     id: 'sample-5',
     authorName: 'Ivars Mucenieks',
     authorRole: 'Nekustamā īpašuma darījums',
